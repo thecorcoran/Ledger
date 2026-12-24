@@ -486,8 +486,8 @@
             <div id="cal-feed-desc" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;">All public hearings, votes, and documented comment deadlines across Thurston County and the City of Olympia.</div>
             
             <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                <a id="cal-webcal-link" href="webcal://thecorcoran.github.io/Ledger/calendars/all.ics" class="btn-brief" style="font-size: 12px; padding: 6px 12px;">Subscribe in Calendar</a>
-                <button id="cal-copy-btn" type="button" class="btn-secondary" onclick="copyCalendarLink(this)" data-url="https://thecorcoran.github.io/Ledger/calendars/all.ics" style="font-size: 12px; padding: 6px 12px;">Copy Link for Google Calendar</button>
+                <a id="cal-webcal-link" href="webcal://lorettasledger.org/calendars/all.ics" class="btn-brief" style="font-size: 12px; padding: 6px 12px;">Subscribe in Calendar</a>
+                <button id="cal-copy-btn" type="button" class="btn-secondary" onclick="copyCalendarLink(this)" data-url="https://lorettasledger.org/calendars/all.ics" style="font-size: 12px; padding: 6px 12px;">Copy Link for Google Calendar</button>
                 <a id="cal-download-link" href="calendars/all.ics" download style="font-size: 12px; color: var(--oxblood); text-decoration: underline; margin-left: 6px;">Download .ics file</a>
             </div>
         </div>
@@ -529,8 +529,8 @@
 
         if (titleEl) titleEl.innerText = feed.title;
         if (descEl) descEl.innerText = feed.desc;
-        var httpUrl = "https://thecorcoran.github.io/Ledger/calendars/" + feed.slug + ".ics";
-        var webcalUrl = "webcal://thecorcoran.github.io/Ledger/calendars/" + feed.slug + ".ics";
+        var httpUrl = "https://lorettasledger.org/calendars/" + feed.slug + ".ics";
+        var webcalUrl = "webcal://lorettasledger.org/calendars/" + feed.slug + ".ics";
         if (webcalEl) webcalEl.href = webcalUrl;
         if (copyBtn) copyBtn.setAttribute("data-url", httpUrl);
         if (dlLink) dlLink.href = "calendars/" + feed.slug + ".ics";
