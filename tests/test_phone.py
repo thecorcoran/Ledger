@@ -71,6 +71,15 @@ class Phone(unittest.TestCase):
         self.assertFalse((self.out / "briefs" / "road-rules.html").exists())
         self.assertNotIn("road-rules", (self.out / "briefs" / "brief-a.html").read_text())
 
+    def test_connecting_a_domain_moves_the_links(self):
+        ics = self.out / "all.ics"
+        ics.write_bytes(b"URL:https://thecorcoran.github.io/Ledger/briefs/a.html\r\n")
+        phone.build()
+        self.assertIn(b"github.io", ics.read_bytes())
+        (self.out / "CNAME").write_text("lorettasledger.org\n")
+        phone.build()
+        self.assertEqual(ics.read_bytes(), b"URL:https://lorettasledger.org/briefs/a.html\r\n")
+
     def test_workflow_guards(self):
         root = Path(export.__file__).resolve().parent.parent / ".github" / "workflows"
         wf = yaml.safe_load((root / "phone.yml").read_text())

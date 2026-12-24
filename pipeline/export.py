@@ -28,6 +28,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import yaml
 
 from pipeline import content, pages
+from pipeline.address import site_url
 from pipeline.calendar import build_and_export_calendars
 from pipeline.clock import today
 from pipeline.db import DEFAULT_DB_PATH, get_db_connection
@@ -1566,8 +1567,8 @@ def build_calendar_picker_widget_html(today_str: str = DEFAULT_TODAY_STR, root_p
             <div id="cal-feed-desc" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;">All public hearings, votes, and documented comment deadlines across Thurston County and the City of Olympia.</div>
             
             <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                <a id="cal-webcal-link" href="webcal://thecorcoran.github.io/Ledger/calendars/all.ics" class="btn-brief" style="font-size: 12px; padding: 6px 12px;">Subscribe in Calendar</a>
-                <button id="cal-copy-btn" type="button" class="btn-secondary" onclick="copyCalendarLink(this)" data-url="https://thecorcoran.github.io/Ledger/calendars/all.ics" style="font-size: 12px; padding: 6px 12px;">Copy Link for Google Calendar</button>
+                <a id="cal-webcal-link" href="{site_url().replace("https:", "webcal:")}/calendars/all.ics" class="btn-brief" style="font-size: 12px; padding: 6px 12px;">Subscribe in Calendar</a>
+                <button id="cal-copy-btn" type="button" class="btn-secondary" onclick="copyCalendarLink(this)" data-url="{site_url()}/calendars/all.ics" style="font-size: 12px; padding: 6px 12px;">Copy Link for Google Calendar</button>
                 <a id="cal-download-link" href="{root_prefix}calendars/all.ics" download style="font-size: 12px; color: var(--oxblood); text-decoration: underline; margin-left: 6px;">Download .ics file</a>
             </div>
         </div>
@@ -1609,8 +1610,8 @@ def build_calendar_picker_widget_html(today_str: str = DEFAULT_TODAY_STR, root_p
 
         if (titleEl) titleEl.innerText = feed.title;
         if (descEl) descEl.innerText = feed.desc;
-        var httpUrl = "https://thecorcoran.github.io/Ledger/calendars/" + feed.slug + ".ics";
-        var webcalUrl = "webcal://thecorcoran.github.io/Ledger/calendars/" + feed.slug + ".ics";
+        var httpUrl = "{site_url()}/calendars/" + feed.slug + ".ics";
+        var webcalUrl = "{site_url().replace("https:", "webcal:")}/calendars/" + feed.slug + ".ics";
         if (webcalEl) webcalEl.href = webcalUrl;
         if (copyBtn) copyBtn.setAttribute("data-url", httpUrl);
         if (dlLink) dlLink.href = "{root_prefix}calendars/" + feed.slug + ".ics";
@@ -2174,7 +2175,7 @@ def export_site_content(
 
         if md_source:
             html_body = markdown_to_html(md_source)
-            canonical_url = f"https://thecorcoran.github.io/Ledger/briefs/brief-{it['id']}.html"
+            canonical_url = f"{site_url()}/briefs/brief-{it['id']}.html"
             top_share_html, bottom_share_html = build_brief_share_html(it, canonical_url)
 
             # Insert top_share_html right below the docket metadata header and before the first section

@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ledger-2026-county-road-standards-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20260915T140000
 DTEND;TZID=America/Los_Angeles:20260915T153000
 SUMMARY:Public Hearing: County holds hearing on 2026 county road standards
@@ -36,7 +36,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-2027-2032-county-tip-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261006T140000
 DTEND;TZID=America/Los_Angeles:20261006T153000
 SUMMARY:Public Hearing: County holds hearing on six-year road and transit plan
@@ -46,7 +46,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-baldwin-open-space-application-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261124T140000
 DTEND;TZID=America/Los_Angeles:20261124T153000
 SUMMARY:Public Hearing: County reviews Baldwin open space tax application
@@ -56,7 +56,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-county-road-speed-limit-ordinance-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261006T140000
 DTEND;TZID=America/Los_Angeles:20261006T153000
 SUMMARY:Public Hearing: County holds hearing on county road speed limits
@@ -66,7 +66,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-detention-facilities-moratorium-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20260805T140000
 DTEND;TZID=America/Los_Angeles:20260805T153000
 SUMMARY:Public Hearing: County holds hearing on pause for detention facilities
@@ -76,7 +76,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-grand-mound-193rd-rezone-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20260916T183000
 DTEND;TZID=America/Los_Angeles:20260916T203000
 SUMMARY:Public Meeting: Planning Commission reviews Grand Mound 193rd land use and zone change
@@ -86,7 +86,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-sanitary-code-article-iii-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261013T153000
 DTEND;TZID=America/Los_Angeles:20261013T170000
 SUMMARY:Public Hearing: Health Board weighs updates to county drinking water code
@@ -96,7 +96,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-south-thurston-economic-initiative-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261218T140000
 DTEND;TZID=America/Los_Angeles:20261218T153000
 SUMMARY:Public Meeting: County reviews South Thurston Economic Development Initiative
@@ -106,7 +106,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-2-03-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261006T140000
 DTEND;TZID=America/Los_Angeles:20261006T153000
 SUMMARY:Public Hearing: County holds hearing on Title 2 conduct rules for county buildings
@@ -116,7 +116,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-01-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261021T183000
 DTEND;TZID=America/Los_Angeles:20261021T203000
 SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.01: General Provisions (DRAFT)
@@ -126,7 +126,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-03-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.03: Definitions
@@ -136,7 +136,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-05-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.05: Administrative Procedures
@@ -146,7 +146,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-20-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20260715T183000
 DTEND;TZID=America/Los_Angeles:20260715T203000
 SUMMARY:Public Meeting: Planning Commission reviews rules for flood areas
@@ -156,7 +156,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-25-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261007T183000
 DTEND;TZID=America/Los_Angeles:20261007T203000
 SUMMARY:Public Hearing: Planning Commission: CAO Public Hearing Draft - Clean Copy, 11/18/2026
@@ -166,7 +166,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-30-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261007T183000
 DTEND;TZID=America/Los_Angeles:20261007T203000
 SUMMARY:Public Meeting: Planning Commission reviews draft rules for wetlands and wildlife habitat
@@ -176,7 +176,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-35-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261021T183000
 DTEND;TZID=America/Los_Angeles:20261021T203000
 SUMMARY:Public Meeting: Planning Commission reviews critical area rules Chapter 24.35: Special Reports (DRAFT)
@@ -186,7 +186,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-50-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission: CAO Chapter 24.50: Existing Nonconforming Uses, Structures and Lots
@@ -196,7 +196,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-55-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261021T183000
 DTEND;TZID=America/Los_Angeles:20261021T203000
 SUMMARY:Public Meeting: Planning Commission: CAO Chapter 24.55: Subdivision in Critical Areas (DRAFT)
@@ -206,7 +206,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-70-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261021T183000
 DTEND;TZID=America/Los_Angeles:20261021T203000
 SUMMARY:Public Meeting: Planning Commission: CAO Chapter 24.70: Surety Agreements and Bonds (DRAFT)
@@ -216,7 +216,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcc-chapter-24-91-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261021T183000
 DTEND;TZID=America/Los_Angeles:20261021T203000
 SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.91: changes (DRAFT)
@@ -226,7 +226,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-tcd-rate-adjustment-ordinance-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261020T140000
 DTEND;TZID=America/Los_Angeles:20261020T153000
 SUMMARY:Public Hearing: County weighs new rates to fund Thurston Conservation District
@@ -236,7 +236,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-2026-2027-midterm-revenue-and-budget-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261207T140000
 DTEND;TZID=America/Los_Angeles:20261207T153000
 SUMMARY:Public Hearing: County holds hearing on 2026-2027 Midterm: Revenue and Budget
@@ -246,7 +246,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-board-of-county-commissioners-busine-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261215T140000
 DTEND;TZID=America/Los_Angeles:20261215T153000
 SUMMARY:Public Meeting: County weighs Board of County Commissioners Business Meeting
@@ -256,7 +256,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-county-closed-in-observance-of-veter-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261111T140000
 DTEND;TZID=America/Los_Angeles:20261111T153000
 SUMMARY:Public Meeting: County weighs County Closed in Observance of Veteran's Day
@@ -266,7 +266,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-county-commissioner-working-lands-fa-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261005T140000
 DTEND;TZID=America/Los_Angeles:20261005T153000
 SUMMARY:Public Meeting: County Commissioners join Working Lands Farm Tour
@@ -276,7 +276,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-finance-committee-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261026T170000
 DTEND;TZID=America/Los_Angeles:20261026T190000
 SUMMARY:Public Meeting: Finance Committee weighs Finance Committee
@@ -286,7 +286,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-housing-and-urban-developmentprogram-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261124T140000
 DTEND;TZID=America/Los_Angeles:20261124T153000
 SUMMARY:Public Hearing: County holds hearing on Housing and Urban DevelopmentProgram Year 2025 Consolidated...
@@ -296,7 +296,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-joint-codes-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission reviews Joint Codes
@@ -306,7 +306,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-memorandum-joint-codes-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission weighs Memorandum - Joint Codes
@@ -316,7 +316,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-mud-bay-smap-briefing-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261021T183000
 DTEND;TZID=America/Los_Angeles:20261021T203000
 SUMMARY:Public Meeting: Planning Commission reviews Mud Bay SMAP Briefing
@@ -326,7 +326,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-mud-bay-smap-proposed-actions-draft-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261021T183000
 DTEND;TZID=America/Los_Angeles:20261021T203000
 SUMMARY:Public Meeting: Planning Commission weighs Mud Bay SMAP Proposed Actions (DRAFT)
@@ -336,7 +336,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-py25-annual-action-plan-substantial-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261124T140000
 DTEND;TZID=America/Los_Angeles:20261124T153000
 SUMMARY:Public Hearing: County holds hearing on PY25 Annual Action Plan Substantial Amendment
@@ -346,7 +346,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-special-meeting-notice-reception-for-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261201T140000
 DTEND;TZID=America/Los_Angeles:20261201T153000
 SUMMARY:Public Meeting: County weighs Special Meeting Notice: Reception for Retiring Elected Officials
@@ -356,7 +356,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-thurston-special-meeting-thurston-county-legi-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261116T140000
 DTEND;TZID=America/Los_Angeles:20261116T153000
 SUMMARY:Public Meeting: County weighs Special Meeting: Thurston County Legislative Luncheon
@@ -366,7 +366,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-yelm-rainier-tenino-trail-transfer-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134756Z
+DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261020T140000
 DTEND;TZID=America/Los_Angeles:20261020T153000
 SUMMARY:Public Hearing: County holds hearing on transferring part of Yelm-Rainier Tenino Trail

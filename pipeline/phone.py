@@ -14,6 +14,7 @@ import sys
 from typing import Any, Dict, Optional, Tuple
 
 from pipeline import content
+from pipeline.address import update_links
 from pipeline.clock import today
 from pipeline.export import DOCS_DIR, SNAPSHOT, write_written_pages
 
@@ -95,6 +96,7 @@ def approve(body: str, comment: str) -> str:
 
 def build() -> None:
     write_written_pages([DOCS_DIR], json.loads(SNAPSHOT.read_text(encoding="utf-8")), today())
+    update_links(DOCS_DIR)
 
 
 def main() -> None:

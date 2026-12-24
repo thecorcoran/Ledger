@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from pipeline.db import init_db, get_db_connection, seed_upstream_actors
+from pipeline.address import site_url
 from pipeline.analyze import draft_item
 from pipeline.review import approve_draft
 from pipeline.export import export_site_content, export_pdf_html, markdown_to_html
@@ -152,7 +153,7 @@ class TestExport(unittest.TestCase):
         self.assertIn('<meta property="og:site_name" content="Loretta\'s Ledger">', html)
         self.assertIn('property="og:title"', html)
         self.assertIn('property="og:description"', html)
-        self.assertIn(f'property="og:url" content="https://thecorcoran.github.io/Ledger/briefs/brief-{self.item_id}.html"', html)
+        self.assertIn(f'property="og:url" content="{site_url()}/briefs/brief-{self.item_id}.html"', html)
         self.assertIn('<meta name="twitter:card" content="summary">', html)
 
         # 2. Simplified one-line Share · Ask a question bar
