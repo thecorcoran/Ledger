@@ -1,12 +1,14 @@
 """Unified one-click pipeline runner for Loretta's Ledger."""
 
 import argparse
+import sqlite3
 import sys
 import time
+from datetime import date
 from pathlib import Path
-from typing import Dict, Any
+from typing import Any, Dict, Optional
 
-from pipeline.db import init_db, seed_upstream_actors, get_db_connection
+from pipeline.db import DEFAULT_DB_PATH, init_db, seed_upstream_actors, get_db_connection
 from pipeline.ingest import run_ingest
 from pipeline.classify import run_classify
 from pipeline.upstream.detect import run_detect
@@ -18,7 +20,7 @@ from pipeline.export import export_site_content
 
 def format_export_summary(export_stats: Dict[str, Any]) -> str:
     """Formats export stats reporting only what the exporter actually returns without KeyError."""
-    lines = ["  OK: Site generated in docs/ and site/_site/"]
+    lines = ["  OK: Site generated in docs/"]
     label_map = {
         "matters": "Matters Tracked",
         "briefs": "Approved Policy Briefs",
@@ -29,6 +31,25 @@ def format_export_summary(export_stats: Dict[str, Any]) -> str:
         label = label_map.get(key, key.replace("_", " ").title())
         lines.append(f"      - {value} {label}")
     return "\n".join(lines)
+
+
+def backup_database(db_path: Path = DEFAULT_DB_PATH) -> Optional[Path]:
+    """Keeps one copy of the database per week in data/backups. The last 12 are kept."""
+    if not db_path.exists():
+        return None
+    folder = db_path.parent / "backups"
+    folder.mkdir(exist_ok=True)
+    year, week, _ = date.today().isocalendar()
+    target = folder / f"ledger-{year}-W{week:02d}.db"
+    if not target.exists():
+        src, dst = sqlite3.connect(db_path), sqlite3.connect(target)
+        with dst:
+            src.backup(dst)
+        src.close()
+        dst.close()
+    for old in sorted(folder.glob("ledger-*.db"))[:-12]:
+        old.unlink()
+    return target
 
 
 def run_full_pipeline(
@@ -48,6 +69,7 @@ def run_full_pipeline(
 
     # 1. Database Init & Seeding
     print("\n[Step 1/6] Initializing Database & Upstream Registry...")
+    backup_database()
     init_db()
     seeded = seed_upstream_actors()
     print(f"  OK: Database verified. Upstream actors seeded: {seeded}")
@@ -64,6 +86,9 @@ def run_full_pipeline(
         )
         results["ingest"] = ingest_stats
         for src, st in ingest_stats.items():
+            if st.get("error"):
+                print(f"  COULD NOT READ {src.upper()}: {st['error']}. Try again later, or check that agenda by hand.")
+                continue
             print(f"  OK [{src.upper()}]: Created {st['items_created']} new items | Skipped {st['items_skipped']} existing")
     except Exception as e:
         print(f"  WARNING: Ingest encountered an issue: {e}")
@@ -95,7 +120,7 @@ def run_full_pipeline(
         conn.close()
 
     # 5. Generate Drafts
-    print("\n[Step 5/6] Generating Litmus Test Briefs...")
+    print("\n[Step 5/6] Preparing Blank Brief Outlines...")
     conn = get_db_connection()
     try:
         drafts_created = run_drafts(conn, limit=draft_limit)

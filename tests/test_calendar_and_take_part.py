@@ -4,6 +4,7 @@ import os
 import re
 import sqlite3
 import tempfile
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,7 +14,8 @@ from pipeline.calendar import (
     build_and_export_calendars,
     load_calendar_config,
 )
-from pipeline.db import get_db_connection
+from pipeline.db import get_db_connection, init_db
+from pipeline.matters import link_matters
 from pipeline.export import (
     load_contacts_config,
     resolve_contact_entity,
@@ -29,12 +31,29 @@ from pipeline.export import (
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 
+def sample_db(folder: str):
+    """A small database with one hearing that has a comment deadline."""
+    path = Path(folder) / "t.db"
+    init_db(path)
+    conn = get_db_connection(path)
+    conn.execute(
+        """INSERT INTO items (id, source_id, jurisdiction, title, url, body_text, meeting_date, comment_deadline, hash)
+           VALUES ('h1', 'thurston', 'thurston', 'Public Hearing: Proposed Ordinance on County Road Standards',
+                   'https://example.com/h1', 'Body: Board of County Commissioners', '2026-10-20', '2026-10-19', 'h1')"""
+    )
+    conn.commit()
+    link_matters(conn, today_str="2026-10-13")
+    return conn
+
+
 class TestCalendarFeeds(unittest.TestCase):
     def setUp(self):
-        self.conn = get_db_connection()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.conn = sample_db(self.tmp.name)
 
     def tearDown(self):
         self.conn.close()
+        self.tmp.cleanup()
 
     def test_calendar_uids_stable(self):
         """Stable UIDs format: ledger-{slug}-{event_type}@{domain} and identical across runs."""
@@ -180,23 +199,25 @@ class TestHowToTakePartAndBriefContacts(unittest.TestCase):
 
     def test_site_export_generates_pages_and_footer_links(self):
         """Export must generate how-to-take-part.html, calendar.html, calendar feeds, and keep main nav intact."""
-        conn = get_db_connection()
+        tmp = tempfile.TemporaryDirectory()
+        conn = sample_db(tmp.name)
+        out = Path(tmp.name) / "out"
         try:
-            stats = export_site_content(conn)
+            stats = export_site_content(conn, out_dirs=[out], today_str="2026-10-13")
             self.assertGreater(stats.get("calendar_events", 0), 0)
             self.assertGreater(stats.get("calendar_feeds", 0), 0)
 
             # Check files exist
-            how_to_path = ROOT_DIR / "docs" / "how-to-take-part.html"
-            cal_path = ROOT_DIR / "docs" / "calendar.html"
-            feed_path = ROOT_DIR / "docs" / "calendars" / "thurston.ics"
+            how_to_path = out / "how-to-take-part.html"
+            cal_path = out / "calendar.html"
+            feed_path = out / "calendars" / "thurston.ics"
 
             self.assertTrue(how_to_path.exists())
             self.assertTrue(cal_path.exists())
             self.assertTrue(feed_path.exists())
 
             # Check footer on Home page
-            index_path = ROOT_DIR / "docs" / "index.html"
+            index_path = out / "index.html"
             index_html = index_path.read_text(encoding="utf-8")
             self.assertIn('href="how-to-take-part.html"', index_html)
             self.assertIn('href="calendar.html"', index_html)
@@ -206,7 +227,7 @@ class TestHowToTakePartAndBriefContacts(unittest.TestCase):
             self.assertIn('<nav class="ledger-nav">', index_html)
 
             # Check "How to take part" promo block on Home
-            self.assertIn("How to Take Part in Local Decisions", index_html)
+            self.assertIn("How to take part", index_html)
 
             # Check how-to-take-part.html content
             how_to_html = how_to_path.read_text(encoding="utf-8")
@@ -220,6 +241,7 @@ class TestHowToTakePartAndBriefContacts(unittest.TestCase):
 
         finally:
             conn.close()
+            tmp.cleanup()
 
 
 if __name__ == "__main__":

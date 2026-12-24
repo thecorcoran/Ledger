@@ -5,7 +5,7 @@
 
 timezone: "America/Los_Angeles"
 domain: "lorettas-ledger.local"
-base_url: "https://thecorcoran.github.io/Ledger"
+# The site address comes from docs/CNAME. See pipeline/address.py.
 
 feeds:
   all:

@@ -18,16 +18,21 @@ import json
 import re
 import socketserver
 import sqlite3
+import subprocess
 import sys
 import urllib.parse
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
+from typing import Any, Dict, Optional
 import yaml
 
+from pipeline import content
+from pipeline.clock import today
 from pipeline.db import DEFAULT_DB_PATH, get_db_connection
 from pipeline.review import approve_draft, reject_draft
-from pipeline.export import export_site_content, markdown_to_html
+from pipeline.export import export_site_content, load_contacts_config, markdown_to_html, resolve_contact_entity
+from pipeline.packet import build_packet
+from pipeline.quality import approval_problems
 from pipeline.matters import (
     approve_matter_update,
     close_matter,
@@ -168,40 +173,6 @@ def query_matter_documents(matter_id: str, question: str, conn: Optional[sqlite3
             }
 
         q_lower = question.lower()
-        if any(k in q_lower for k in ("fee", "cost", "dollar", "rate", "charge", "19.5.2")):
-            has_fee_table = any("fee table" in d.get("text", "").lower() or "$" in d.get("text", "") for d in docs)
-            if not has_fee_table:
-                return {
-                    "question": question,
-                    "answer": "The documents do not say.\n\nThe published Hearing Notice ([Hearing Notice p. 1](https://www.thurstoncountywa.gov/media/35264)) states that the hearing is to amend 'Article I, sections 19.5.2, and Article III of the Sanitary Code for Thurston County,' but the published packet omits the amended fee table and does not specify proposed fee dollar amounts or percentage increases.",
-                    "citations": ["Hearing Notice p. 1"],
-                    "documents_examined": doc_titles,
-                }
-
-        if any(k in q_lower for k in ("single-home", "single home", "single family", "private well", "individual well", "two-party", "two party", "shared well")):
-            return {
-                "question": question,
-                "answer": "The documents do not say.\n\nThe published Hearing Notice ([Hearing Notice p. 1](https://www.thurstoncountywa.gov/media/35264)) references amending Article III for drinking water supplies, but does not include draft text specifying new testing, inspection, or replacement rules for individual private single-family residential wells or two-party shared wells. Under state rule WAC 246-291-005(2), individual private single-family wells are exempt from state Group B regulations.",
-                "citations": ["Hearing Notice p. 1", "WAC 246-291-005(2)"],
-                "documents_examined": doc_titles,
-            }
-
-        if any(k in q_lower for k in ("farm", "irrigation", "agriculture", "agricultural")):
-            return {
-                "question": question,
-                "answer": "The documents do not say.\n\nAgricultural and commercial irrigation wells without potable drinking water connections are regulated under Department of Ecology water rights (RCW 90.03 and 90.44). The published Article III hearing notice ([Hearing Notice p. 1](https://www.thurstoncountywa.gov/media/35264)) omits agricultural irrigation-only wells.",
-                "citations": ["Hearing Notice p. 1"],
-                "documents_examined": doc_titles,
-            }
-
-        if any(k in q_lower for k in ("when", "time", "date", "room", "where", "hearing", "contact", "clerk", "email", "phone", "deadline")):
-            return {
-                "question": question,
-                "answer": "The Thurston County Board of Health will hold a public hearing on Tuesday, October 13, 2026, at 4:15 PM in Room 110 of the Atrium, 3000 Pacific Ave. SE, Olympia, WA 98501 ([Hearing Notice p. 1](https://www.thurstoncountywa.gov/media/35264)). Requests for additional information may be made to Melanie Bruno, Interim Board of Health Clerk, at (360) 867-2685 or phss_boards@co.thurston.wa.us. Written comments may be submitted via email by 1:15 PM on October 12, 2026, or submitted in person at the hearing.",
-                "citations": ["Hearing Notice p. 1"],
-                "documents_examined": doc_titles,
-            }
-
         # Search pages
         words = [w for w in re.findall(r"\w{4,}", q_lower) if w not in ("what", "when", "where", "which", "does", "this", "that", "about", "matter")]
         matches = []
@@ -242,6 +213,7 @@ def generate_html_dashboard(
     selected_matter_id: Optional[str] = None,
     approved_draft_id: Optional[int] = None,
     active_tab: str = "review",
+    message: str = "",
 ) -> str:
     """Generates the 5-tab editorial dashboard:
     Tabs: Review | Links to confirm | Alerts | Published | Archive
@@ -283,7 +255,7 @@ def generate_html_dashboard(
             LEFT JOIN drafts d ON mb.item_id = d.item_id AND d.kind = 'brief'
             WHERE m.archive_state = 'active'
               AND (m.needs_review = 1 OR mb.reviewed = 0 OR (d.id IS NOT NULL AND d.reviewed = 0))
-            ORDER BY m.woke_from_dormant DESC, m.is_test_case DESC, m.last_action_date DESC, m.id ASC
+            ORDER BY (m.next_action_date IS NULL) ASC, m.next_action_date ASC, m.last_action_date DESC, m.id ASC
             """
         ).fetchall()
 
@@ -320,8 +292,15 @@ def generate_html_dashboard(
         ).fetchall()
 
         waiting_count = len(review_matters)
+        past_matters = conn.execute(
+            """SELECT id, stable_id, title, plain_title, last_action_date FROM matters
+               WHERE archive_state = 'active' AND last_action_date < ? AND last_action_date >= date(?, '-60 days')
+                 AND (next_action_date IS NULL OR next_action_date < ?)
+               ORDER BY last_action_date DESC""",
+            (today(), today(), today()),
+        ).fetchall()
 
-        # Check contacts verification age (flag > 90 days)
+        # Check contacts verification age (flag > 60 days)
         contacts_path = Path(__file__).resolve().parent.parent / "config" / "contacts.yaml"
         stale_contacts = []
         if contacts_path.exists():
@@ -333,7 +312,7 @@ def generate_html_dashboard(
                         try:
                             v_dt = datetime.strptime(v_str, "%Y-%m-%d")
                             age = (datetime.now() - v_dt).days
-                            if age > 90:
+                            if age > 60:
                                 stale_contacts.append(f"{cinfo.get('entity_name', cid)} ({age}d)")
                         except Exception:
                             stale_contacts.append(f"{cinfo.get('entity_name', cid)}")
@@ -639,14 +618,16 @@ def generate_html_dashboard(
                 <form method="POST" action="/action/approve" style="display:inline;">
                     <input type="hidden" name="draft_id" value="{draft_id_val}">
                     <input type="hidden" name="matter_id" value="{html.escape(active_matter['id'])}">
-                    <button type="submit" class="btn btn-green">&#10003; Approve Update</button>
+                    <button type="submit" class="btn btn-green">&#10003; Approve brief</button>
                 </form>
+
+                <a class="btn btn-secondary" href="/packet?matter_id={urllib.parse.quote(active_matter['id'])}" style="text-decoration:none;">Build my packet</a>
 
                 <button type="button" class="btn btn-blue" onclick="toggleEditMode();">&#9998; Edit Living Brief</button>
 
                 <form method="POST" action="/action/close-matter" style="display:inline;">
                     <input type="hidden" name="matter_id" value="{html.escape(active_matter['id'])}">
-                    <button type="submit" class="btn btn-secondary">Move to Closed Archive</button>
+                    <button type="submit" class="btn btn-secondary">Ignore (move to archive)</button>
                 </form>
             </div>
 
@@ -865,7 +846,7 @@ def generate_html_dashboard(
     if stale_contacts:
         contacts_warning_html = f"""
         <div class="alert alert-warning" style="background:rgba(234, 179, 8, 0.15); border:1px solid #eab308; color:#fde047; padding:12px 16px; border-radius:6px; margin-bottom:20px; font-size:13px;">
-            <strong>&#9888; Contact Verification Warning:</strong> The following contacts in config/contacts.yaml were verified over 90 days ago: <em>{', '.join(stale_contacts)}</em>. Please re-verify against official directories.
+            <strong>&#9888; Contact Verification Warning:</strong> The following contacts in config/contacts.yaml were verified over 60 days ago: <em>{', '.join(stale_contacts)}</em>. Please re-verify against official directories.
         </div>
         """
 
@@ -897,7 +878,32 @@ def generate_html_dashboard(
         </div>
         """
 
-    banner_html = approved_banner_html + waiting_banner_html
+    message_html = f'<div class="alert alert-warning" style="background:rgba(234,179,8,.15);border:1px solid #eab308;color:#fde047;padding:12px 16px;border-radius:6px;margin-bottom:20px;white-space:pre-line">{html.escape(message)}</div>' if message else ""
+    banner_html = message_html + approved_banner_html + waiting_banner_html
+
+    written_rows = "".join(
+        f"""<div class="draft-row"><strong>{html.escape(str(b.get('title')))}</strong>
+        <div style="font-size:12px;color:#94a3b8">content/briefs/{html.escape(b['slug'])}.md{' &bull; Not ready: ' + html.escape('; '.join(content.problems(b))) if content.problems(b) else ''}</div>
+        <details><summary>Read it</summary><div class="draft-rendered">{markdown_to_html(b['markdown'])}</div></details>
+        <form method="POST" action="/action/approve-written"><input type="hidden" name="slug" value="{html.escape(b['slug'])}">
+        <button type="submit" class="btn btn-green">&#10003; Approve</button></form></div>"""
+        for b in content.waiting()
+    )
+    written_html = f'<div class="section"><h2>Hand-written briefs waiting for you</h2>{written_rows}</div>' if written_rows else ""
+
+    done = {str(o.get("matter")) for o in content.load_outcomes()}
+    no_outcome = [m for m in past_matters if m["id"] not in done and str(m["stable_id"]) not in done]
+    outcome_rows = "".join(
+        f"""<details class="draft-row"><summary><strong>{html.escape(m['plain_title'] or m['title'])}</strong> ({html.escape(m['last_action_date'])})</summary>
+        <form method="POST" action="/action/record-outcome">
+        <input type="hidden" name="matter" value="{html.escape(m['stable_id'] or m['id'])}"><input type="hidden" name="title" value="{html.escape(m['plain_title'] or m['title'])}">
+        <label>What happened, in one or two sentences<br><textarea name="result" rows="2" class="text-editor" required></textarea></label><br>
+        <label>Date <input type="date" name="date" value="{html.escape(m['last_action_date'])}" required></label>
+        <label>Link to the record <input type="url" name="source" size="40" required></label>
+        <button type="submit" class="btn btn-green">Save</button></form></details>"""
+        for m in no_outcome[:10]
+    )
+    outcomes_html = f'<div class="section"><h2>Needs an outcome ({len(no_outcome)})</h2><p class="muted-text">These meetings are over. Record what happened so readers can see it.</p>{outcome_rows}</div>' if no_outcome else ""
     alerts_total = len(woken_matters) + len(testcase_matters) + len(pattern_alerts)
 
     return f"""<!DOCTYPE html>
@@ -1253,6 +1259,9 @@ def generate_html_dashboard(
                     <p class="notice-banner">This page runs only on your computer. Nothing here is public until you approve it and push.</p>
                 </div>
                 <div style="display: flex; gap: 10px;">
+                    <form method="POST" action="/action/publish" style="margin:0" onsubmit="return confirm('Publish everything you have approved to the public site?')">
+                        <button type="submit" class="btn btn-green" style="font-size: 13px; padding: 7px 14px;">Publish approved work</button>
+                    </form>
                     <a href="/docs/briefs.html" target="_blank" class="btn btn-secondary" style="text-decoration: none; font-size: 13px; padding: 7px 14px;">
                         Public Matter Tracker &rarr;
                     </a>
@@ -1288,6 +1297,7 @@ def generate_html_dashboard(
 
         <!-- TAB 1: REVIEW -->
         <div id="panel-review" class="tab-panel {'active' if active_tab == 'review' else ''}">
+            {written_html}
             <div class="section">
                 <h2>Matters with Unreviewed Updates ({waiting_count})</h2>
                 <p class="muted-text" style="margin-bottom: 16px;">Only matters with unreviewed updates ('Update to review') appear here, with a summary of what is new since you last approved.</p>
@@ -1298,6 +1308,7 @@ def generate_html_dashboard(
                 <h2>Matter &amp; Living Brief Review</h2>
                 {draft_view_html}
             </div>
+            {outcomes_html}
         </div>
 
         <!-- TAB 2: LINKS TO CONFIRM -->
@@ -1410,6 +1421,23 @@ class DashboardHandler(http.server.BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(res).encode("utf-8"))
             return
 
+        if path == "/packet":
+            mid = query.get("matter_id", [""])[0]
+            conn = get_db_connection()
+            try:
+                text = build_packet(conn, mid)
+            except KeyError:
+                self.send_error(404, "No such matter")
+                return
+            finally:
+                conn.close()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/markdown; charset=utf-8")
+            self.send_header("Content-Disposition", f'attachment; filename="packet-{re.sub(r"[^a-z0-9-]", "", mid.lower())}.md"')
+            self.end_headers()
+            self.wfile.write(text.encode("utf-8"))
+            return
+
         selected_id = None
         if "draft_id" in query:
             try:
@@ -1432,13 +1460,27 @@ class DashboardHandler(http.server.BaseHTTPRequestHandler):
             selected_matter_id=selected_matter_id,
             approved_draft_id=approved_id,
             active_tab=active_tab,
+            message=query.get("message", [""])[0][:2000],
         )
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.end_headers()
         self.wfile.write(html_content.encode("utf-8"))
 
+    def _back(self, message: str = "", **params):
+        """Returns to the review page with a plain message."""
+        if message:
+            params["message"] = message
+        self.send_response(303)
+        self.send_header("Location", "/?" + urllib.parse.urlencode({"tab": "review", **params}))
+        self.end_headers()
+
     def do_POST(self):
+        # Only this page may use these buttons, not another site open in the browser.
+        origin = self.headers.get("Origin")
+        if origin and urllib.parse.urlparse(origin).netloc != self.headers.get("Host"):
+            self.send_error(403, "This request did not come from the review page")
+            return
         content_length = int(self.headers.get("Content-Length", 0))
         post_data = self.rfile.read(content_length).decode("utf-8")
         params = urllib.parse.parse_qs(post_data)
@@ -1458,6 +1500,10 @@ class DashboardHandler(http.server.BaseHTTPRequestHandler):
             if self.path == "/action/approve":
                 draft_id = int(params.get("draft_id", [0])[0] or 0)
                 matter_id = params.get("matter_id", [""])[0]
+                problems = check_before_approval(conn, draft_id, matter_id)
+                if problems:
+                    self._back("Not approved yet. Fix these first:\n- " + "\n- ".join(problems), matter_id=matter_id)
+                    return
                 if draft_id:
                     approve_draft(conn, draft_id)
                 if matter_id:
@@ -1466,6 +1512,30 @@ class DashboardHandler(http.server.BaseHTTPRequestHandler):
                 self.send_response(303)
                 self.send_header("Location", f"/?tab=review&approved={draft_id}")
                 self.end_headers()
+                return
+
+            elif self.path in ("/action/approve-written", "/action/record-outcome"):
+                g = lambda k: params.get(k, [""])[0].strip()
+                try:
+                    if self.path.endswith("approve-written"):
+                        content.approve_written(g("slug"))
+                        note = "Approved. It goes public when you press Publish approved work."
+                    else:
+                        content.record_outcome(g("matter"), g("title"), g("result"), g("date"), g("source"))
+                        note = "Outcome saved. It goes public when you press Publish approved work."
+                    export_site_content(conn)
+                except (ValueError, FileNotFoundError) as e:
+                    note = str(e)
+                self._back(note)
+                return
+
+            elif self.path == "/action/publish":
+                root = Path(__file__).resolve().parent.parent
+                done = subprocess.run([str(root / "ledger"), "push"], cwd=root, capture_output=True, text=True, timeout=300)
+                if done.returncode == 0:
+                    self._back("Published. The public site updates in a minute or two.")
+                else:
+                    self._back("Nothing was published. The computer said:\n" + (done.stderr or done.stdout)[-900:])
                 return
 
             elif self.path == "/action/reject":
@@ -1481,23 +1551,7 @@ class DashboardHandler(http.server.BaseHTTPRequestHandler):
             elif self.path == "/action/save-edit":
                 draft_id = int(params.get("draft_id", [0])[0] or 0)
                 matter_id = params.get("matter_id", [""])[0]
-                new_markdown = params.get("markdown", [""])[0]
-                if new_markdown:
-                    if draft_id:
-                        conn.execute(
-                            "UPDATE drafts SET markdown = ? WHERE id = ?",
-                            (new_markdown, draft_id),
-                        )
-                    if matter_id:
-                        conn.execute(
-                            "UPDATE matter_briefs SET markdown = ?, reviewed = 0 WHERE matter_id = ?",
-                            (new_markdown, matter_id),
-                        )
-                        conn.execute(
-                            "UPDATE matters SET needs_review = 1 WHERE id = ?",
-                            (matter_id,),
-                        )
-                    conn.commit()
+                save_edit(conn, draft_id, matter_id, params.get("markdown", [""])[0])
                 self.send_response(303)
                 loc = f"/?tab=review&matter_id={urllib.parse.quote(matter_id)}#draft-view" if matter_id else f"/?tab=review&draft_id={draft_id}#draft-view"
                 self.send_header("Location", loc)
@@ -1558,9 +1612,51 @@ class DashboardHandler(http.server.BaseHTTPRequestHandler):
         pass
 
 
+def save_edit(conn, draft_id: int, matter_id: str, markdown: str) -> None:
+    """Saves edited text. Any edit needs a fresh approval before it can be published."""
+    if not markdown:
+        return
+    if draft_id:
+        conn.execute("UPDATE drafts SET markdown = ?, reviewed = 0, reviewed_at = NULL WHERE id = ?", (markdown, draft_id))
+    if matter_id:
+        conn.execute("UPDATE matter_briefs SET markdown = ?, reviewed = 0 WHERE matter_id = ?", (markdown, matter_id))
+        conn.execute("UPDATE matters SET needs_review = 1 WHERE id = ?", (matter_id,))
+        conn.execute(
+            """UPDATE drafts SET reviewed = 0, reviewed_at = NULL WHERE kind = 'brief' AND item_id IN
+               (SELECT item_id FROM matter_events WHERE matter_id = ?)""",
+            (matter_id,),
+        )
+    conn.commit()
+
+
+def check_before_approval(conn, draft_id: int, matter_id: str) -> list:
+    """Runs every quality check on the text that approval would publish."""
+    m = conn.execute("SELECT * FROM matters WHERE id = ?", (matter_id,)).fetchone() if matter_id else None
+    mb = conn.execute("SELECT * FROM matter_briefs WHERE matter_id = ?", (matter_id,)).fetchone() if matter_id else None
+    d = conn.execute("SELECT * FROM drafts WHERE id = ?", (draft_id,)).fetchone() if draft_id else None
+    text = mb["markdown"] if mb else (d["markdown"] if d else "")
+    item_id = mb["item_id"] if mb else (d["item_id"] if d else "")
+    item = conn.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
+    others = {
+        r["title"]: r["markdown"]
+        for r in conn.execute(
+            """SELECT COALESCE(m.plain_title, m.title) AS title, b.markdown FROM matter_briefs b
+               JOIN matters m ON m.id = b.matter_id WHERE b.reviewed = 1 AND b.matter_id != ?""",
+            (matter_id,),
+        )
+    }
+    others.update({str(b["title"]): b["markdown"] for b in content.load_briefs()})
+    contact = resolve_contact_entity(dict(item), load_contacts_config())[1] if item else {}
+    return approval_problems(
+        text, others, item["meeting_date"] if item else None, today(),
+        content.outcome_for(dict(m) if m else None, content.load_outcomes()) is not None,
+        contact.get("last_verified"),
+    )
+
+
 def serve_dashboard(port: int = 8000):
     socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("", port), DashboardHandler) as httpd:
+    with socketserver.TCPServer(("127.0.0.1", port), DashboardHandler) as httpd:
         print("\n" + "=" * 80)
         print(" LORETTA'S LEDGER — REVIEW DASHBOARD READY")
         print("=" * 80)

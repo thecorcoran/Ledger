@@ -28,26 +28,22 @@ def run_ingest(
 
     results = {}
     try:
-        # Olympia
+        # One source failing must not stop the other.
         if all_sources or source in ("olympia", "olympia-legistar-api"):
-            ingester = OlympiaIngester()
-            res = ingester.ingest(
-                conn=conn,
-                days_back=days_back,
-                days_ahead=days_ahead,
-                limit=limit,
-                use_cache=use_cache,
-            )
-            results["olympia"] = res
+            try:
+                results["olympia"] = OlympiaIngester().ingest(
+                    conn=conn, days_back=days_back, days_ahead=days_ahead, limit=limit, use_cache=use_cache
+                )
+            except Exception as e:
+                logger.error("Olympia agendas could not be read: %s", e)
+                results["olympia"] = {"items_created": 0, "items_updated": 0, "items_skipped": 0, "error": str(e)}
 
-        # Thurston County
         if all_sources or source in ("thurston", "thurston-commissioners", "thurston-planning-commission"):
-            t_ingester = ThurstonIngester()
-            t_res = t_ingester.ingest(
-                conn=conn,
-                use_cache=use_cache,
-            )
-            results["thurston"] = t_res
+            try:
+                results["thurston"] = ThurstonIngester().ingest(conn=conn, use_cache=use_cache)
+            except Exception as e:
+                logger.error("Thurston County agendas could not be read: %s", e)
+                results["thurston"] = {"items_created": 0, "items_updated": 0, "items_skipped": 0, "error": str(e)}
     finally:
         conn.close()
 

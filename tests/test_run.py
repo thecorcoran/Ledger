@@ -13,7 +13,7 @@ class TestRunSummary(unittest.TestCase):
             "test_cases": 4,
         }
         output = format_export_summary(stats)
-        self.assertIn("Site generated in docs/ and site/_site/", output)
+        self.assertIn("Site generated in docs/", output)
         self.assertIn("49 Matters Tracked", output)
         self.assertIn("6 Approved Policy Briefs", output)
         self.assertIn("6 Upstream Actors Indexed", output)
@@ -23,7 +23,7 @@ class TestRunSummary(unittest.TestCase):
     def test_format_export_summary_missing_keys_never_raises_keyerror(self):
         # Empty dict should not raise KeyError
         empty_output = format_export_summary({})
-        self.assertIn("Site generated in docs/ and site/_site/", empty_output)
+        self.assertIn("Site generated in docs/", empty_output)
 
         # Partial dicts should not raise KeyError
         partial_stats = {"briefs": 3}

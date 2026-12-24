@@ -5,9 +5,13 @@ import tempfile
 import unittest
 
 from pipeline.db import init_db, get_db_connection, seed_upstream_actors
+from pipeline.address import site_url
 from pipeline.analyze import draft_item
 from pipeline.review import approve_draft
 from pipeline.export import export_site_content, export_pdf_html, markdown_to_html
+
+
+GOOD = "# Drinking Water Rate Review\n\n## The Ask\nKeep the review date.\n\n## Sources\n- [Packet](https://example.com/item)\n"
 
 
 class TestExport(unittest.TestCase):
@@ -53,6 +57,7 @@ class TestExport(unittest.TestCase):
 
         # Approve the brief draft
         brief_draft_id = [d["id"] for d in draft_rows if d["kind"] == "brief"][0]
+        self.conn.execute("UPDATE drafts SET markdown = ? WHERE id = ?", (GOOD, brief_draft_id))
         approve_draft(self.conn, brief_draft_id)
 
         # After approval, export should publish exactly 1 brief
@@ -118,6 +123,7 @@ class TestExport(unittest.TestCase):
         draft_item(self.conn, self.item_id)
         draft_rows = self.conn.execute("SELECT * FROM drafts WHERE item_id = ?", (self.item_id,)).fetchall()
         brief_draft_id = [d["id"] for d in draft_rows if d["kind"] == "brief"][0]
+        self.conn.execute("UPDATE drafts SET markdown = ? WHERE id = ?", (GOOD, brief_draft_id))
         approve_draft(self.conn, brief_draft_id)
 
         export_site_content(self.conn, out_dirs=[Path(self.temp_dir.name)])
@@ -127,12 +133,13 @@ class TestExport(unittest.TestCase):
         with open(brief_file, "r", encoding="utf-8") as f:
             html = f.read()
         self.assertIn('<a href="../index.html">Loretta\'s Ledger</a>', html)
-        self.assertIn('<a href="../briefs.html" class="active">Briefs</a>', html)
+        self.assertIn('<a href="../briefs.html" class="active">The Record</a>', html)
 
     def test_brief_share_and_social_post_features(self):
         draft_item(self.conn, self.item_id)
         draft_rows = self.conn.execute("SELECT * FROM drafts WHERE item_id = ?", (self.item_id,)).fetchall()
         brief_draft_id = [d["id"] for d in draft_rows if d["kind"] == "brief"][0]
+        self.conn.execute("UPDATE drafts SET markdown = ? WHERE id = ?", (GOOD, brief_draft_id))
         approve_draft(self.conn, brief_draft_id)
 
         export_site_content(self.conn, out_dirs=[Path(self.temp_dir.name)])
@@ -146,7 +153,7 @@ class TestExport(unittest.TestCase):
         self.assertIn('<meta property="og:site_name" content="Loretta\'s Ledger">', html)
         self.assertIn('property="og:title"', html)
         self.assertIn('property="og:description"', html)
-        self.assertIn(f'property="og:url" content="https://thecorcoran.github.io/Ledger/briefs/brief-{self.item_id}.html"', html)
+        self.assertIn(f'property="og:url" content="{site_url()}/briefs/brief-{self.item_id}.html"', html)
         self.assertIn('<meta name="twitter:card" content="summary">', html)
 
         # 2. Simplified one-line Share · Ask a question bar
@@ -194,7 +201,7 @@ class TestExport(unittest.TestCase):
         # Top nav has exactly the 5 items (not Further Reading)
         nav_block = reading_html.split('<nav class="ledger-nav">')[1].split("</nav>")[0]
         self.assertNotIn("Further Reading", nav_block)
-        for label in ("Home", "Briefs", "Who's in the Room", "Principles", "About"):
+        for label in ("This Week", "The Record", "Our Asks", "About"):
             self.assertIn(label, nav_block)
 
         # Footer has Further Reading next to Glossary

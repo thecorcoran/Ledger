@@ -1,7 +1,7 @@
 """Static site exporter and broadsheet / account-book ledger designer for Loretta's Ledger.
 
 Information architecture:
-- Nav: Home | Briefs | Who's in the Room | Principles | About
+- Nav: This Week | The Record | Our Asks | About
 - Home (index.html):
   (a) One sentence on what the Ledger is.
   (b) "Worth your attention": up to 6 Tier 1 upcoming items, each with plain headline, date and days remaining, body, one-line stake (only when supported by documents), and a "Read the brief" button.
@@ -27,8 +27,12 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import yaml
 
+from pipeline import content, pages
+from pipeline.address import site_url
 from pipeline.calendar import build_and_export_calendars
+from pipeline.clock import today
 from pipeline.db import DEFAULT_DB_PATH, get_db_connection
+from pipeline.quality import blocks_publication, is_canned
 from pipeline.titles import (
     classify_item_tier,
     clean_agenda_title,
@@ -38,7 +42,7 @@ from pipeline.titles import (
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_TODAY_STR = "2026-10-12"
+DEFAULT_TODAY_STR = today()
 
 
 def get_whats_at_stake(item: Dict[str, Any]) -> Optional[str]:
@@ -55,8 +59,6 @@ def get_whats_at_stake(item: Dict[str, Any]) -> Optional[str]:
         return "Updates to Critical Areas Ordinance Chapter 24.30 wetland buffer widths, rating manuals, and reasonable-use rules."
     if "fwhca" in title or "24.25" in title or "fish and wildlife" in title or "fish & wildlife" in title:
         return "Updates to Chapter 24.25 stream riparian management zones, prairie soil rules, and residential yard allowances."
-    if any(k in title for k in ("cdbg", "hud", "housing and urban development")):
-        return "Acceptance of $376,415.00 in federal Community Development Block Grant funds with federal compliance conditions."
     if "development fees" in title or ("impact fees" in title and "utility rates" in title):
         return "Proposed 2027 rate and fee adjustments for municipal water, sewer, stormwater, and development impact charges."
     if "2027 utility operating budget" in title:
@@ -194,31 +196,14 @@ def normalize_dedupe_key(item: Dict[str, Any], display_title: str) -> str:
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-SITE_SRC_DIR = ROOT_DIR / "site" / "src"
-SITE_OUT_DIR = ROOT_DIR / "site" / "_site"
 DOCS_DIR = ROOT_DIR / "docs"
+SNAPSHOT = ROOT_DIR / "content" / "snapshot.json"  # public tracker data, so pages can be rebuilt without the database
 BRIEFS_DIR = ROOT_DIR / "briefs"
 CONFIG_DIR = ROOT_DIR / "config"
 
 
 def ensure_directories():
-    for base in (SITE_SRC_DIR, SITE_OUT_DIR, DOCS_DIR):
-        for legacy_sub in ("matters", "archive", "test-cases", "influences", "action-pages"):
-            legacy_path = base / legacy_sub
-            if legacy_path.exists():
-                shutil.rmtree(legacy_path, ignore_errors=True)
-    for d in (
-        SITE_SRC_DIR / "briefs",
-        SITE_SRC_DIR / "actors",
-        SITE_SRC_DIR / "reading",
-        SITE_OUT_DIR / "briefs",
-        SITE_OUT_DIR / "actors",
-        SITE_OUT_DIR / "reading",
-        DOCS_DIR / "briefs",
-        DOCS_DIR / "actors",
-        DOCS_DIR / "reading",
-        BRIEFS_DIR,
-    ):
+    for d in (DOCS_DIR / "briefs", DOCS_DIR / "actors", DOCS_DIR / "reading", BRIEFS_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
 
@@ -310,7 +295,7 @@ def markdown_to_html(md_text: str) -> str:
         elif stripped.startswith("### "):
             html_lines.append(f'<h3 class="subsection-label">{html.escape(stripped[4:])}</h3>')
         elif stripped.startswith("> "):
-            html_lines.append(f'<blockquote class="ledger-quote">{html.escape(stripped[2:])}</blockquote>')
+            html_lines.append(f'<blockquote class="ledger-quote">{re_links(re_italic(re_bold(html.escape(stripped[2:]))))}</blockquote>')
         else:
             content = html.escape(stripped)
             content = re_bold(content)
@@ -354,7 +339,7 @@ def get_base_html_page(
     og_description: Optional[str] = None,
     og_url: Optional[str] = None,
 ) -> str:
-    """Account-book and broadsheet layout template with unified 5-item nav:
+    """Account-book and broadsheet layout template with four sections:
     Home | Briefs | Who's in the Room | Principles | About
     """
     desc = og_description or "Independent public account of local decisions, upstream influences, and policy trajectories in Olympia and Thurston County."
@@ -773,6 +758,11 @@ def get_base_html_page(
             .masthead-title a {{ font-size: 28px; }}
             .attention-card {{ flex-direction: column; gap: 12px; }}
             table.ledger-table {{ display: block; overflow-x: auto; }}
+            #briefs-table thead, #briefs-table td:nth-child(4) {{ display: none; }}
+            #briefs-table, #briefs-table tbody {{ display: block; }}
+            #briefs-table tr {{ display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }}
+            #briefs-table td {{ display: block; border: 0; padding: 2px 0; }}
+            #briefs-table td:nth-child(5)::before {{ content: "Next meeting: "; }}
         }}
 
         @media print {{
@@ -790,20 +780,19 @@ def get_base_html_page(
         <div class="masthead-inner">
             <div class="top-row">
                 <span>Independent Public Account &bull; Olympia &amp; Thurston County</span>
-                <span class="meta-date">Vol. I &bull; Record Current to October 2026</span>
+                <span class="meta-date">Vol. I &bull; Updated {pages.day(today())}</span>
             </div>
             <div class="masthead-title">
                 <a href="{root_prefix}index.html">Loretta's Ledger</a>
             </div>
             <div class="masthead-subtitle">
-                An Account of Local Decisions, Upstream Influences, and Public Trajectory
+                Who decides, who pays, and what we'd change in Olympia and Thurston County
             </div>
             <nav class="ledger-nav">
-                <a href="{root_prefix}index.html" class="{'active' if active_nav in ('home', 'this-week') else ''}">Home</a>
-                <a href="{root_prefix}briefs.html" class="{'active' if active_nav in ('briefs', 'matters') else ''}">Briefs</a>
-                <a href="{root_prefix}actors.html" class="{'active' if active_nav == 'actors' else ''}">Who's in the Room</a>
-                <a href="{root_prefix}principles.html" class="{'active' if active_nav == 'principles' else ''}">Principles</a>
-                <a href="{root_prefix}about.html" class="{'active' if active_nav == 'about' else ''}">About</a>
+                <a href="{root_prefix}index.html" class="{'active' if active_nav == 'home' else ''}">This Week</a>
+                <a href="{root_prefix}briefs.html" class="{'active' if active_nav in ('briefs', 'matters') else ''}">The Record</a>
+                <a href="{root_prefix}asks.html" class="{'active' if active_nav == 'asks' else ''}">Our Asks</a>
+                <a href="{root_prefix}about.html" class="{'active' if active_nav in ('about', 'principles') else ''}">About</a>
             </nav>
         </div>
     </header>
@@ -811,7 +800,7 @@ def get_base_html_page(
         {content}
     </div>
     <footer class="broadsheet-footer">
-        Loretta's Ledger &bull; Documented Public Record for Thurston County and City of Olympia &bull; Strictly Factual &bull; <a href="{root_prefix}how-to-take-part.html">How to Take Part</a> &bull; <a href="{root_prefix}calendar.html">Calendar</a> &bull; <a href="{root_prefix}glossary.html">Glossary</a> &bull; <a href="{root_prefix}reading/">Further Reading</a>
+        Loretta's Ledger &bull; Documented Public Record for Thurston County and City of Olympia &bull; Facts cited. Opinion labeled. &bull; <a href="{root_prefix}how-to-take-part.html">How to Take Part</a> &bull; <a href="{root_prefix}principles.html">Principles</a> &bull; <a href="{root_prefix}actors.html">Who's in the Room</a> &bull; <a href="{root_prefix}calendar.html">Calendar</a> &bull; <a href="{root_prefix}glossary.html">Glossary</a> &bull; <a href="{root_prefix}reading/">Further Reading</a>
     </footer>
     <script>
     function getBriefShareUrl(btn) {{
@@ -1205,7 +1194,7 @@ def load_matter_qa_html(matter_id: Optional[str], item_id: str, brief_title: str
 
     return f"""
     <div class="qa-section memo-box" style="margin-top: 28px; margin-bottom: 24px; padding: 18px 22px; background: #fffcf8; border-left: 4px solid var(--oxblood);">
-        <h2 class="section-label" style="margin-top: 0; font-size: 18px; color: var(--oxblood);">Questions We&#x27;ve Been Asked</h2>
+        <h2 class="section-label" style="margin-top: 0; font-size: 18px; color: var(--oxblood);">Common Questions</h2>
         <div class="qa-content" style="font-size: 15px; line-height: 1.6;">
             {qa_html}
         </div>
@@ -1320,7 +1309,7 @@ def extract_brief_possible_asks(md_text: str) -> List[str]:
     return asks
 
 
-def build_brief_contacts_html(it: Dict[str, Any], contacts_data: Dict[str, Any], md_source: str = "", today_str: str = "2026-10-13") -> str:
+def build_brief_contacts_html(it: Dict[str, Any], contacts_data: Dict[str, Any], md_source: str = "", today_str: str = DEFAULT_TODAY_STR) -> str:
     """Builds two-group verified contact component for briefs:
     Group A: 'Ask staff a question' (for facts and process)
     Group B: 'Tell officials what you think' (for opinions and requests)
@@ -1345,7 +1334,7 @@ def build_brief_contacts_html(it: Dict[str, Any], contacts_data: Dict[str, Any],
     entity_name = entity.get("entity_name") or "Local Deciding Body"
     portal_url = entity.get("portal_url") or "#"
     source_url = entity.get("source_url") or entity.get("portal_url") or "#"
-    last_verified = format_short_date(entity.get("last_verified") or "2026-10-13")
+    last_verified = format_short_date(entity.get("last_verified") or "")
 
     # Documented deadline
     raw_deadline = it.get("comment_deadline")
@@ -1552,7 +1541,7 @@ def build_brief_contacts_html(it: Dict[str, Any], contacts_data: Dict[str, Any],
     """
 
 
-def build_calendar_picker_widget_html(today_str: str = "2026-10-13", root_prefix: str = "") -> str:
+def build_calendar_picker_widget_html(today_str: str = DEFAULT_TODAY_STR, root_prefix: str = "") -> str:
     """Builds interactive calendar feed subscription widget (.ics) with webcal:// links and Google Calendar copy."""
     return f"""
     <div class="calendar-picker-widget" style="background: #ffffff; border: 1px solid var(--rule); border-left: 4px solid var(--oxblood); padding: 20px 22px; margin: 24px 0;">
@@ -1578,8 +1567,8 @@ def build_calendar_picker_widget_html(today_str: str = "2026-10-13", root_prefix
             <div id="cal-feed-desc" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;">All public hearings, votes, and documented comment deadlines across Thurston County and the City of Olympia.</div>
             
             <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                <a id="cal-webcal-link" href="webcal://thecorcoran.github.io/Ledger/calendars/all.ics" class="btn-brief" style="font-size: 12px; padding: 6px 12px;">Subscribe in Calendar</a>
-                <button id="cal-copy-btn" type="button" class="btn-secondary" onclick="copyCalendarLink(this)" data-url="https://thecorcoran.github.io/Ledger/calendars/all.ics" style="font-size: 12px; padding: 6px 12px;">Copy Link for Google Calendar</button>
+                <a id="cal-webcal-link" href="{site_url().replace("https:", "webcal:")}/calendars/all.ics" class="btn-brief" style="font-size: 12px; padding: 6px 12px;">Subscribe in Calendar</a>
+                <button id="cal-copy-btn" type="button" class="btn-secondary" onclick="copyCalendarLink(this)" data-url="{site_url()}/calendars/all.ics" style="font-size: 12px; padding: 6px 12px;">Copy Link for Google Calendar</button>
                 <a id="cal-download-link" href="{root_prefix}calendars/all.ics" download style="font-size: 12px; color: var(--oxblood); text-decoration: underline; margin-left: 6px;">Download .ics file</a>
             </div>
         </div>
@@ -1621,8 +1610,8 @@ def build_calendar_picker_widget_html(today_str: str = "2026-10-13", root_prefix
 
         if (titleEl) titleEl.innerText = feed.title;
         if (descEl) descEl.innerText = feed.desc;
-        var httpUrl = "https://thecorcoran.github.io/Ledger/calendars/" + feed.slug + ".ics";
-        var webcalUrl = "webcal://thecorcoran.github.io/Ledger/calendars/" + feed.slug + ".ics";
+        var httpUrl = "{site_url()}/calendars/" + feed.slug + ".ics";
+        var webcalUrl = "{site_url().replace("https:", "webcal:")}/calendars/" + feed.slug + ".ics";
         if (webcalEl) webcalEl.href = webcalUrl;
         if (copyBtn) copyBtn.setAttribute("data-url", httpUrl);
         if (dlLink) dlLink.href = "{root_prefix}calendars/" + feed.slug + ".ics";
@@ -1631,7 +1620,7 @@ def build_calendar_picker_widget_html(today_str: str = "2026-10-13", root_prefix
     """
 
 
-def build_calendar_page_html(today_str: str = "2026-10-13") -> str:
+def build_calendar_page_html(today_str: str = DEFAULT_TODAY_STR) -> str:
     """Builds content for calendar.html."""
     picker_html = build_calendar_picker_widget_html(today_str=today_str, root_prefix="")
     return f"""
@@ -1679,7 +1668,7 @@ def build_calendar_page_html(today_str: str = "2026-10-13") -> str:
     """
 
 
-def build_how_to_take_part_html(contacts_data: Dict[str, Any], today_str: str = "2026-10-13") -> str:
+def build_how_to_take_part_html(contacts_data: Dict[str, Any], today_str: str = DEFAULT_TODAY_STR) -> str:
     """Builds content for how-to-take-part.html based on user guidance and verified contacts."""
     contacts_map = contacts_data.get("contacts", {})
     bodies_order = [
@@ -1716,7 +1705,7 @@ def build_how_to_take_part_html(contacts_data: Dict[str, Any], today_str: str = 
             contact_str += f" &bull; {c_phone}"
             
         b_source = b.get("source_url") or b.get("portal_url") or "#"
-        b_verified = format_short_date(b.get("last_verified") or "2026-10-13")
+        b_verified = format_short_date(b.get("last_verified") or "")
 
         body_cards_html.append(f"""
         <div class="memo-box" style="margin-bottom: 16px; background: var(--surface); padding: 18px 20px; border-left: 4px solid var(--oxblood);">
@@ -1831,435 +1820,23 @@ def build_how_to_take_part_html(contacts_data: Dict[str, Any], today_str: str = 
     """
 
 
-def export_site_content(
-    conn,
-    out_dirs: Optional[List[Path]] = None,
-    today_str: str = DEFAULT_TODAY_STR,
-) -> Dict[str, int]:
-    """Exports the broadsheet site structure to docs/ and site/_site/."""
-    import json as _json
-    from pipeline.matters import link_matters
-
-    ensure_directories()
-    link_matters(conn, today_str=today_str)
-
-    target_dirs = out_dirs if out_dirs is not None else [DOCS_DIR, SITE_OUT_DIR]
-    for d in target_dirs:
-        for legacy_sub in ("matters", "archive", "test-cases", "influences", "action-pages"):
-            legacy_path = d / legacy_sub
-            if legacy_path.exists():
-                shutil.rmtree(legacy_path, ignore_errors=True)
-        for legacy_file in ("matters.html", "archive.html", "method.html"):
-            lf = d / legacy_file
-            if lf.exists():
-                lf.unlink()
-        for sub in ("briefs", "actors", "reading"):
-            sub_dir = d / sub
-            sub_dir.mkdir(parents=True, exist_ok=True)
-            for old_html in sub_dir.glob("*.html"):
-                old_html.unlink()
-
-    stats = {"matters": 0, "briefs": 0, "actors": 0, "test_cases": 0}
-    contacts_data = load_contacts_config()
-
-    today_dt = datetime.strptime(today_str[:10], "%Y-%m-%d").date()
-    seven_days_ago_str = (today_dt - timedelta(days=7)).strftime("%Y-%m-%d")
-
-    # Fetch all items with their latest approved brief (if any) and test_case status
-    all_rows = conn.execute(
-        """
-        SELECT i.*,
-               t.flagged_reason as test_case_reason,
-               (SELECT d.id FROM drafts d WHERE d.item_id = i.id AND d.kind = 'brief' AND d.reviewed = 1 ORDER BY d.id DESC LIMIT 1) as brief_id,
-               (SELECT d.markdown FROM drafts d WHERE d.item_id = i.id AND d.kind = 'brief' AND d.reviewed = 1 ORDER BY d.id DESC LIMIT 1) as brief_markdown,
-               (SELECT d.markdown FROM drafts d WHERE d.item_id = i.id AND d.kind = 'brief' ORDER BY d.reviewed DESC, d.id DESC LIMIT 1) as any_brief_markdown
-        FROM items i
-        LEFT JOIN test_cases t ON i.id = t.item_id
-        ORDER BY i.meeting_date DESC, i.id ASC
-        """
-    ).fetchall()
-
-    # Map item_id -> matter record
-    item_to_matter: Dict[str, Dict[str, Any]] = {}
-    matter_rows = conn.execute("SELECT * FROM matters").fetchall()
-    matters_by_id = {r["id"]: dict(r) for r in matter_rows}
-    for me in conn.execute("SELECT matter_id, item_id FROM matter_events WHERE confidence = 'confirmed'").fetchall():
-        if me["matter_id"] in matters_by_id:
-            item_to_matter[me["item_id"]] = matters_by_id[me["matter_id"]]
-
-    mb_by_matter_id = {
-        r["matter_id"]: dict(r)
-        for r in conn.execute("SELECT * FROM matter_briefs").fetchall()
-    }
-
-    # Process and classify all items, merging duplicates by matter_id / dedupe_key
-    processed_items: List[Dict[str, Any]] = []
-    for r in all_rows:
-        d = dict(r)
-        bt = d.get("body_text") or ""
-        disp_title = generate_display_title(d, bt)
-        body_name = determine_exact_body_name(d, bt)
-        has_brief = bool(d.get("brief_id"))
-        is_tc = bool(d.get("test_case_reason"))
-        tier = classify_item_tier(d, has_brief=has_brief, is_test_case=is_tc)
-        if tier == 3:
-            continue
-
-        jur_label = "Olympia" if (d.get("jurisdiction") or "").lower() == "olympia" else "Thurston County"
-        if jur_label.lower() in body_name.lower():
-            full_body_label = body_name
-        elif jur_label == "Thurston County" and body_name.lower().startswith("county"):
-            full_body_label = f"Thurston {body_name}"
-        else:
-            full_body_label = f"{jur_label} {body_name}"
-        stake = get_whats_at_stake(d)
-        status_label = determine_plain_status(d, body_name, has_brief=has_brief, today_str=today_str)
-        linked_matter = item_to_matter.get(d["id"])
-        dedupe_key = linked_matter["id"] if linked_matter else normalize_dedupe_key(d, disp_title)
-
-        d.update({
-            "display_title": linked_matter["plain_title"] if (linked_matter and linked_matter.get("plain_title")) else disp_title,
-            "body_name": body_name,
-            "full_body_label": full_body_label,
-            "has_brief": has_brief,
-            "is_test_case": is_tc or bool(linked_matter and linked_matter.get("is_test_case")),
-            "tier": tier,
-            "stake": stake,
-            "status_label": status_label,
-            "dedupe_key": dedupe_key,
-            "matter": linked_matter,
-        })
-        processed_items.append(d)
-
-    # Deduplicate Tier 1 / brief / test-case items into canonical matters first
-    briefs_page_candidates = [
-        it for it in processed_items
-        if it["tier"] == 1 or it["has_brief"] or it["is_test_case"]
-    ]
-    briefs_page_candidates.sort(
-        key=lambda x: (1 if x["has_brief"] else 0, 1 if x["is_test_case"] else 0, x.get("meeting_date") or ""),
-        reverse=True,
+def record_page(written: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], briefs_table_rows: List[str], search_index_json: str) -> str:
+    """The Record: our briefs, what we track, and what happened."""
+    written_list = "".join(
+        f'<li><strong>{html.escape(content.KINDS[b["kind"]])}:</strong> <a href="briefs/{b["slug"]}.html">{html.escape(b["title"])}</a> ({html.escape(b["body"])})</li>'
+        for b in sorted(written, key=lambda b: str(b["updated"]), reverse=True)
     )
-
-    merged_matters: List[Dict[str, Any]] = []
-    seen_matter_keys = set()
-    all_item_ids_by_key: Dict[str, List[str]] = {}
-    for it in briefs_page_candidates:
-        all_item_ids_by_key.setdefault(it["dedupe_key"], []).append(it["id"])
-        if it["dedupe_key"] in seen_matter_keys:
-            continue
-        seen_matter_keys.add(it["dedupe_key"])
-        merged_matters.append(it)
-
-    # 1. Export Unified Living Matter + Brief pages (`briefs/brief-<item_id>.html` and `briefs/<matter_id>.html`)
-    exported_brief_ids = set()
-    for it in merged_matters:
-        m_rec = it.get("matter")
-        mb_rec = mb_by_matter_id.get(m_rec["id"]) if m_rec else None
-
-        md_source = (
-            (mb_rec["markdown"] if mb_rec and mb_rec.get("markdown") else None)
-            or it.get("brief_markdown")
-            or it.get("any_brief_markdown")
-        )
-        if not md_source and it["tier"] == 1:
-            from pipeline.analyze import generate_brief_markdown
-            md_source = generate_brief_markdown(it, [], "", today_str=today_str)
-
-        if md_source:
-            html_body = markdown_to_html(md_source)
-            canonical_url = f"https://thecorcoran.github.io/Ledger/briefs/brief-{it['id']}.html"
-            top_share_html, bottom_share_html = build_brief_share_html(it, canonical_url)
-
-            # Insert top_share_html right below the docket metadata header and before the first section
-            if '<h2 class="section-label">' in html_body:
-                parts = html_body.split('<h2 class="section-label">', 1)
-                html_body_with_share = parts[0] + top_share_html + '<h2 class="section-label">' + parts[1]
-            else:
-                html_body_with_share = top_share_html + html_body
-
-            # Insert two-group verified contact component into brief
-            contacts_section_html = build_brief_contacts_html(it, contacts_data, md_source=md_source, today_str=today_str)
-            if "<p><strong>Verified Contacts</strong>" in html_body_with_share:
-                html_body_with_contacts = html_body_with_share.split("<p><strong>Verified Contacts</strong>")[0] + contacts_section_html
-            elif "<p><strong>Verified Contacts:" in html_body_with_share:
-                html_body_with_contacts = html_body_with_share.split("<p><strong>Verified Contacts:")[0] + contacts_section_html
-            else:
-                html_body_with_contacts = html_body_with_share + contacts_section_html
-
-            timeline_html = build_item_timeline_html(conn, it, it["dedupe_key"], matter=m_rec)
-            back_bar = f"""
-            <div class="ledger-meta" style="margin-bottom: 12px;">
-                <a href="../briefs.html">&larr; All Briefs</a> &bull; {html.escape(it['full_body_label'])} &bull; {html.escape(format_short_date(it.get('meeting_date') or ''))}
-            </div>
-            """
-            qa_section_html = load_matter_qa_html(m_rec["id"] if m_rec else None, it["id"], it["display_title"])
-            full_brief_html = back_bar + html_body_with_contacts + bottom_share_html + qa_section_html + timeline_html
-            page_html = get_base_html_page(
-                it["display_title"],
-                full_brief_html,
-                active_nav="briefs",
-                root_prefix="../",
-                og_description=it.get("stake") or f"Documented policy brief for {it['full_body_label']} on {format_short_date(it.get('meeting_date') or '')}.",
-                og_url=canonical_url,
-            )
-
-            # Write canonical brief-<item_id>.html plus aliases for all merged item IDs and matter_id so permanent links never break
-            slugs_to_write = {f"brief-{it['id']}.html"}
-            for alias_item_id in all_item_ids_by_key.get(it["dedupe_key"], []):
-                slugs_to_write.add(f"brief-{alias_item_id}.html")
-                exported_brief_ids.add(alias_item_id)
-            if m_rec:
-                slugs_to_write.add(f"{m_rec['id']}.html")
-
-            for out_base in target_dirs:
-                for file_slug in slugs_to_write:
-                    with open(out_base / "briefs" / file_slug, "w", encoding="utf-8") as f:
-                        f.write(page_html)
-            exported_brief_ids.add(it["id"])
-            if it["has_brief"]:
-                stats["briefs"] += 1
-
-    # 2. Build Home Page (`index.html`)
-    upcoming_t1_raw = [
-        it for it in merged_matters
-        if it["tier"] == 1
-        and (it.get("meeting_date") or "") >= today_str
-        and ((it.get("matter") or {}).get("archive_state", "active") == "active")
-    ]
-    upcoming_t1_raw.sort(key=lambda x: (x.get("meeting_date") or "9999-99-99", 0 if x["has_brief"] else 1))
-    upcoming_t1 = upcoming_t1_raw[:6]
-
-    worth_attention_cards = []
-    for it in upcoming_t1:
-        days_rem = format_days_remaining(it["meeting_date"], today_str)
-        date_fmt = format_short_date(it["meeting_date"])
-        tc_badge = '<span class="tag-testcase">Test Case</span>' if it["is_test_case"] else ""
-        stake_html = f'<p style="margin: 6px 0 0 0; font-size: 15px; color: var(--ink);"><strong>What&#x27;s at stake:</strong> {html.escape(it["stake"])}</p>' if it["stake"] else ""
-        brief_href = f"briefs/brief-{it['id']}.html"
-
-        worth_attention_cards.append(f"""
-        <div class="attention-card">
-            <div class="attention-card-main">
-                <div class="ledger-meta">
-                    {tc_badge}<strong>{html.escape(it['full_body_label'])}</strong> &bull; {html.escape(date_fmt)} ({html.escape(days_rem)})
-                </div>
-                <h3 style="margin: 4px 0 4px 0; font-size: 20px;">
-                    <a href="{brief_href}" style="text-decoration: none; color: var(--ink);">{html.escape(it['display_title'])}</a>
-                </h3>
-                <div style="font-size: 13px; color: var(--ink-muted);">Official title: {html.escape(it['title'])}</div>
-                {stake_html}
-            </div>
-            <div class="attention-card-action">
-                <a href="{brief_href}" class="btn-brief">Read the brief &rarr;</a>
-            </div>
-        </div>
-        """)
-
-    just_happened_list = [
-        it for it in merged_matters
-        if it["tier"] == 1 and seven_days_ago_str <= (it.get("meeting_date") or "") < today_str
-    ]
-    just_happened_list.sort(key=lambda x: (x.get("meeting_date") or "", 1 if x["has_brief"] else 0), reverse=True)
-
-    just_happened_rows = []
-    for it in just_happened_list:
-        date_fmt = format_short_date(it["meeting_date"])
-        days_ago = format_days_remaining(it["meeting_date"], today_str)
-        stake_line = f'<div style="font-size: 14px; color: var(--ink); margin-top: 4px;">{html.escape(it["stake"])}</div>' if it["stake"] else ""
-        if it["id"] in exported_brief_ids:
-            title_html = f'<a href="briefs/brief-{it["id"]}.html"><strong>{html.escape(it["display_title"])}</strong></a>'
-            action_html = f'<a href="briefs/brief-{it["id"]}.html" class="btn-secondary">Read the brief &rarr;</a>'
-        else:
-            title_html = f'<strong>{html.escape(it["display_title"])}</strong>'
-            action_html = f'<a href="{html.escape(it["url"])}" target="_blank" rel="noopener" style="font-size: 13px;">Official record &rarr;</a>'
-
-        just_happened_rows.append(f"""
-        <div class="ledger-entry" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
-            <div>
-                <div class="ledger-meta"><strong>{html.escape(it['full_body_label'])}</strong> &bull; {html.escape(date_fmt)} ({html.escape(days_ago)}) &bull; {html.escape(it['status_label'])}</div>
-                <div style="font-size: 17px;">{title_html}</div>
-                <div style="font-size: 12px; color: var(--ink-muted); margin-top: 2px;">Official: {html.escape(it['title'])}</div>
-                {stake_line}
-            </div>
-            <div style="flex-shrink: 0; padding-top: 4px;">
-                {action_html}
-            </div>
-        </div>
-        """)
-
-    tier2_calendar_items = [
-        it for it in processed_items
-        if it["tier"] == 2 and (it.get("meeting_date") or "") >= seven_days_ago_str
-    ]
-    meeting_groups: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
-    seen_t2_per_group: Dict[Tuple[str, str], set] = {}
-    for it in tier2_calendar_items:
-        g_key = (it["full_body_label"], it.get("meeting_date") or "")
-        seen_set = seen_t2_per_group.setdefault(g_key, set())
-        if it["dedupe_key"] in seen_set:
-            continue
-        seen_set.add(it["dedupe_key"])
-        meeting_groups.setdefault(g_key, []).append(it)
-
-    sorted_group_keys = sorted(meeting_groups.keys(), key=lambda k: k[1], reverse=True)
-
-    calendar_groups_html = []
-    for body_lbl, m_date in sorted_group_keys:
-        g_items = meeting_groups[(body_lbl, m_date)]
-        count = len(g_items)
-        item_word = "item" if count == 1 else "items"
-        short_md = format_month_day(m_date)
-        summary_label = f"{body_lbl}, {short_md}: {count} {item_word}"
-
-        li_rows = []
-        for git in g_items:
-            li_rows.append(
-                f'<li><strong>{html.escape(git["display_title"])}</strong> '
-                f'<span style="font-size: 12px; color: var(--ink-muted);">({html.escape(clean_agenda_title(git["title"]))})</span> '
-                f'&bull; <a href="{html.escape(git["url"])}" target="_blank" rel="noopener" style="font-size: 12px;">Agenda record &rarr;</a></li>'
-            )
-
-        calendar_groups_html.append(f"""
-        <details class="calendar-group">
-            <summary><span>{html.escape(summary_label)}</span></summary>
-            <ul class="ledger-list" style="margin-top: 10px;">
-                {''.join(li_rows)}
-            </ul>
-        </details>
-        """)
-
-    home_content = f"""
-    <p style="font-size: 17px; color: var(--ink); margin-bottom: 24px; border-bottom: 1px solid var(--rule); padding-bottom: 14px;">
-        Loretta's Ledger reads Olympia and Thurston County public meeting packets to state plainly what is being decided, who is shaping it, and how residents can weigh in.
-    </p>
-
-    <div class="memo-box" style="margin: 0 0 28px 0; background: #faf7f0; border-left: 4px solid var(--oxblood); padding: 14px 18px;">
-        <div class="ledger-meta" style="margin-bottom: 4px;">Public Participation Guide</div>
-        <div style="font-weight: 700; font-size: 16px; margin-bottom: 4px; color: var(--ink);">How to Take Part in Local Decisions</div>
-        <p style="margin: 0 0 10px 0; font-size: 14px; color: var(--ink-muted);">
-            You don't need to be an expert to speak up. Learn how to comment on items already scheduled, how to request a topic on a future agenda, how to write to staff versus elected officials, and subscribe to meeting calendars.
-        </p>
-        <div style="display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap;">
-            <a href="how-to-take-part.html" class="btn-secondary" style="font-size: 12px;">How to Take Part Guide &rarr;</a>
-            <a href="calendar.html" style="font-size: 13px; color: var(--oxblood); text-decoration: underline;">Subscribe to Calendar Feeds (.ics) &rarr;</a>
-        </div>
-    </div>
-
-    <h2 class="section-label" style="margin-top: 0;">Worth Your Attention</h2>
-    <div>
-        {''.join(worth_attention_cards) if worth_attention_cards else '<p>No major hearings or ordinance votes scheduled this week.</p>'}
-    </div>
-
-    <h2 class="section-label">Just Happened (Last 7 Days)</h2>
-    <div>
-        {''.join(just_happened_rows) if just_happened_rows else '<p>No major items concluded in the past 7 days.</p>'}
-    </div>
-
-    <h2 class="section-label">Also on the Calendar</h2>
-    <p style="font-size: 13px; color: var(--ink-muted); margin-bottom: 12px;">Other contracts, grants, and committee briefings grouped by meeting.</p>
-    <div>
-        {''.join(calendar_groups_html) if calendar_groups_html else '<p>No additional calendar items.</p>'}
-    </div>
-    """
-
-    # 3. Build Public Briefs Page (`briefs.html`) as a Legislative Bill Tracker:
-    # Columns: plain title, jurisdiction, status, last action date, next action date.
-    # Filters: Active, Closed, Test cases (+ Search).
-    # Sort by next action (soonest upcoming next_action_date first, then most recent last_action_date descending).
-    def _tracker_sort_key(it: Dict[str, Any]) -> Tuple[int, str, str]:
-        m = it.get("matter") or {}
-        next_dt = m.get("next_action_date") or (it.get("meeting_date") if (it.get("meeting_date") or "") >= today_str else None)
-        last_dt = m.get("last_action_date") or it.get("meeting_date") or ""
-        # Negate last_dt for descending tie-breaker by converting YYYY-MM-DD digits
-        inv_last = "".join(chr(ord("9") - ord(c) + ord("0")) if c.isdigit() else c for c in last_dt[:10])
-        if next_dt:
-            return (0, next_dt[:10], inv_last)
-        return (1, "9999-99-99", inv_last)
-
-    merged_matters.sort(key=_tracker_sort_key)
-
-    briefs_table_rows = []
-    for it in merged_matters:
-        m = it.get("matter") or {}
-        m_date = (it.get("meeting_date") or "")[:10]
-        last_dt = (m.get("last_action_date") or m_date)[:10]
-        next_dt = m.get("next_action_date") or (m_date if m_date >= today_str else None)
-        next_label = format_short_date(next_dt) if next_dt else "Not yet posted"
-        last_label = format_short_date(last_dt) if last_dt else "—"
-
-        archive_state = (m.get("archive_state") or "active").lower()
-        is_active = 1 if archive_state == "active" else 0
-        is_closed = 1 if archive_state in ("closed", "dormant") else 0
-        is_upcoming = 1 if next_dt else 0
-        is_past = 1 if not next_dt else 0
-        is_tc = 1 if (it["is_test_case"] and it["has_brief"]) else 0
-        if is_tc:
-            stats["test_cases"] += 1
-
-        tc_pill = '<span class="tag-testcase">Test Case</span> ' if it["is_test_case"] else ""
-        stake_sub = f'<div style="font-size: 13px; color: var(--ink-muted); margin-top: 3px;">{html.escape(it["stake"])}</div>' if it["stake"] else ""
-        href = f"briefs/brief-{it['id']}.html" if it["id"] in exported_brief_ids else html.escape(it["url"])
-        lifecycle_display = m.get("lifecycle_status") or it["status_label"]
-        jur_display = "City of Olympia" if (it.get("jurisdiction") or "").lower() == "olympia" else "Thurston County"
-        stable_id_label = m.get("stable_id") or ""
-        id_badge = f' &bull; <code>{html.escape(stable_id_label)}</code>' if stable_id_label and not stable_id_label.startswith(("OLYMPIA-", "THURSTON-")) else ""
-
-        briefs_table_rows.append(f"""
-        <tr data-active="{is_active}" data-closed="{is_closed}" data-archive="{html.escape(archive_state)}" data-upcoming="{is_upcoming}" data-past="{is_past}" data-testcase="{1 if it['is_test_case'] else 0}">
-            <td>
-                {tc_pill}<a href="{href}"><strong>{html.escape(it['display_title'])}</strong></a>
-                <div style="font-size: 12px; color: var(--ink-faint); margin-top: 2px;">Official: {html.escape(clean_agenda_title(it['title']))}{id_badge}</div>
-                {stake_sub}
-            </td>
-            <td>
-                <strong>{html.escape(jur_display)}</strong>
-                <div style="font-size: 12px; color: var(--ink-muted);">{html.escape(it['full_body_label'])}</div>
-            </td>
-            <td><span class="status-badge">{html.escape(lifecycle_display)}</span></td>
-            <td style="white-space: nowrap;">{html.escape(last_label)}</td>
-            <td style="white-space: nowrap;"><strong>{html.escape(next_label)}</strong></td>
-        </tr>
-        """)
-        stats["matters"] += 1
-
-    search_index_entries = []
-    for it in merged_matters:
-        m = it.get("matter") or {}
-        mb_rec = mb_by_matter_id.get(m.get("id", ""))
-        raw_md = (
-            (mb_rec["markdown"] if mb_rec and mb_rec.get("markdown") else None)
-            or it.get("brief_markdown")
-            or it.get("any_brief_markdown")
-            or ""
-        )
-        clean_text = re.sub(r"[#*_`|\[\]\(\)\-]", " ", raw_md)
-        clean_text = " ".join(clean_text.split())
-        search_index_entries.append({
-            "id": it["id"],
-            "title": it["display_title"],
-            "official": clean_agenda_title(it.get("title", "")),
-            "jur": "City of Olympia" if (it.get("jurisdiction") or "").lower() == "olympia" else "Thurston County",
-            "body": it.get("full_body_label", ""),
-            "date": format_short_date(it.get("meeting_date") or ""),
-            "stake": it.get("stake") or "",
-            "href": f"briefs/brief-{it['id']}.html" if it["id"] in exported_brief_ids else it.get("url", "#"),
-            "has_brief": 1 if it["id"] in exported_brief_ids else 0,
-            "text": clean_text[:4000],
-        })
-    search_index_json = json.dumps(search_index_entries)
-
-    for out_base in target_dirs:
-        with open(out_base / "search-index.json", "w", encoding="utf-8") as f:
-            f.write(search_index_json)
-
-    briefs_index_content = f"""
+    return f"""
+    <h2 class="section-label" style="margin-top: 0;">Our Briefs</h2>
+    <ul class="ledger-list">{written_list or "<li>None yet.</li>"}</ul>
+    <h2 class="section-label">What Happened</h2>
+    <ul class="ledger-list">{pages.outcome_items(outcomes) or "<li>No outcomes recorded yet.</li>"}</ul>
     <p style="font-size: 16px; color: var(--ink-muted); margin-bottom: 20px;">
-        Living legislative tracker for Olympia and Thurston County ordinances, code amendments, budgets, contracts, and land-use cases. Sorted by next scheduled action.
+        Items we follow at the city and county. Items without a brief link to a short notice or to the official record. Sorted by next meeting.
     </p>
 
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
-        <h1 class="headline-title" style="margin: 0; border: none; padding: 0;">Policy Briefs &amp; Matter Tracker</h1>
+        <h1 class="headline-title" style="margin: 0; border: none; padding: 0;">What We Are Tracking</h1>
         <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;">
             <label style="cursor: pointer;"><input type="radio" name="brief-filter" value="active" checked onchange="filterBriefs()"> <strong>Active</strong></label>
             <label style="cursor: pointer;"><input type="radio" name="brief-filter" value="closed" onchange="filterBriefs()"> <strong>Closed</strong></label>
@@ -2383,6 +1960,410 @@ def export_site_content(
     </script>
     """
 
+
+def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_str: Optional[str] = None) -> None:
+    """Builds every page that comes from files a person edits: briefs, asks, outcomes, About, This Week and The Record.
+
+    Needs no database, so GitHub can run it when a brief is approved from a phone.
+    """
+    today_str = today_str or today()
+    written, outcomes = content.load_briefs(), content.load_outcomes()
+    upcoming = [u for u in snapshot["upcoming"] if u["date"] >= today_str]
+    mine = [
+        {"date": str(b["decision_date"]), "body": b["body"], "title": b["title"], "href": f"briefs/{b['slug']}.html"}
+        for b in written if b["kind"] == "brief" and str(b.get("decision_date") or "") >= today_str
+    ]
+    taken = {(u["date"], u["body"]) for u in mine}
+    upcoming = sorted(mine + [u for u in upcoming if (u["date"], u["body"]) not in taken or u["title"] != "meeting agenda"], key=lambda u: u["date"])
+    search = list(snapshot["search"]) + [
+        {"id": b["slug"], "title": b["title"], "official": "", "jur": b.get("jurisdiction") or "", "body": b["body"],
+         "date": format_short_date(str(b["updated"])), "stake": b.get("ask") or "", "href": f"briefs/{b['slug']}.html",
+         "has_brief": 1, "text": re.sub(r"[#*_`|\[\]()]", " ", b["markdown"])[:4000]}
+        for b in written
+    ]
+    search_json = json.dumps(search).replace("</", "<\\/")
+    about = markdown_to_html((ROOT_DIR / "about.md").read_text(encoding="utf-8"))
+    site = [
+        ("index.html", "This Week", pages.home(written, upcoming, outcomes, today_str), "home"),
+        ("briefs.html", "The Record", record_page(written, outcomes, snapshot["rows"], search_json), "briefs"),
+        ("asks.html", "Our Asks", pages.asks(written), "asks"),
+        ("about.html", "About", about, "about"),
+    ]
+    for out in out_dirs:
+        (out / "briefs").mkdir(parents=True, exist_ok=True)
+        for name, title, body, nav in site:
+            (out / name).write_text(get_base_html_page(title, body, active_nav=nav), encoding="utf-8")
+        (out / "search-index.json").write_text(search_json, encoding="utf-8")
+        for b in written:
+            (out / "briefs" / f"{b['slug']}.html").write_text(
+                get_base_html_page(b["title"], pages.brief(b, markdown_to_html(b["markdown"])), active_nav="briefs",
+                                   root_prefix="../", og_description=b.get("ask") or b["title"]), encoding="utf-8")
+        # A brief that is no longer approved must not stay public.
+        known = {p.stem for p in content.BRIEFS.glob("*.md")} - {b["slug"] for b in written}
+        for slug in known:
+            (out / "briefs" / f"{slug}.html").unlink(missing_ok=True)
+        for page in (out / "briefs").glob("brief-*.html"):
+            old = page.read_text(encoding="utf-8")
+            new = pages.fill_slots(old, written, outcomes)
+            if new != old:
+                page.write_text(new, encoding="utf-8")
+
+
+def export_site_content(
+    conn,
+    out_dirs: Optional[List[Path]] = None,
+    today_str: str = DEFAULT_TODAY_STR,
+) -> Dict[str, int]:
+    """Exports the broadsheet site structure to docs/."""
+    import json as _json
+    from pipeline.matters import link_matters
+
+    ensure_directories()
+    link_matters(conn, today_str=today_str)
+
+    target_dirs = out_dirs if out_dirs is not None else [DOCS_DIR]
+    for d in target_dirs:
+        for legacy_sub in ("matters", "archive", "test-cases", "influences", "action-pages"):
+            legacy_path = d / legacy_sub
+            if legacy_path.exists():
+                shutil.rmtree(legacy_path, ignore_errors=True)
+        for legacy_file in ("matters.html", "archive.html", "method.html"):
+            lf = d / legacy_file
+            if lf.exists():
+                lf.unlink()
+        for sub in ("briefs", "actors", "reading"):
+            sub_dir = d / sub
+            sub_dir.mkdir(parents=True, exist_ok=True)
+            for old_html in sub_dir.glob("*.html"):
+                old_html.unlink()
+
+    stats = {"matters": 0, "briefs": 0, "actors": 0, "test_cases": 0}
+    contacts_data = load_contacts_config()
+    written = content.load_briefs()
+    outcomes = content.load_outcomes()
+
+    today_dt = datetime.strptime(today_str[:10], "%Y-%m-%d").date()
+    seven_days_ago_str = (today_dt - timedelta(days=7)).strftime("%Y-%m-%d")
+
+    # Fetch all items with their latest approved brief (if any) and test_case status
+    all_rows = conn.execute(
+        """
+        SELECT i.*,
+               t.flagged_reason as test_case_reason,
+               (SELECT d.id FROM drafts d WHERE d.item_id = i.id AND d.kind = 'brief' AND d.reviewed = 1 ORDER BY d.id DESC LIMIT 1) as brief_id,
+               (SELECT d.markdown FROM drafts d WHERE d.item_id = i.id AND d.kind = 'brief' AND d.reviewed = 1 ORDER BY d.id DESC LIMIT 1) as brief_markdown,
+               (SELECT d.markdown FROM drafts d WHERE d.item_id = i.id AND d.kind = 'brief' ORDER BY d.reviewed DESC, d.id DESC LIMIT 1) as any_brief_markdown
+        FROM items i
+        LEFT JOIN test_cases t ON i.id = t.item_id
+        ORDER BY i.meeting_date DESC, i.id ASC
+        """
+    ).fetchall()
+
+    # Map item_id -> matter record
+    item_to_matter: Dict[str, Dict[str, Any]] = {}
+    matter_rows = conn.execute("SELECT * FROM matters").fetchall()
+    matters_by_id = {r["id"]: dict(r) for r in matter_rows}
+    for me in conn.execute("SELECT matter_id, item_id FROM matter_events WHERE confidence = 'confirmed'").fetchall():
+        if me["matter_id"] in matters_by_id:
+            item_to_matter[me["item_id"]] = matters_by_id[me["matter_id"]]
+
+    mb_by_matter_id = {
+        r["matter_id"]: dict(r)
+        for r in conn.execute("SELECT * FROM matter_briefs").fetchall()
+    }
+
+    # Process and classify all items, merging duplicates by matter_id / dedupe_key
+    processed_items: List[Dict[str, Any]] = []
+    for r in all_rows:
+        d = dict(r)
+        bt = d.get("body_text") or ""
+        disp_title = generate_display_title(d, bt)
+        body_name = determine_exact_body_name(d, bt)
+        has_brief = bool(d.get("brief_id"))
+        is_tc = bool(d.get("test_case_reason"))
+        tier = classify_item_tier(d, has_brief=has_brief, is_test_case=is_tc)
+        if tier == 3:
+            continue
+
+        jur_label = "Olympia" if (d.get("jurisdiction") or "").lower() == "olympia" else "Thurston County"
+        if jur_label.lower() in body_name.lower():
+            full_body_label = body_name
+        elif jur_label == "Thurston County" and body_name.lower().startswith("county"):
+            full_body_label = f"Thurston {body_name}"
+        else:
+            full_body_label = f"{jur_label} {body_name}"
+        stake = get_whats_at_stake(d)
+        status_label = determine_plain_status(d, body_name, has_brief=has_brief, today_str=today_str)
+        linked_matter = item_to_matter.get(d["id"])
+        dedupe_key = linked_matter["id"] if linked_matter else normalize_dedupe_key(d, disp_title)
+
+        d.update({
+            "display_title": linked_matter["plain_title"] if (linked_matter and linked_matter.get("plain_title")) else disp_title,
+            "body_name": body_name,
+            "full_body_label": full_body_label,
+            "has_brief": has_brief,
+            "is_test_case": is_tc or bool(linked_matter and linked_matter.get("is_test_case")),
+            "tier": tier,
+            "stake": stake,
+            "status_label": status_label,
+            "dedupe_key": dedupe_key,
+            "matter": linked_matter,
+        })
+        processed_items.append(d)
+
+    # Deduplicate Tier 1 / brief / test-case items into canonical matters first
+    briefs_page_candidates = [
+        it for it in processed_items
+        if it["tier"] == 1 or it["has_brief"] or it["is_test_case"]
+    ]
+    briefs_page_candidates.sort(
+        key=lambda x: (1 if x["has_brief"] else 0, 1 if x["is_test_case"] else 0, x.get("meeting_date") or ""),
+        reverse=True,
+    )
+
+    merged_matters: List[Dict[str, Any]] = []
+    seen_matter_keys = set()
+    all_item_ids_by_key: Dict[str, List[str]] = {}
+    for it in briefs_page_candidates:
+        all_item_ids_by_key.setdefault(it["dedupe_key"], []).append(it["id"])
+        if it["dedupe_key"] in seen_matter_keys:
+            continue
+        seen_matter_keys.add(it["dedupe_key"])
+        merged_matters.append(it)
+
+    # 1. Export Unified Living Matter + Brief pages (`briefs/brief-<item_id>.html` and `briefs/<matter_id>.html`)
+    exported_brief_ids = set()
+    for it in merged_matters:
+        m_rec = it.get("matter")
+        mb_rec = mb_by_matter_id.get(m_rec["id"]) if m_rec else None
+
+        # Only approved text is ever a candidate, and old template text never is.
+        md_source = (mb_rec["markdown"] if mb_rec and mb_rec.get("reviewed") else None) or it.get("brief_markdown")
+        old_texts = [it.get("any_brief_markdown")] + ([mb_rec.get("prior_markdown"), mb_rec["markdown"]] if mb_rec else [])
+        withdrawn = any(is_canned(t) for t in old_texts if t)
+        if md_source and blocks_publication(md_source):
+            other = it.get("brief_markdown")
+            md_source = other if other and not blocks_publication(other) else None
+        it["has_brief"] = bool(md_source)
+        it["status_label"] = determine_plain_status(it, it["body_name"], has_brief=it["has_brief"], today_str=today_str)
+
+        aliases = {f"brief-{i}.html" for i in all_item_ids_by_key.get(it["dedupe_key"], [])}
+        if m_rec:
+            aliases.add(f"{m_rec['id']}.html")
+        aliases.discard(f"brief-{it['id']}.html")
+        if not md_source and not withdrawn:
+            continue  # Nothing approved here. The tracker links straight to the official record.
+        for out_base in target_dirs:
+            for alias in aliases:
+                (out_base / "briefs" / alias).write_text(pages.redirect(f"brief-{it['id']}.html"), encoding="utf-8")
+        exported_brief_ids.update(all_item_ids_by_key.get(it["dedupe_key"], []))
+        exported_brief_ids.add(it["id"])
+
+        if not md_source:
+            events = [dict(r) for r in conn.execute(
+                """SELECT e.*, i.title AS item_title FROM matter_events e LEFT JOIN items i ON i.id = e.item_id
+                   WHERE e.matter_id = ? AND e.confidence = 'confirmed' ORDER BY e.action_date DESC, e.id""",
+                (m_rec["id"] if m_rec else "",),
+            )]
+            notice_html = pages.notice(
+                it, events, m_rec or {}, resolve_contact_entity(it, contacts_data)[1], withdrawn, today_str
+            )
+            page_html = get_base_html_page(it["display_title"], notice_html, active_nav="briefs", root_prefix="../",
+                                           og_description=f"Notice: {it['full_body_label']}, {format_short_date(it.get('meeting_date') or '')}.")
+            for out_base in target_dirs:
+                (out_base / "briefs" / f"brief-{it['id']}.html").write_text(page_html, encoding="utf-8")
+
+        if md_source:
+            html_body = markdown_to_html(md_source)
+            canonical_url = f"{site_url()}/briefs/brief-{it['id']}.html"
+            top_share_html, bottom_share_html = build_brief_share_html(it, canonical_url)
+
+            # Insert top_share_html right below the docket metadata header and before the first section
+            if '<h2 class="section-label">' in html_body:
+                parts = html_body.split('<h2 class="section-label">', 1)
+                html_body_with_share = parts[0] + top_share_html + '<h2 class="section-label">' + parts[1]
+            else:
+                html_body_with_share = top_share_html + html_body
+
+            # Insert two-group verified contact component into brief
+            contacts_section_html = build_brief_contacts_html(it, contacts_data, md_source=md_source, today_str=today_str)
+            if "<p><strong>Verified Contacts</strong>" in html_body_with_share:
+                html_body_with_contacts = html_body_with_share.split("<p><strong>Verified Contacts</strong>")[0] + contacts_section_html
+            elif "<p><strong>Verified Contacts:" in html_body_with_share:
+                html_body_with_contacts = html_body_with_share.split("<p><strong>Verified Contacts:")[0] + contacts_section_html
+            else:
+                html_body_with_contacts = html_body_with_share + contacts_section_html
+
+            timeline_html = build_item_timeline_html(conn, it, it["dedupe_key"], matter=m_rec)
+            back_bar = f"""
+            <div class="ledger-meta" style="margin-bottom: 12px;">
+                <a href="../briefs.html">&larr; All Briefs</a> &bull; {html.escape(it['full_body_label'])} &bull; {html.escape(format_short_date(it.get('meeting_date') or ''))}
+            </div>
+            """
+            qa_section_html = load_matter_qa_html(m_rec["id"] if m_rec else None, it["id"], it["display_title"])
+            full_brief_html = back_bar + pages.outcome_box(content.outcome_for(m_rec, outcomes)) + html_body_with_contacts + bottom_share_html + qa_section_html + timeline_html
+            page_html = get_base_html_page(
+                it["display_title"],
+                full_brief_html,
+                active_nav="briefs",
+                root_prefix="../",
+                og_description=it.get("stake") or f"Documented policy brief for {it['full_body_label']} on {format_short_date(it.get('meeting_date') or '')}.",
+                og_url=canonical_url,
+            )
+
+            for out_base in target_dirs:
+                (out_base / "briefs" / f"brief-{it['id']}.html").write_text(page_html, encoding="utf-8")
+            exported_brief_ids.add(it["id"])
+            if it["has_brief"]:
+                stats["briefs"] += 1
+
+    # 2. Build Home Page (`index.html`)
+    upcoming = []
+    for it in merged_matters:
+        d = (it.get("meeting_date") or "")[:10]
+        if d >= today_str and it["tier"] == 1:
+            upcoming.append({"date": d, "body": it["full_body_label"], "title": it["display_title"],
+                             "href": f"briefs/brief-{it['id']}.html" if it["id"] in exported_brief_ids else it["url"]})
+    listed = {(u["date"], u["body"]) for u in upcoming}
+    for r in all_rows:
+        if (r["meeting_date"] or "") >= today_str and re.match(r"planning commission: agenda", r["title"], re.I):
+            label = f"{'Olympia' if r['jurisdiction'] == 'olympia' else 'Thurston County'} Planning Commission"
+            if (r["meeting_date"][:10], label) not in listed:
+                listed.add((r["meeting_date"][:10], label))
+                upcoming.append({"date": r["meeting_date"][:10], "body": label, "title": "meeting agenda", "href": r["url"]})
+    upcoming.sort(key=lambda u: u["date"])
+
+    tier2_calendar_items = [
+        it for it in processed_items
+        if it["tier"] == 2 and (it.get("meeting_date") or "") >= seven_days_ago_str
+    ]
+    meeting_groups: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    seen_t2_per_group: Dict[Tuple[str, str], set] = {}
+    for it in tier2_calendar_items:
+        g_key = (it["full_body_label"], it.get("meeting_date") or "")
+        seen_set = seen_t2_per_group.setdefault(g_key, set())
+        if it["dedupe_key"] in seen_set:
+            continue
+        seen_set.add(it["dedupe_key"])
+        meeting_groups.setdefault(g_key, []).append(it)
+
+    sorted_group_keys = sorted(meeting_groups.keys(), key=lambda k: k[1], reverse=True)
+
+    calendar_groups_html = []
+    for body_lbl, m_date in sorted_group_keys:
+        g_items = meeting_groups[(body_lbl, m_date)]
+        count = len(g_items)
+        item_word = "item" if count == 1 else "items"
+        short_md = format_month_day(m_date)
+        summary_label = f"{body_lbl}, {short_md}: {count} {item_word}"
+
+        li_rows = []
+        for git in g_items:
+            li_rows.append(
+                f'<li><strong>{html.escape(git["display_title"])}</strong> '
+                f'<span style="font-size: 12px; color: var(--ink-muted);">({html.escape(clean_agenda_title(git["title"]))})</span> '
+                f'&bull; <a href="{html.escape(git["url"])}" target="_blank" rel="noopener" style="font-size: 12px;">Agenda record &rarr;</a></li>'
+            )
+
+        calendar_groups_html.append(f"""
+        <details class="calendar-group">
+            <summary><span>{html.escape(summary_label)}</span></summary>
+            <ul class="ledger-list" style="margin-top: 10px;">
+                {''.join(li_rows)}
+            </ul>
+        </details>
+        """)
+
+
+    # 3. Build Public Briefs Page (`briefs.html`) as a Legislative Bill Tracker:
+    # Columns: plain title, jurisdiction, status, last action date, next action date.
+    # Filters: Active, Closed, Test cases (+ Search).
+    # Sort by next action (soonest upcoming next_action_date first, then most recent last_action_date descending).
+    def _tracker_sort_key(it: Dict[str, Any]) -> Tuple[int, str, str]:
+        m = it.get("matter") or {}
+        next_dt = m.get("next_action_date") or (it.get("meeting_date") if (it.get("meeting_date") or "") >= today_str else None)
+        last_dt = m.get("last_action_date") or it.get("meeting_date") or ""
+        # Negate last_dt for descending tie-breaker by converting YYYY-MM-DD digits
+        inv_last = "".join(chr(ord("9") - ord(c) + ord("0")) if c.isdigit() else c for c in last_dt[:10])
+        if next_dt:
+            return (0, next_dt[:10], inv_last)
+        return (1, "9999-99-99", inv_last)
+
+    merged_matters.sort(key=_tracker_sort_key)
+
+    briefs_table_rows = []
+    for it in merged_matters:
+        m = it.get("matter") or {}
+        m_date = (it.get("meeting_date") or "")[:10]
+        last_dt = (m.get("last_action_date") or m_date)[:10]
+        next_dt = m.get("next_action_date") or (m_date if m_date >= today_str else None)
+        next_label = format_short_date(next_dt) if next_dt else "Not yet posted"
+        last_label = format_short_date(last_dt) if last_dt else "—"
+
+        archive_state = (m.get("archive_state") or "active").lower()
+        is_active = 1 if archive_state == "active" else 0
+        is_closed = 1 if archive_state in ("closed", "dormant") else 0
+        is_upcoming = 1 if next_dt else 0
+        is_past = 1 if not next_dt else 0
+        is_tc = 1 if (it["is_test_case"] and it["has_brief"]) else 0
+        if is_tc:
+            stats["test_cases"] += 1
+
+        tc_pill = '<span class="tag-testcase">Test Case</span> ' if it["is_test_case"] else ""
+        stake_sub = f'<div style="font-size: 13px; color: var(--ink-muted); margin-top: 3px;">{html.escape(it["stake"])}</div>' if it["stake"] else ""
+        href = f"briefs/brief-{it['id']}.html" if it["id"] in exported_brief_ids else html.escape(it["url"])
+        if content.outcome_for(m, outcomes):
+            lifecycle_display = "Outcome recorded"
+        elif next_dt and next_dt >= today_str:
+            lifecycle_display = "Coming up"
+        elif is_closed:
+            lifecycle_display = "Closed"
+        else:
+            lifecycle_display = "Outcome not recorded yet"
+        jur_display = "City of Olympia" if (it.get("jurisdiction") or "").lower() == "olympia" else "Thurston County"
+        stable_id_label = m.get("stable_id") or ""
+        id_badge = f' &bull; <code>{html.escape(stable_id_label)}</code>' if stable_id_label and not stable_id_label.startswith(("OLYMPIA-", "THURSTON-")) else ""
+
+        briefs_table_rows.append(f"""
+        <tr data-active="{is_active}" data-closed="{is_closed}" data-archive="{html.escape(archive_state)}" data-upcoming="{is_upcoming}" data-past="{is_past}" data-testcase="{1 if it['is_test_case'] else 0}">
+            <td>
+                {tc_pill}<a href="{href}"><strong>{html.escape(it['display_title'])}</strong></a>
+                <div style="font-size: 12px; color: var(--ink-faint); margin-top: 2px;">Official: {html.escape(clean_agenda_title(it['title']))}{id_badge}</div>
+                {stake_sub}
+            </td>
+            <td>
+                <strong>{html.escape(jur_display)}</strong>
+                <div style="font-size: 12px; color: var(--ink-muted);">{html.escape(it['full_body_label'])}</div>
+            </td>
+            <td><span class="status-badge">{html.escape(lifecycle_display)}</span></td>
+            <td style="white-space: nowrap;">{html.escape(last_label)}</td>
+            <td style="white-space: nowrap;"><strong>{html.escape(next_label)}</strong></td>
+        </tr>
+        """)
+        stats["matters"] += 1
+
+    search_index_entries = []
+    for it in merged_matters:
+        m = it.get("matter") or {}
+        mb_rec = mb_by_matter_id.get(m.get("id", ""))
+        raw_md = ((mb_rec["markdown"] if mb_rec and mb_rec.get("reviewed") else None) or it.get("brief_markdown") or "") if it["has_brief"] else ""
+        clean_text = re.sub(r"[#*_`|\[\]\(\)\-]", " ", raw_md)
+        clean_text = " ".join(clean_text.split())
+        search_index_entries.append({
+            "id": it["id"],
+            "title": it["display_title"],
+            "official": clean_agenda_title(it.get("title", "")),
+            "jur": "City of Olympia" if (it.get("jurisdiction") or "").lower() == "olympia" else "Thurston County",
+            "body": it.get("full_body_label", ""),
+            "date": format_short_date(it.get("meeting_date") or ""),
+            "stake": it.get("stake") or "",
+            "href": f"briefs/brief-{it['id']}.html" if it["id"] in exported_brief_ids else it.get("url", "#"),
+            "has_brief": 1 if it["id"] in exported_brief_ids else 0,
+            "text": clean_text[:4000],
+        })
+    snapshot = {"built": today_str, "upcoming": upcoming, "rows": briefs_table_rows, "search": search_index_entries}
+
+
     # 4. Export Who's in the Room Actor Pages
     actors = conn.execute(
         """
@@ -2493,53 +2474,6 @@ def export_site_content(
     """
 
     # 5. About, Principles, and Glossary pages
-    about_content = """
-    <p style="font-size: 16px; color: var(--ink-muted); margin-bottom: 20px;">
-        Why Loretta's Ledger exists, how it reads public records, and what standards it holds itself to.
-    </p>
-    <h1 class="headline-title">Why This Exists</h1>
-
-    <p>Loretta's Ledger is named for my grandmother, Loretta Corcoran. She ran Loretta's Cafe at 213 North Capitol Way in downtown Olympia for many years, and she made meals for the Olympia jail. The café closed when its building was demolished to make way for the Olympia Center.</p>
-
-    <div class="memo-box" style="font-style: italic; color: var(--ink-muted); margin: 20px 0;">
-        <p style="margin-bottom: 6px;">[Photo: Loretta Corcoran at the grill, Loretta's Cafe, 213 North Capitol Way, Olympia, 1959. Corcoran family collection.]</p>
-        <p style="margin: 0;">[Image: Newspaper advertisement, Loretta's Cafe, undated.]</p>
-    </div>
-
-    <p>The Olympia Center has been a great benefit to the community. It also took the place of an establishment that was part of the city. Both are true, and the Ledger exists to keep both in view. Decisions made in meeting rooms about land have real impacts on real households.</p>
-
-    <p>Most of those decisions are made in public, in documents and meetings that few of us have time to read. The Ledger reads them, says plainly what is being decided and why it might matter, and shows where the decision came from and where it is headed.</p>
-
-    <p>Our city and county governments are good, and the work they do is mundane and necessary. We need them to keep decisions as close to the people they affect as they can, and to count the cost to a household as carefully as the benefit to the city.</p>
-
-    <h2 class="section-label">What we hold ourselves to</h2>
-
-    <p><strong>Start from the record.</strong> Every claim links to the public document it comes from. If the documents don't say, we say so.</p>
-
-    <p><strong>Separate what's known from what's argued.</strong> Facts come first. Analysis is labeled as analysis.</p>
-
-    <p><strong>Count both sides.</strong> We name what a policy does well and what it costs, and who pays.</p>
-
-    <p><strong>Describe relationships, not motives.</strong> We track who is in the room: the consultants, advisory bodies, funders, state and regional agencies, and outside groups that shape local decisions. We report only the relationships the public record shows, and we never claim to know why anyone did anything.</p>
-
-    <p><strong>Stay close to home.</strong> We cover Olympia and Thurston County. Other places appear only when they shape a local decision.</p>
-
-    <p><strong>Use plain language.</strong> We try to write so that any resident can follow what is happening and what they can do about it.</p>
-
-    <p><strong>Leave the conclusions to you.</strong> We offer questions worth asking, not instructions on how to vote or comment.</p>
-
-    <h2 class="section-label">Editorial Process</h2>
-
-    <p>Public agendas and official document packets are collected and analyzed against our core principles. Every item is reviewed and approved by an editor before publication, and nothing unreviewed is published. Source documents and methodology are open to the public: <a href="https://github.com/thecorcoran/Ledger" target="_blank" rel="noopener">https://github.com/thecorcoran/Ledger</a>.</p>
-
-    <h2 class="section-label">Disclosures</h2>
-
-    <p>The Ledger is written by Jon, who lives in Thurston County in the house his mother grew up in. He is not a lawyer, a planner, or a reporter, and he does not own a business. He has no financial ties to the matters the Ledger covers.</p>
-
-    <h2 class="section-label">Mistakes and corrections</h2>
-
-    <p>If something here is wrong, tell us at <a href="mailto:thecorcoran@gmail.com">thecorcoran@gmail.com</a>. We'll fix it and note the change on the page.</p>
-    """
 
     principles_content = """
     <p style="font-size: 16px; color: var(--ink-muted); margin-bottom: 20px;">
@@ -2672,26 +2606,31 @@ def export_site_content(
     reading_content = markdown_to_html(reading_md_text)
 
     how_to_content = build_how_to_take_part_html(contacts_data, today_str=today_str)
-    calendar_content = build_calendar_page_html(today_str=today_str)
+    calendar_content = build_calendar_page_html(today_str=today_str) + f"""
+    <h2 class="section-label">Other Meeting Items</h2>
+    <p>Contracts, grants and briefings, grouped by meeting.</p>
+    {''.join(calendar_groups_html) or '<p>None posted.</p>'}
+    """
 
     # Write canonical pages (Home | Briefs | Who's in the Room | Principles | About + How to Take Part + Calendar + Glossary + Further Reading)
     pages_to_write = [
-        ("index.html", "Home", home_content, "home"),
-        ("briefs.html", "Briefs", briefs_index_content, "briefs"),
         ("actors.html", "Who's in the Room", actors_content, "actors"),
         ("principles.html", "Principles", principles_content, "principles"),
-        ("about.html", "Why This Exists", about_content, "about"),
         ("how-to-take-part.html", "How to Take Part in Local Decisions", how_to_content, ""),
         ("calendar.html", "Meeting & Hearing Calendar Feeds", calendar_content, ""),
         ("glossary.html", "Glossary", glossary_content, ""),
         ("reading.html", "Further Reading", reading_content, ""),
     ]
 
-    for filename, title, content, nav_key in pages_to_write:
-        page_html = get_base_html_page(title, content, active_nav=nav_key)
+    for filename, title, page_body, nav_key in pages_to_write:
+        page_html = get_base_html_page(title, page_body, active_nav=nav_key)
         for out_base in target_dirs:
             with open(out_base / filename, "w", encoding="utf-8") as f:
                 f.write(page_html)
+
+    write_written_pages(target_dirs, snapshot, today_str)
+    if out_dirs is None:
+        SNAPSHOT.write_text(json.dumps(snapshot, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # Build and export static RFC 5545 iCalendar (.ics) feeds
     cal_stats = build_and_export_calendars(conn, target_dirs, today_str=today_str)
@@ -2707,6 +2646,14 @@ def export_site_content(
             f.write(reading_dir_html)
 
     for out_base in target_dirs:
+        # Old addresses keep working even when an item is no longer in this computer's database.
+        moved = ROOT_DIR / "content" / "moved.json"
+        if moved.exists():
+            for old, new in json.loads(moved.read_text(encoding="utf-8")).items():
+                page = out_base / "briefs" / old
+                if not page.exists():
+                    target = new if (out_base / "briefs" / new).exists() else "../briefs.html"
+                    page.write_text(pages.redirect(target), encoding="utf-8")
         nojekyll_file = out_base / ".nojekyll"
         if not nojekyll_file.exists():
             with open(nojekyll_file, "w", encoding="utf-8") as f:

@@ -220,7 +220,6 @@ def determine_short_body_subject(item: Dict[str, Any], body_text: str = "") -> s
 
 # Safe, plain-word replacements that never distort topic nouns
 PLAIN_WORD_REPLACEMENTS = [
-    (r"\bordinance\b", "new law"),
     (r"\bresolution\b", "measure"),
     (r"\bauthorizing\b", "approving"),
     (r"\badjustment[s]?\b", "changes"),
