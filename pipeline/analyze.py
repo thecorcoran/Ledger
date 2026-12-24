@@ -294,8 +294,8 @@ def generate_brief_markdown(
 ## Suggested Wording
 {NEEDS_SOURCE}: two or three sentences staff could paste into the draft.
 
-## The Best Case Against Us
-{NEEDS_SOURCE}: written so a supporter would nod.
+## Weighing the Common Good
+{NEEDS_SOURCE}: the real goods at stake, who carries each cost, and why we land where we do. Written so people on every side would nod.
 
 ## Who Decides, and When
 {body["role_phrase"]}
