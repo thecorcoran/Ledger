@@ -2,7 +2,11 @@
 
 Loretta's Ledger reads the public record of Olympia and Thurston County, counts the cost to households and small owners, and asks for one specific change at a time.
 
-It is named for my grandmother, Loretta Corcoran, who ran Loretta's Cafe at 213 North Capitol Way in downtown Olympia. The café closed when its building was torn down to make way for the Olympia Center. The Center has been a great benefit to the community. It also took the place of something that was part of the city. The Ledger tries to keep both in view.
+It is named for my grandmother, Loretta Corcoran, who ran Loretta's Cafe at 213 North Capitol Way in downtown Olympia.
+
+![Loretta Corcoran, in a white uniform, at the stove in her café kitchen, with stacks of plates on the counter](images/loretta-corcoran-cafe-kitchen-1959.jpg "Loretta Corcoran in the café kitchen, June 1959. Photo: Washington State Archives, Olympia Police Department photographs.")
+
+The café lost its home on Capitol Way to make room for the Olympia Center. My family reopened it on Fourth Avenue in 1985, and it closed for good in 1991 ([read its story](https://www.thurstontalk.com/2026/12/02/remembering-lorettas-cafe-a-downton-olympia-landmark/)). The Center has been a great benefit to the community. It also took the place of something that was part of the city. The Ledger tries to keep both in view.
 
 ## What we believe
 
