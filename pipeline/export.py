@@ -366,6 +366,8 @@ def get_base_html_page(
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{html.escape(title)} — Loretta's Ledger">
     <meta name="twitter:description" content="{html.escape(desc)}">
+    <link rel="icon" href="{root_prefix}images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{root_prefix}images/icon-180.png">
     <style>
         :root {{
             --bg: #fcfaf5;
@@ -790,6 +792,7 @@ def get_base_html_page(
                 <span>Independent Public Account &bull; Olympia &amp; Thurston County</span>
                 <span class="meta-date">Vol. I &bull; Updated {pages.day(today())}</span>
             </div>
+            <a href="{root_prefix}index.html" tabindex="-1" aria-hidden="true"><img src="{root_prefix}images/logo-loretta.svg" alt="" width="112" height="112" style="display:block;margin:18px auto 0"></a>
             <div class="masthead-title">
                 <a href="{root_prefix}index.html">Loretta's Ledger</a>
             </div>
@@ -808,6 +811,7 @@ def get_base_html_page(
         {content}
     </div>
     <footer class="broadsheet-footer">
+        <img src="{root_prefix}images/thurston-county.svg" alt="Outline of Thurston County, with a dot at Olympia" width="150" height="99" style="display:block;margin:0 auto 16px">
         Loretta's Ledger &bull; Documented Public Record for Thurston County and City of Olympia &bull; Facts cited. Opinion labeled. &bull; <a href="{root_prefix}how-to-take-part.html">How to Take Part</a> &bull; <a href="{root_prefix}principles.html">Principles</a> &bull; <a href="{root_prefix}actors.html">Who's in the Room</a> &bull; <a href="{root_prefix}calendar.html">Calendar</a> &bull; <a href="{root_prefix}glossary.html">Glossary</a> &bull; <a href="{root_prefix}reading/">Further Reading</a>
     </footer>
     <script>
