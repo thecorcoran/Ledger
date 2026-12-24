@@ -291,7 +291,7 @@ def markdown_to_html(md_text: str) -> str:
         photo = re.match(r'!\[([^\]]*)\]\((images/[\w.-]+)(?: "([^"]*)")?\)$', stripped)
         if photo:
             alt, src, caption = photo.groups()
-            note = f'<figcaption style="font-size:14px;color:var(--ink-muted);margin-top:6px">{html.escape(caption)}</figcaption>' if caption else ""
+            note = f'<figcaption style="font-size:14px;color:var(--ink-muted);margin-top:6px">{re_links(html.escape(caption))}</figcaption>' if caption else ""
             html_lines.append(f'<figure style="margin:24px 0;max-width:560px"><img src="{src}" alt="{html.escape(alt)}" style="width:100%;height:auto;display:block">{note}</figure>')
             continue
 

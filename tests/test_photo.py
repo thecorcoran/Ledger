@@ -10,6 +10,11 @@ class PhotoTest(unittest.TestCase):
         self.assertIn("June 1959 &amp; after</figcaption>", out)
         self.assertNotIn("![", out)
 
+    def test_caption_can_link_to_the_source(self):
+        out = markdown_to_html('![Cook](images/a-1.jpg "Photo: [Archives](https://example.org/a), 1959.")')
+        self.assertIn('<a href="https://example.org/a"', out)
+        self.assertIn(">Archives</a>, 1959.</figcaption>", out)
+
 
 if __name__ == "__main__":
     unittest.main()
