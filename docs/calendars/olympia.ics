@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ledger-2027-dedicated-revenues-budget-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261006T173000
 DTEND;TZID=America/Los_Angeles:20261006T200000
 SUMMARY:Public Meeting: Olympia City Council reviews 2027 dedicated tax and housing budgets
@@ -36,7 +36,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-2027-development-fees-utility-rates-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261006T173000
 DTEND;TZID=America/Los_Angeles:20261006T200000
 SUMMARY:Public Meeting: Olympia City Council weighs 2027 water and sewer rates and fees
@@ -46,7 +46,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-2027-inspire-olympia-budget-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261008T170000
 DTEND;TZID=America/Los_Angeles:20261008T190000
 SUMMARY:Public Meeting: Olympia Cultural Access Program Advisory Board weighs Inspire Olympia 2027 Budget
@@ -56,7 +56,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-2027-ompd-preliminary-budget-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261007T170000
 DTEND;TZID=America/Los_Angeles:20261007T190000
 SUMMARY:Public Meeting: Olympia Metropolitan Park District Advisory Committee weighs 2027 draft Budget Preview
@@ -66,7 +66,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-2027-utility-budget-cfp-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261001T170000
 DTEND;TZID=America/Los_Angeles:20261001T190000
 SUMMARY:Public Meeting: Olympia Utility Advisory Committee reviews draft 2027 utility budget and rates
@@ -76,7 +76,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-case-25-0980-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260928T100000
 DTEND;TZID=America/Los_Angeles:20260928T120000
 SUMMARY:Public Hearing: Olympia Hearing Examiner holds hearing on Springwood Garden subdivision
@@ -86,7 +86,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-case-25-1692-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260928T100000
 DTEND;TZID=America/Los_Angeles:20260928T120000
 SUMMARY:Public Hearing: Olympia Hearing Examiner holds hearing on West Bay Marina replacement
@@ -96,7 +96,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-case-26-5942-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261021T170000
 DTEND;TZID=America/Los_Angeles:20261021T190000
 SUMMARY:Public Meeting: Olympia Site Plan Review Committee reviews Cooper Point Pharmacy drive-through plan
@@ -106,7 +106,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-2027-budget-update-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261020T173000
 DTEND;TZID=America/Los_Angeles:20261020T200000
 SUMMARY:Public Meeting: Olympia City Council reviews 2027 Budget Update
@@ -116,7 +116,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-2027-operating-budget-update-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260915T173000
 DTEND;TZID=America/Los_Angeles:20260915T200000
 SUMMARY:Public Meeting: Olympia City Council reviews 2027 budget Update
@@ -126,7 +126,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-2027-proposed-budget-update-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260921T170000
 DTEND;TZID=America/Los_Angeles:20260921T190000
 SUMMARY:Public Meeting: Olympia Finance Committee reviews 2027 Proposed Budget Update
@@ -136,7 +136,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-budget-snapshot-property-tax-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261019T170000
 DTEND;TZID=America/Los_Angeles:20261019T190000
 SUMMARY:Public Meeting: Olympia Finance Committee weighs Budget Snapshot: Property Tax
@@ -146,7 +146,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-capital-facilities-plan-2027-2032-fi-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260922T180000
 DTEND;TZID=America/Los_Angeles:20260922T200000
 SUMMARY:Public Meeting: Capital Facilities Plan 2027-2032 Financial Plan Comment Letter Discussion
@@ -156,7 +156,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-critical-areas-ordinance-periodic-up-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261022T170000
 DTEND;TZID=America/Los_Angeles:20261022T190000
 SUMMARY:Public Meeting: Critical Areas ordinance Periodic Update Recommendation
@@ -166,7 +166,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-discuss-and-comment-on-the-2027-2032-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260916T170000
 DTEND;TZID=America/Los_Angeles:20260916T190000
 SUMMARY:Public Meeting: Discuss and Comment on the 2027-2032 Preliminary Capital Facilities Plan
@@ -176,7 +176,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-discuss-the-urban-forest-management-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261019T180000
 DTEND;TZID=America/Los_Angeles:20261019T200000
 SUMMARY:Public Meeting: Planning Commission weighs Discuss the Urban Forest Management Plan
@@ -186,7 +186,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-first-readings-ordinances-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261027T173000
 DTEND;TZID=America/Los_Angeles:20261027T200000
 SUMMARY:Public Meeting: Olympia City Council weighs FIRST READINGS (Ordinances)
@@ -196,7 +196,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-opposing-puget-sound-energys-propose-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260915T173000
 DTEND;TZID=America/Los_Angeles:20260915T200000
 SUMMARY:Public Meeting: Olympia City Council opposes Puget Sound Energy 30% rate increase
@@ -206,7 +206,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-parks-and-recreation-advisory-commit-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261015T170000
 DTEND;TZID=America/Los_Angeles:20261015T190000
 SUMMARY:Public Meeting: Parks and Recreation Advisory Committee (PRAC) Work Plan Update for City Council
@@ -216,7 +216,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-parks-capital-facilities-plan-cfp-an-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260917T170000
 DTEND;TZID=America/Los_Angeles:20260917T190000
 SUMMARY:Public Meeting: Olympia Parks and Recreation Advisory Committee weighs Parks Capital Facilities Plan...
@@ -226,7 +226,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-preliminary-2027-2032-capital-facili-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260921T180000
 DTEND;TZID=America/Los_Angeles:20260921T200000
 SUMMARY:Public Hearing: Planning Commission holds hearing on 2027-2032 capital facilities plan
@@ -236,7 +236,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-proposed-scope-of-development-code-u-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260918T170000
 DTEND;TZID=America/Los_Angeles:20260918T190000
 SUMMARY:Public Meeting: Olympia Land Use & Environment Committee reviews development code updates for...
@@ -246,7 +246,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-recreation-program-summer-camp-brief-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261015T170000
 DTEND;TZID=America/Los_Angeles:20261015T190000
 SUMMARY:Public Meeting: Recreation Program - Summer Camp Briefing
@@ -256,7 +256,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-second-readings-ordinances-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261027T173000
 DTEND;TZID=America/Los_Angeles:20261027T200000
 SUMMARY:Public Meeting: Olympia City Council weighs SECOND READINGS (Ordinances)
@@ -266,7 +266,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-social-justice-equity-commission-wor-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261010T170000
 DTEND;TZID=America/Los_Angeles:20261010T190000
 SUMMARY:Public Meeting: Olympia Social Justice & Equity Commission approves Equity Commission work plan update
@@ -276,7 +276,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-the-2027-olympia-metropolitan-park-d-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261027T170000
 DTEND;TZID=America/Los_Angeles:20261027T190000
 SUMMARY:Public Hearing: the 2027 Olympia Metropolitan Park District (OMPD) Ad Valorem Tax
@@ -286,7 +286,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-the-2027-preliminary-olympia-metropo-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261027T170000
 DTEND;TZID=America/Los_Angeles:20261027T190000
 SUMMARY:Public Hearing: the 2027 Preliminary Olympia Metropolitan Park District (OMPD) Budget
@@ -296,7 +296,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-the-2027-preliminary-operating-budge-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261027T173000
 DTEND;TZID=America/Los_Angeles:20261027T200000
 SUMMARY:Public Hearing: Olympia City Council holds hearing on the 2027 draft budget
@@ -306,7 +306,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-the-preliminary-capital-facilities-p-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261027T173000
 DTEND;TZID=America/Los_Angeles:20261027T200000
 SUMMARY:Public Hearing: Olympia City Council: the Preliminary Capital Facilities Plan, 2027-2032 Financial Plan
@@ -316,7 +316,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-olympia-the-transportation-improvement-progr-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261027T173000
 DTEND;TZID=America/Los_Angeles:20261027T200000
 SUMMARY:Public Hearing: Olympia City Council holds hearing on the Transportation Improvement Program
@@ -326,7 +326,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-omc-chapter-18-04-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20260918T170000
 DTEND;TZID=America/Los_Angeles:20260918T190000
 SUMMARY:Public Meeting: Olympia Land Use & Environment Committee weighs rule changes for home-based businesses
@@ -336,7 +336,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-omc-chapter-18-38-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261019T180000
 DTEND;TZID=America/Los_Angeles:20261019T200000
 SUMMARY:Public Hearing: Planning Commission weighs changes to minimum parking rules
@@ -346,7 +346,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-omc-chapter-18-76-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261027T173000
 DTEND;TZID=America/Los_Angeles:20261027T200000
 SUMMARY:Public Meeting: Olympia City Council approves an ordinance Amending Olympia Municipal Code Chapter...
@@ -356,7 +356,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-omc-title-18-cao-hearing@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261005T180000
 DTEND;TZID=America/Los_Angeles:20261005T200000
 SUMMARY:Public Hearing: Planning Commission holds hearing on critical area land rules
@@ -366,7 +366,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-ord-7475-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261027T173000
 DTEND;TZID=America/Los_Angeles:20261027T200000
 SUMMARY:Public Meeting: an ordinance Amending Ordinance 7475 (Third Quarter Budget Amendment)
@@ -376,7 +376,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ledger-res-timberland-library-levy-support-meeting@lorettas-ledger.local
-DTSTAMP:20261224T134106Z
+DTSTAMP:20261224T134756Z
 DTSTART;TZID=America/Los_Angeles:20261006T173000
 DTEND;TZID=America/Los_Angeles:20261006T200000
 SUMMARY:Public Meeting: Olympia City Council backs Timberland library levy lid lift

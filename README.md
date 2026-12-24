@@ -20,6 +20,15 @@ The software gathers and checks. **A person writes and approves.**
 
 The same steps from a terminal: `./ledger run`, `./ledger web`, `./ledger push`, `./ledger test`.
 
+## From Your Phone
+
+- **Approve a brief.** Each finished brief in `content/briefs/` opens a GitHub issue with its full text. Reply `approve`, in the app or to the email, and it is published. Anything else you write publishes nothing.
+- **Change it first.** Tap *edit the text* in the issue, save, and a new issue arrives. An approval only covers the exact text you were shown.
+- **Take one down.** Edit the file and set `approved: false`.
+- **Record a vote.** Edit `config/outcomes.yaml`.
+
+Only the repository owner's reply counts, and only on an issue the software opened. The computer brings in phone changes when you open the icon or publish.
+
 ## What Can Never Be Published
 
 - Text nobody approved. Editing a brief after approval means it needs approval again.

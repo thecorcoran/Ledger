@@ -1,6 +1,7 @@
 """Public pages for notices, hand-written briefs, the home page and Our Asks."""
 
 import html
+import re
 from typing import Any, Dict, List, Optional
 
 from pipeline.content import KINDS
@@ -50,8 +51,35 @@ def contact_box(c: Dict[str, Any]) -> str:
     {link(c['source_url'], 'official page')}. <a href="../how-to-take-part.html">How to write to them</a>.</p>"""
 
 
-def notice(it: Dict[str, Any], events: List[Dict[str, Any]], outcome: Optional[Dict[str, Any]],
-           contact: Dict[str, Any], withdrawn: bool, today: str, related: Optional[Dict[str, Any]] = None) -> str:
+def slot(kind: str, matter: Dict[str, Any]) -> str:
+    """A marked spot that fill_slots() can update later without the database."""
+    ids = "|".join(str(matter.get(k)) for k in ("id", "stable_id") if matter.get(k)).replace("--", "")
+    return f"<!--{kind}:{E(ids)}--><!--/{kind}-->"
+
+
+def fill_slots(page: str, briefs: List[Dict[str, Any]], outcomes: List[Dict[str, Any]]) -> str:
+    """Puts the current brief link and outcome into a notice page."""
+    def ids(m):
+        return set(html.unescape(m[1]).split("|")) - {""}
+
+    def brief_link(m):
+        for b in briefs:
+            own = b.get("matter") or []
+            if ids(m) & set([own] if isinstance(own, str) else map(str, own)):
+                return (f'<!--brief:{m[1]}--><div class="memo-box"><p><strong>Read our {KINDS[b["kind"]].lower()}:</strong> '
+                        f'<a href="{E(b["slug"])}.html">{E(b["title"])}</a></p></div><!--/brief-->')
+        return f"<!--brief:{m[1]}--><!--/brief-->"
+
+    def result(m):
+        o = next((o for o in outcomes if str(o.get("matter")) in ids(m)), None)
+        return f"<!--outcome:{m[1]}-->{outcome_box(o)}<!--/outcome-->"
+
+    page = re.sub(r"(?s)<!--brief:(.*?)-->.*?<!--/brief-->", brief_link, page)
+    return re.sub(r"(?s)<!--outcome:(.*?)-->.*?<!--/outcome-->", result, page)
+
+
+def notice(it: Dict[str, Any], events: List[Dict[str, Any]], matter: Dict[str, Any],
+           contact: Dict[str, Any], withdrawn: bool, today: str) -> str:
     """A short page of facts for an item that has no approved brief."""
     date = (it.get("meeting_date") or "")[:10]
     past = bool(date) and date < today
@@ -64,8 +92,6 @@ def notice(it: Dict[str, Any], events: List[Dict[str, Any]], outcome: Optional[D
     rows.append(f"<li>{link(it.get('url') or '#', 'Official agenda or packet')}</li>")
     fix = """<div class="memo-box"><p><strong>Correction.</strong> Our earlier brief on this item has been withdrawn. It used
     general text that was not written from this item's own documents, and parts of it were wrong. Please don't rely on it.</p></div>""" if withdrawn else ""
-    rel = (f'<div class="memo-box"><p><strong>Read our brief:</strong> <a href="{E(related["slug"])}.html">{E(related["title"])}</a></p></div>'
-           if related else "")
     seen, hist = set(), []
     for e in events:
         key = (e.get("action_date"), e.get("record_url"))
@@ -76,12 +102,10 @@ def notice(it: Dict[str, Any], events: List[Dict[str, Any]], outcome: Optional[D
         vote = f" Result: {E(e['vote_tally'])}." if e.get("vote_tally") else ""
         hist.append(f"<li>{E(day(e.get('action_date')))}: {link(e.get('record_url') or '#', title)}.{vote}</li>")
     history = f'<h2 class="section-label">On the Agenda</h2><ul class="ledger-list">{"".join(hist)}</ul>' if hist else ""
-    unknown = "" if outcome or not past else "<p>We have not recorded what happened at this meeting. The official record above is the place to check.</p>"
-    return f"""<div class="ledger-meta"><a href="../briefs.html">&larr; All items</a> &bull; Notice</div>
+    return f"""<div class="ledger-meta"><a href="../briefs.html">&larr; The Record</a> &bull; Notice</div>
     <h1 class="headline-title">{E(it['display_title'])}</h1>
-    {rel}{fix}{outcome_box(outcome)}
+    {slot("brief", matter)}{fix}{slot("outcome", matter)}
     <ul class="ledger-list">{''.join(rows)}</ul>
-    {unknown}
     <p style="color:var(--ink-muted)">This is a notice, not a brief. It lists facts from the agenda and gives no opinion.</p>
     {history}{contact_box(contact)}"""
 
@@ -97,12 +121,16 @@ def brief(b: Dict[str, Any], body_html: str) -> str:
     act = f'<p><a class="btn-brief" href="{E(b["comment_url"])}" target="_blank" rel="noopener">Send your comment &rarr;</a></p>' if b.get("comment_url") else ""
     src = "".join(f"<li>{link(s['url'], s['label'])}{': ' + E(s['note']) if s.get('note') else ''}</li>" for s in b["sources"])
     fix = "".join(f"<li>{E(day(c['date']))}: {E(c['text'])}</li>" for c in b.get("corrections") or [])
-    return f"""<div class="ledger-meta"><a href="../briefs.html">&larr; All items</a> &bull; {E(KINDS[b['kind']])} &bull; Updated {E(day(b['updated']))}</div>
+    return f"""<div class="ledger-meta"><a href="../briefs.html">&larr; The Record</a> &bull; {E(KINDS[b['kind']])} &bull; Updated {E(day(b['updated']))}</div>
     <h1 class="headline-title">{E(b['title'])}</h1>
     <p>{' &bull; '.join(facts)}</p>{ask}{body_html}{act}
     <h2 class="section-label">Sources</h2><ul class="ledger-list">{src}</ul>
     {f'<h2 class="section-label">Corrections</h2><ul class="ledger-list">{fix}</ul>' if fix else ''}
     <p style="color:var(--ink-muted)">Found a mistake? <a href="mailto:thecorcoran@gmail.com?subject=Correction">Tell us</a> and we will fix it here.</p>"""
+
+
+def outcome_items(outcomes: List[Dict[str, Any]]) -> str:
+    return "".join(f'<li><strong>{E(day(o["date"]))}</strong>, {E(o["title"])}: {E(o["result"])} {link(o["source"], "Record")}</li>' for o in outcomes)
 
 
 def home(briefs: List[Dict[str, Any]], upcoming: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], today: str) -> str:
@@ -124,9 +152,9 @@ def home(briefs: List[Dict[str, Any]], upcoming: List[Dict[str, Any]], outcomes:
     other.sort(key=lambda b: str(b["updated"]), reverse=True)
     also = "".join(f'<li>{E(KINDS[b["kind"]])}: <a href="briefs/{E(b["slug"])}.html">{E(b["title"])}</a></li>' for b in other[:3])
     up = "".join(f'<li><strong>{E(day(u["date"]))}</strong>, {E(u["body"])}: <a href="{E(u["href"])}">{E(u["title"])}</a></li>' for u in upcoming[:5])
-    done = "".join(f'<li><strong>{E(day(o["date"]))}</strong>, {E(o["title"])}: {E(o["result"])} {link(o["source"], "Record")}</li>' for o in outcomes[:5])
-    return f"""<p style="font-size:17px">Loretta's Ledger reads Olympia and Thurston County meeting packets. It says plainly what is being
-    decided, what we would change, and how you can weigh in.</p>
+    done = outcome_items(outcomes[:5])
+    return f"""<p style="font-size:17px">Loretta's Ledger reads the public record of Olympia and Thurston County, counts the cost to households
+    and small owners, and asks for one specific change at a time.</p>
     {lead}
     {f'<h2 class="section-label">Also New</h2><ul class="ledger-list">{also}</ul>' if also else ''}
     <h2 class="section-label">Coming Up</h2>{f'<ul class="ledger-list">{up}</ul>' if up else '<p>Nothing posted yet.</p>'}

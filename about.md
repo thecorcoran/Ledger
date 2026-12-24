@@ -1,8 +1,10 @@
 # Why This Exists
 
+Loretta's Ledger reads the public record of Olympia and Thurston County, counts the cost to households and small owners, and asks for one specific change at a time.
+
 Loretta's Ledger is named for my grandmother, Loretta Corcoran. She ran Loretta's Cafe at 213 North Capitol Way in downtown Olympia for many years, and she made meals for the Olympia jail. The café closed when its building was demolished to make way for the Olympia Center.
 
-> [Photo: Loretta Corcoran at the grill, Loretta's Cafe, 213 North Capitol Way, Olympia, 1959. Corcoran family collection.]  
+> [Photo: Loretta Corcoran at the grill, Loretta's Cafe, 213 North Capitol Way, Olympia, 1959. Corcoran family collection.]
 > [Image: Newspaper advertisement, Loretta's Cafe, undated.]
 
 The Olympia Center has been a great benefit to the community. It also took the place of an establishment that was part of the city. Both are true, and the Ledger exists to keep both in view. Decisions made in meeting rooms about land have real impacts on real households.
@@ -25,7 +27,7 @@ Our city and county governments are good, and the work they do is mundane and ne
 
 **Use plain language.** We try to write so that any resident can follow what is happening and what they can do about it.
 
-**Leave the conclusions to you.** We offer questions worth asking, not instructions on how to vote or comment.
+**Leave the conclusions to you.** We say what we would change and why. You decide.
 
 ## The questions we ask
 
@@ -40,11 +42,15 @@ These are our questions, and we try to say plainly where a policy does well by t
 
 ## What you'll find here
 
-Each item gets a short brief: what is being decided, why it might matter, and what to do if you want to weigh in. City and county staff get a separate note on the open questions the documents leave unanswered. Each matter has a timeline showing where it started and every meeting it has passed through.
+- **This Week:** one brief, what we ask for, and the deadline.
+- **The Record:** the items we track, with the official packets, and what happened.
+- **Our Asks:** each change we have asked for, and the answer.
+
+Our [principles](principles.html) explain how we judge a policy. The [reading list](reading/) shows where they come from.
 
 ## How it's made
 
-A program collects the public agendas and documents and drafts the briefs. A person reads and approves every one before it appears here, and nothing unreviewed is published. The software and method are open: https://github.com/thecorcoran/Ledger.
+Software collects public agendas and documents. Some briefs are drafted with help from an AI, Claude. A person checks each one against its sources and approves it, and nothing unreviewed is published. The software and method are open: [see the code](https://github.com/thecorcoran/Ledger).
 
 ## Disclosures
 
@@ -52,5 +58,7 @@ The Ledger is written by Jon, who lives in Thurston County in the house his moth
 
 ## Mistakes and corrections
 
-If something here is wrong, tell us at thecorcoran@gmail.com. We'll fix it and note the change on the page.
+If something here is wrong, tell us at [thecorcoran@gmail.com](mailto:thecorcoran@gmail.com). We'll fix it and note the change on the page.
+
+**December 2026:** We withdrew all of our earlier briefs. They used general text that software had matched to items by keyword, and some of it was wrong. Each withdrawn page now carries a correction.
 

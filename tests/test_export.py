@@ -132,7 +132,7 @@ class TestExport(unittest.TestCase):
         with open(brief_file, "r", encoding="utf-8") as f:
             html = f.read()
         self.assertIn('<a href="../index.html">Loretta\'s Ledger</a>', html)
-        self.assertIn('<a href="../briefs.html" class="active">Briefs</a>', html)
+        self.assertIn('<a href="../briefs.html" class="active">The Record</a>', html)
 
     def test_brief_share_and_social_post_features(self):
         draft_item(self.conn, self.item_id)
@@ -200,7 +200,7 @@ class TestExport(unittest.TestCase):
         # Top nav has exactly the 5 items (not Further Reading)
         nav_block = reading_html.split('<nav class="ledger-nav">')[1].split("</nav>")[0]
         self.assertNotIn("Further Reading", nav_block)
-        for label in ("Home", "Briefs", "Our Asks", "Principles", "About"):
+        for label in ("This Week", "The Record", "Our Asks", "About"):
             self.assertIn(label, nav_block)
 
         # Footer has Further Reading next to Glossary

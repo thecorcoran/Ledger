@@ -5,11 +5,19 @@ set -e
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
+# Bring in anything approved from the phone. docs/ is rebuilt from scratch, so its local copy can go.
+sync() {
+  git checkout -q -- docs content/snapshot.json 2>/dev/null || true
+  git clean -fdq docs
+  git pull -q --rebase --autostash origin main
+}
+
 case "$1" in
   run|all)
     python3 -m pipeline
     ;;
   start)
+    sync || echo "Could not reach GitHub. Working with what is on this computer."
     echo "Checking for new agendas. This can take a few minutes..."
     python3 -m pipeline || echo "Some agendas could not be read. Opening the review page anyway."
     (sleep 2; xdg-open http://localhost:8000 >/dev/null 2>&1 || true) &
@@ -26,6 +34,7 @@ case "$1" in
     python3 -m pipeline.view --serve
     ;;
   push|publish)
+    sync || { echo "Could not combine with the changes on GitHub, so nothing was published."; exit 1; }
     echo "Exporting approved briefs and static site..."
     python3 -c "from pipeline.db import get_db_connection; from pipeline.export import export_site_content; c=get_db_connection(); stats=export_site_content(c); print(f'Exported {stats.get(\"briefs\", 0)} briefs across {stats.get(\"matters\", 0)} matters.'); c.close()"
     echo "Staging approved briefs and public site updates..."
