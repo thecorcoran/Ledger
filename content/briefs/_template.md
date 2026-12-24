@@ -28,4 +28,4 @@ NEEDS SOURCE
 
 ## Suggested wording
 
-## The best case against us
+## Weighing the common good

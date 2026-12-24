@@ -17,14 +17,14 @@ approved: true
 sources:
   - label: "Critical Areas Ordinance hearing draft, clean copy"
     url: https://www.thurstoncountywa.gov/media/35882
-    note: "PDF pages 36, 37, 41, 94, 229 and 236 to 241"
+    note: "PDF pages 34, 36, 37, 41, 94, 229 and 236 to 241"
   - label: "The same draft with changes marked"
     url: https://www.thurstoncountywa.gov/media/35881
     note: "PDF pages 38, 43, 246, 258 and 262"
   - label: "County project page and hearing schedule"
     url: https://www.thurstoncountywa.gov/departments/community-planning-and-economic-development/community-planning/critical-areas-ordinance-cao
 ---
-Thurston County is rewriting its rules for building near wetlands, streams, steep slopes and other critical areas. Most of the draft is about buffers. One small change will matter to anyone who wants to add a room or a shed.
+Thurston County is rewriting its rules for building near wetlands, streams, steep slopes and other critical areas. These rules protect water and land that all of us depend on. Most of the draft is about buffers, the strips of land left alone beside them. One smaller change will matter to anyone who wants to add a room or a shed.
 
 ## What is changing
 
@@ -36,11 +36,24 @@ Thurston County is rewriting its rules for building near wetlands, streams, stee
 
 ## Who pays
 
-Take a family whose lot shows a possible wetland on the county map. Today a county visit can settle whether it is there. Under the draft, staff may ask the family to hire a professional to answer the same question. The draft gives no cost figure. We ask the county to publish one.
+Take a family whose lot shows a possible wetland on the county map. Today the county must come and look, and that visit may settle the question. Under the draft, staff may ask the family to hire a professional instead. The draft gives no cost figure. We ask the county to publish one.
 
 ## State rule or local choice
 
-We found nothing in the draft that says the state requires this change. State law does require the county to protect critical areas using the best available science. Who makes the first visit looks like the county's own choice. If staff know of a state rule behind it, we will add it here.
+State law requires the county to protect critical areas and to consider the best available science. We found nothing in the draft that says the state requires this change to site visits. It looks like the county's own choice. If staff know of a state rule behind it, we will add it here.
+
+## Weighing the common good
+
+The county has the care of the common good, and here several goods compete:
+
+- **Water and land.** A wetland or stream is hard to repair once it is harmed. A trained specialist may catch what a quick visit misses.
+- **Neighbors.** What one owner builds can send water or loose soil onto the next lot.
+- **Families with one small lot.** A survey they turn out not to need is money they can't put into the home.
+- **The public purse.** Visits take staff time, and permit fees may not cover it.
+
+All four matter. We think a county visit first serves them best. The whole county benefits when a wetland is protected, so the county should share the cost of finding out whether one is there. If the visit finds a wetland, or staff still can't tell, the county can require a professional's report, as it can today.
+
+If staff time is the problem, we ask the county to say what the visits would cost, so the public can weigh that too.
 
 ## Suggested wording
 
@@ -48,16 +61,10 @@ We found nothing in the draft that says the state requires this change. State la
 
 We also ask for:
 
-- The same five years to replace a manufactured home as to rebuild after a fire.
-- A cost estimate before the county bills an owner for outside review. The draft's flood chapter already works this way (24.20.025).
-- A fair rule for empty houses. The draft treats an empty house as "conclusive evidence" that its use was given up. Probate, repairs and slow sales can take two years.
+- **Manufactured homes:** the same five years to replace one as to rebuild after a fire.
+- **Outside review:** a cost estimate before the county bills an owner for it. The draft's flood chapter already works this way (24.20.025).
+- **Empty houses:** a fair chance to explain. A home inside a buffer loses its protected status if its use stops for two years. The draft says an empty house is "conclusive evidence" that the use has stopped, but a house can sit empty through probate, repairs or a slow sale.
 
 ## What the draft gets right
 
-It lets people keep up the homes, lawns and gardens they already have. It gives owners more time to rebuild after a disaster. The director can still waive some reports when the risk to a wetland is low.
-
-## The best case against us
-
-Site visits take staff time, and permit fees may not cover them. A trained wetland scientist may catch what a quick visit misses. A wrong call can harm a stream or leave an owner with a costly violation. Letting staff choose puts their time where the risk is highest.
-
-We think that is a reason to fund the visits, not to pass the cost to the smallest projects.
+It lets people keep up the homes, lawns and gardens they already have. It gives owners more time to rebuild after a disaster. The director can still waive some wetland reports when the chance of harm is low.
