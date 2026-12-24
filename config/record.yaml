@@ -1,0 +1,3 @@
+# The Record lists an item only if its last meeting was on or after this date,
+# or if it has a meeting coming up. Older pages stay at their addresses but are not listed.
+show_since: "2026-11-01"

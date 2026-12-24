@@ -366,6 +366,8 @@ def get_base_html_page(
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{html.escape(title)} — Loretta's Ledger">
     <meta name="twitter:description" content="{html.escape(desc)}">
+    <link rel="icon" href="{root_prefix}images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{root_prefix}images/icon-180.png">
     <style>
         :root {{
             --bg: #fcfaf5;
@@ -790,6 +792,7 @@ def get_base_html_page(
                 <span>Independent Public Account &bull; Olympia &amp; Thurston County</span>
                 <span class="meta-date">Vol. I &bull; Updated {pages.day(today())}</span>
             </div>
+            <a href="{root_prefix}index.html" tabindex="-1" aria-hidden="true"><img src="{root_prefix}images/logo-loretta.svg" alt="" width="112" height="112" style="display:block;margin:18px auto 0"></a>
             <div class="masthead-title">
                 <a href="{root_prefix}index.html">Loretta's Ledger</a>
             </div>
@@ -808,6 +811,7 @@ def get_base_html_page(
         {content}
     </div>
     <footer class="broadsheet-footer">
+        <img src="{root_prefix}images/thurston-county.svg" alt="Outline of Thurston County, with a dot at Olympia" width="150" height="99" style="display:block;margin:0 auto 16px">
         Loretta's Ledger &bull; Documented Public Record for Thurston County and City of Olympia &bull; Facts cited. Opinion labeled. &bull; <a href="{root_prefix}how-to-take-part.html">How to Take Part</a> &bull; <a href="{root_prefix}principles.html">Principles</a> &bull; <a href="{root_prefix}actors.html">Who's in the Room</a> &bull; <a href="{root_prefix}calendar.html">Calendar</a> &bull; <a href="{root_prefix}glossary.html">Glossary</a> &bull; <a href="{root_prefix}reading/">Further Reading</a>
     </footer>
     <script>
@@ -1828,27 +1832,52 @@ def build_how_to_take_part_html(contacts_data: Dict[str, Any], today_str: str = 
     """
 
 
-def record_page(written: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], briefs_table_rows: List[str], search_index_json: str) -> str:
+def recent_only(rows: List[str], search: List[Dict[str, Any]], since: str, today_str: str) -> Tuple[List[str], List[Dict[str, Any]]]:
+    """Drops tracked items whose last meeting was before `since` and that have nothing coming up."""
+    def iso(text: str) -> str:
+        try:
+            return datetime.strptime(text, "%b %d, %Y").strftime("%Y-%m-%d")
+        except ValueError:
+            return ""
+
+    keep, hidden = [], set()
+    for row in rows:
+        cells = [html.unescape(re.sub(r"<[^>]*>", "", c)).strip() for c in re.findall(r"(?s)<td.*?</td>", row)]
+        last, following = iso(cells[3]), iso(cells[4])
+        if last and last < since and not following >= today_str:
+            hidden.add(html.unescape(re.search(r'href="([^"]*)"', row)[1]))
+        else:
+            keep.append(row)
+    return keep, [e for e in search if e["href"] not in hidden]
+
+
+def record_page(written: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], briefs_table_rows: List[str], search_index_json: str, since_label: str) -> str:
     """The Record: our briefs, what we track, and what happened."""
     written_list = "".join(
         f'<li><strong>{html.escape(content.KINDS[b["kind"]])}:</strong> <a href="briefs/{b["slug"]}.html">{html.escape(b["title"])}</a> ({html.escape(b["body"])})</li>'
         for b in sorted(written, key=lambda b: str(b["updated"]), reverse=True)
     )
+    # A filter is shown only when it would find something.
+    choices = [("active", "Active", True), ("closed", "Closed", any('data-closed="1"' in r for r in briefs_table_rows)),
+               ("testcase", "Test cases", any('data-testcase="1"' in r for r in briefs_table_rows))]
+    shown = [c for c in choices if c[2]]
+    filters = "".join(
+        f'<label style="cursor: pointer;"><input type="radio" name="brief-filter" value="{v}"{" checked" if v == "active" else ""} onchange="filterBriefs()"> <strong>{name}</strong></label>'
+        for v, name, _ in shown
+    ) if len(shown) > 1 else ""
     return f"""
     <h2 class="section-label" style="margin-top: 0;">Our Briefs</h2>
     <ul class="ledger-list">{written_list or "<li>None yet.</li>"}</ul>
     <h2 class="section-label">What Happened</h2>
     <ul class="ledger-list">{pages.outcome_items(outcomes) or "<li>No outcomes recorded yet.</li>"}</ul>
     <p style="font-size: 16px; color: var(--ink-muted); margin-bottom: 20px;">
-        Items we follow at the city and county. Items without a brief link to a short notice or to the official record. Sorted by next meeting.
+        Items we follow at the city and county. Items without a brief link to a short notice or to the official record. This list starts in {since_label}.
     </p>
 
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
         <h1 class="headline-title" style="margin: 0; border: none; padding: 0;">What We Are Tracking</h1>
         <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;">
-            <label style="cursor: pointer;"><input type="radio" name="brief-filter" value="active" checked onchange="filterBriefs()"> <strong>Active</strong></label>
-            <label style="cursor: pointer;"><input type="radio" name="brief-filter" value="closed" onchange="filterBriefs()"> <strong>Closed</strong></label>
-            <label style="cursor: pointer;"><input type="radio" name="brief-filter" value="testcase" onchange="filterBriefs()"> <strong>Test cases</strong></label>
+            {filters}
             <input type="search" id="brief-search" placeholder="Search brief text, topics, codes..." oninput="filterBriefs()" style="font-family: var(--font-serif); font-size: 13px; padding: 6px 10px; border: 1px solid var(--rule-dark); background: var(--surface); width: 280px;">
         </div>
     </div>
@@ -1983,7 +2012,10 @@ def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_st
     ]
     taken = {(u["date"], u["body"]) for u in mine}
     upcoming = sorted(mine + [u for u in upcoming if (u["date"], u["body"]) not in taken or u["title"] != "meeting agenda"], key=lambda u: u["date"])
-    search = list(snapshot["search"]) + [
+    since = str(yaml.safe_load((ROOT_DIR / "config" / "record.yaml").read_text(encoding="utf-8"))["show_since"])
+    since_label = datetime.strptime(since, "%Y-%m-%d").strftime("%B %Y")
+    rows, tracked = recent_only(snapshot["rows"], snapshot["search"], since, today_str)
+    search = tracked + [
         {"id": b["slug"], "title": b["title"], "official": "", "jur": b.get("jurisdiction") or "", "body": b["body"],
          "date": format_short_date(str(b["updated"])), "stake": b.get("ask") or "", "href": f"briefs/{b['slug']}.html",
          "has_brief": 1, "text": re.sub(r"[#*_`|\[\]()]", " ", b["markdown"])[:4000]}
@@ -1993,7 +2025,7 @@ def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_st
     about = markdown_to_html((ROOT_DIR / "about.md").read_text(encoding="utf-8"))
     site = [
         ("index.html", "This Week", pages.home(written, upcoming, outcomes, today_str), "home"),
-        ("briefs.html", "The Record", record_page(written, outcomes, snapshot["rows"], search_json), "briefs"),
+        ("briefs.html", "The Record", record_page(written, outcomes, rows, search_json, since_label), "briefs"),
         ("asks.html", "Our Asks", pages.asks(written), "asks"),
         ("about.html", "About", about, "about"),
     ]
