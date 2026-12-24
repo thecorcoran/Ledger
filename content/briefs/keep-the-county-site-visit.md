@@ -13,7 +13,7 @@ comment_deadline_text: "Noon on January 6, 2027"
 comment_url: https://www.surveymonkey.com/r/RZKD973
 status: open
 updated: 2026-12-24
-approved: false        # Drafted with Claude. Jon: read it, check the sources, then change to true.
+approved: true
 sources:
   - label: "Critical Areas Ordinance hearing draft, clean copy"
     url: https://www.thurstoncountywa.gov/media/35882
