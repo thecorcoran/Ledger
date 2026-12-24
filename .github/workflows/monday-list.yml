@@ -1,0 +1,24 @@
+# Opens one GitHub issue each Monday with the week's agenda items.
+# It never edits the site, approves a brief or publishes anything.
+name: Monday list
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pyyaml>=6.0"
+      - run: python -m pipeline.weekly monday.md
+      - run: gh issue create --title "Monday list $(TZ=America/Los_Angeles date +%F)" --body-file monday.md
+        env:
+          GH_TOKEN: ${{ github.token }}

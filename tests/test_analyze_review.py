@@ -30,81 +30,6 @@ class TestAnalyzeAndReview(unittest.TestCase):
         self.conn.close()
         self.temp_dir.cleanup()
 
-    def test_generate_brief_format(self):
-        item = {
-            "title": "Review of Development Fees",
-            "jurisdiction": "olympia",
-            "meeting_date": "2026-10-06",
-            "url": "https://example.com",
-            "body_text": "Fee proposal text",
-            "comment_deadline": "2026-10-06 5pm",
-        }
-        refs = [
-            {
-                "actor_name": "U.S. Department of Housing and Urban Development",
-                "upstream_type": "federal",
-                "mechanism": "funding_strings",
-                "evidence_ref": "CDBG Grant Agreement",
-                "evidence_url": "https://example.com",
-            }
-        ]
-        brief = generate_brief_markdown(item, refs, "• HUD via funding_strings")
-
-        # Verify the 9-part brief sections are present
-        self.assertIn("## Why This Matters Now", brief)
-        self.assertIn("## What Changes", brief)
-        self.assertIn("## What's Good Here", brief)
-        self.assertIn("## Our Reading", brief)
-        self.assertIn("## What It's Trying to Do, and How Supporters Would Answer", brief)
-        self.assertIn("## What Would Make It Better", brief)
-        self.assertIn("## What to Do", brief)
-        self.assertIn("## Questions", brief)
-
-        # Verify only engaged principles are present (e.g. Cost and who pays)
-        self.assertIn("Cost and who pays", brief)
-        # Verify non-engaged principles are omitted
-        self.assertNotIn("Family and household", brief)
-
-        # Verify action details
-        self.assertIn("How to Comment", brief)
-
-    def test_design_rubric_evaluations(self):
-        # Test critical areas evaluation
-        cao_item = {
-            "title": "Presentation - CAO Fish and Wildlife Habitat Conservation Areas (FWHCAs) Draft Code",
-            "jurisdiction": "thurston",
-            "meeting_date": "2026-09-16",
-            "url": "https://example.com/cao",
-            "body_text": "Body: Thurston County Planning Commission\nMeeting Date: 2026-09-16\nCAO update covering buffers and habitat",
-            "comment_deadline": "2026-09-16 5pm",
-        }
-        refs = [{
-            "actor_name": "Washington Growth Management Act",
-            "upstream_type": "state_law",
-            "mechanism": "mandate",
-            "evidence_ref": "CAO update",
-            "evidence_url": "https://example.com/cao",
-        }]
-        cao_brief = generate_brief_markdown(cao_item, refs, "")
-
-        # Verify 9-part brief structure
-        self.assertIn("## Why This Matters Now", cao_brief)
-        self.assertIn("## What Changes", cao_brief)
-        self.assertIn("## What's Good Here", cao_brief)
-        self.assertIn("## Our Reading", cao_brief)
-        self.assertIn("## What It's Trying to Do, and How Supporters Would Answer", cao_brief)
-        self.assertIn("## What Would Make It Better", cao_brief)
-        self.assertIn("## What to Do", cao_brief)
-        self.assertIn("## Questions", cao_brief)
-
-        # Verify only the 3 engaged principles are highlighted with hidden verdict comments
-        self.assertIn("**Ownership** <!-- verdict: Cuts against -->:", cao_brief)
-        self.assertIn("**Subsidiarity** <!-- verdict: Mixed -->:", cao_brief)
-        self.assertIn("**Small and local vs. large and distant** <!-- verdict: Cuts against -->:", cao_brief)
-        self.assertIn("**Our reading**:", cao_brief)
-        # Verify unengaged principles like Family and household are not listed
-        self.assertNotIn("**Family and household**", cao_brief)
-
     def test_draft_item_and_review_workflow(self):
         # 1. Generate brief draft
         res = draft_item(self.conn, self.item_id)
@@ -163,42 +88,6 @@ class TestAnalyzeAndReview(unittest.TestCase):
             self.assertIn("mixed", p["verdicts"])
             self.assertIn("cuts_against", p["verdicts"])
 
-    def test_sharpened_verdict_and_case_for_it(self):
-        from pipeline.export import markdown_to_html
-        tcd_item = {
-            "title": "Public Hearing: Proposed Ordinance to Adjust Thurston Conservation District's Rates",
-            "jurisdiction": "thurston",
-            "meeting_date": "2026-10-20",
-            "url": "https://example.com/tcd",
-            "body_text": "Meeting Time: 3:30 PM, Atrium",
-            "comment_deadline": "2026-10-20 1:30 PM",
-        }
-        refs = [{
-            "actor_name": "Washington State Conservation Commission",
-            "upstream_type": "state_agency",
-            "mechanism": "mandate",
-            "evidence_ref": "TCD Rate Adjustment",
-            "evidence_url": "https://example.com/tcd",
-        }]
-        brief = generate_brief_markdown(tcd_item, refs, "")
-        self.assertIn("<!-- verdict: Cuts against -->", brief)
-        self.assertIn("<!-- verdict: Mixed -->", brief)
-        self.assertNotIn("Verdict: Cuts against", brief)
-        self.assertIn("## Our Reading", brief)
-        self.assertIn("**Our reading**:", brief)
-        self.assertIn("## What It's Trying to Do, and How Supporters Would Answer", brief)
-        self.assertIn("means", brief)
-        self.assertIn("## What Would Make It Better", brief)
-        self.assertIn("## What to Do", brief)
-        self.assertIn("## Questions", brief)
-        self.assertIn("RCW 89.08", brief)
-
-        # Verify HTML rendering keeps verdict hidden in data-verdict attribute
-        html_out = markdown_to_html(brief)
-        self.assertIn('data-verdict="Cuts against"', html_out)
-        self.assertNotIn("Verdict:", html_out)
-        self.assertNotIn("<!-- verdict:", html_out)
-
     def test_stage_detection(self):
         from pipeline.analyze import detect_body_and_decider, detect_stage
 
@@ -237,25 +126,3 @@ class TestAnalyzeAndReview(unittest.TestCase):
         future_res = get_meeting_date_status("2026-10-20", today_str=today)
         self.assertFalse(future_res["is_past"])
         self.assertIn("scheduled", future_res["status_text"].lower())
-
-    def test_no_uncited_figures(self):
-        # Generate brief for wetlands
-        item = {
-            "title": "DRAFT - CAO Chapter 24.30: Wetlands",
-            "jurisdiction": "thurston",
-            "meeting_date": "2026-10-07",
-            "url": "https://www.thurstoncountywa.gov/media/35329",
-            "body_text": "Body: Thurston County Planning Commission\nMeeting Date: 2026-10-07\nDocument URL: https://www.thurstoncountywa.gov/media/35329",
-            "comment_deadline": "Check meeting agenda",
-        }
-        brief = generate_brief_markdown(item, [], "")
-
-        # Any specific code table/section references must be Markdown links to source documents
-        self.assertIn("[Table 24.30-1](https://www.thurstoncountywa.gov/media/35329)", brief)
-        self.assertIn("[TCC 24.30.045](https://www.thurstoncountywa.gov/media/35329)", brief)
-        self.assertIn("[TCC 24.30.050](https://www.thurstoncountywa.gov/media/35329)", brief)
-
-        # Figures must cite source documents; no estimated dollar figures for landowner costs
-        self.assertNotIn("estimated at $", brief)
-        self.assertNotIn("costing approximately $", brief)
-

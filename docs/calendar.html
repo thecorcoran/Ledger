@@ -412,6 +412,11 @@
             .masthead-title a { font-size: 28px; }
             .attention-card { flex-direction: column; gap: 12px; }
             table.ledger-table { display: block; overflow-x: auto; }
+            #briefs-table thead, #briefs-table td:nth-child(4) { display: none; }
+            #briefs-table, #briefs-table tbody { display: block; }
+            #briefs-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+            #briefs-table td { display: block; border: 0; padding: 2px 0; }
+            #briefs-table td:nth-child(5)::before { content: "Next meeting: "; }
         }
 
         @media print {
@@ -429,7 +434,7 @@
         <div class="masthead-inner">
             <div class="top-row">
                 <span>Independent Public Account &bull; Olympia &amp; Thurston County</span>
-                <span class="meta-date">Vol. I &bull; Record Current to October 2026</span>
+                <span class="meta-date">Vol. I &bull; Updated Dec 24, 2026</span>
             </div>
             <div class="masthead-title">
                 <a href="index.html">Loretta's Ledger</a>
@@ -440,7 +445,7 @@
             <nav class="ledger-nav">
                 <a href="index.html" class="">Home</a>
                 <a href="briefs.html" class="">Briefs</a>
-                <a href="actors.html" class="">Who's in the Room</a>
+                <a href="asks.html" class="">Our Asks</a>
                 <a href="principles.html" class="">Principles</a>
                 <a href="about.html" class="">About</a>
             </nav>
@@ -449,7 +454,7 @@
     <div class="container">
         
     <div class="ledger-meta" style="margin-bottom: 12px;">
-        <a href="index.html">&larr; Home</a> &bull; Community Calendar &bull; Updated Oct 12, 2026
+        <a href="index.html">&larr; Home</a> &bull; Community Calendar &bull; Updated Dec 24, 2026
     </div>
 
     <h1 class="headline-title">Meeting &amp; Hearing Calendar Feeds</h1>
@@ -564,9 +569,20 @@
         <a href="how-to-take-part.html" class="btn-secondary">Read How to Take Part &rarr;</a>
     </div>
     
+    <h2 class="section-label">Other Meeting Items</h2>
+    <p>Contracts, grants and briefings, grouped by meeting.</p>
+    
+        <details class="calendar-group">
+            <summary><span>Thurston County Commissioners, Dec 18: 1 item</span></summary>
+            <ul class="ledger-list" style="margin-top: 10px;">
+                <li><strong>County reviews South Thurston Economic Development Initiative</strong> <span style="font-size: 12px; color: var(--ink-muted);">(Special Meeting: South Thurston Economic Development Initiative)</span> &bull; <a href="https://www.thurstoncountywa.gov/media/36313" target="_blank" rel="noopener" style="font-size: 12px;">Agenda record &rarr;</a></li>
+            </ul>
+        </details>
+        
+    
     </div>
     <footer class="broadsheet-footer">
-        Loretta's Ledger &bull; Documented Public Record for Thurston County and City of Olympia &bull; Strictly Factual &bull; <a href="how-to-take-part.html">How to Take Part</a> &bull; <a href="calendar.html">Calendar</a> &bull; <a href="glossary.html">Glossary</a> &bull; <a href="reading/">Further Reading</a>
+        Loretta's Ledger &bull; Documented Public Record for Thurston County and City of Olympia &bull; Facts cited. Opinion labeled. &bull; <a href="how-to-take-part.html">How to Take Part</a> &bull; <a href="actors.html">Who's in the Room</a> &bull; <a href="calendar.html">Calendar</a> &bull; <a href="glossary.html">Glossary</a> &bull; <a href="reading/">Further Reading</a>
     </footer>
     <script>
     function getBriefShareUrl(btn) {

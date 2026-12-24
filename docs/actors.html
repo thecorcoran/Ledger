@@ -412,6 +412,11 @@
             .masthead-title a { font-size: 28px; }
             .attention-card { flex-direction: column; gap: 12px; }
             table.ledger-table { display: block; overflow-x: auto; }
+            #briefs-table thead, #briefs-table td:nth-child(4) { display: none; }
+            #briefs-table, #briefs-table tbody { display: block; }
+            #briefs-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+            #briefs-table td { display: block; border: 0; padding: 2px 0; }
+            #briefs-table td:nth-child(5)::before { content: "Next meeting: "; }
         }
 
         @media print {
@@ -429,7 +434,7 @@
         <div class="masthead-inner">
             <div class="top-row">
                 <span>Independent Public Account &bull; Olympia &amp; Thurston County</span>
-                <span class="meta-date">Vol. I &bull; Record Current to October 2026</span>
+                <span class="meta-date">Vol. I &bull; Updated Dec 24, 2026</span>
             </div>
             <div class="masthead-title">
                 <a href="index.html">Loretta's Ledger</a>
@@ -440,13 +445,14 @@
             <nav class="ledger-nav">
                 <a href="index.html" class="">Home</a>
                 <a href="briefs.html" class="">Briefs</a>
-                <a href="actors.html" class="active">Who's in the Room</a>
+                <a href="asks.html" class="">Our Asks</a>
                 <a href="principles.html" class="">Principles</a>
                 <a href="about.html" class="">About</a>
             </nav>
         </div>
     </header>
     <div class="container">
+        
         
     <p style="font-size: 16px; color: var(--ink-muted); margin-bottom: 20px;">
         An index of state and federal agencies, consultants, funders, and regional bodies documented inside Olympia and Thurston County meeting packets.
@@ -498,9 +504,10 @@
         
     </div>
     
+    
     </div>
     <footer class="broadsheet-footer">
-        Loretta's Ledger &bull; Documented Public Record for Thurston County and City of Olympia &bull; Strictly Factual &bull; <a href="how-to-take-part.html">How to Take Part</a> &bull; <a href="calendar.html">Calendar</a> &bull; <a href="glossary.html">Glossary</a> &bull; <a href="reading/">Further Reading</a>
+        Loretta's Ledger &bull; Documented Public Record for Thurston County and City of Olympia &bull; Facts cited. Opinion labeled. &bull; <a href="how-to-take-part.html">How to Take Part</a> &bull; <a href="actors.html">Who's in the Room</a> &bull; <a href="calendar.html">Calendar</a> &bull; <a href="glossary.html">Glossary</a> &bull; <a href="reading/">Further Reading</a>
     </footer>
     <script>
     function getBriefShareUrl(btn) {

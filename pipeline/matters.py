@@ -26,6 +26,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import yaml
 
+from pipeline.clock import today
+from pipeline.quality import is_canned
+
 from pipeline.db import DEFAULT_DB_PATH, get_db_connection
 from pipeline.titles import (
     classify_item_tier,
@@ -37,7 +40,7 @@ from pipeline.titles import (
 logger = logging.getLogger(__name__)
 
 DEFAULT_TRACKER_RULES_PATH = Path(__file__).resolve().parent.parent / "config" / "tracker_rules.yaml"
-DEFAULT_TODAY_STR = "2026-10-12"
+DEFAULT_TODAY_STR = today()
 
 PER_TYPE_LIFECYCLES: Dict[str, List[str]] = {
     "ordinance": [
@@ -736,87 +739,6 @@ def build_versions_for_matter(matter_id: str, stable_id: str, items: List[Any]) 
     sorted_items = sorted(items, key=lambda it: (it["meeting_date"] or "", it["id"]))
     versions: List[Dict[str, Any]] = []
 
-    if stable_id == "TCC Chapter 24.30":
-        # Group into the 3 milestone versions for Wetlands Chapter 24.30
-        v_specs = [
-            (
-                "2026-08-05",
-                "v1 — Wetland Gap Analysis Memo",
-                "Initial staff comparison of existing TCC Chapter 24.30 against 2022–2025 Washington Department of Ecology wetland guidance under RCW 36.70A.130.",
-                lambda it: (it["meeting_date"] or "").startswith("2026-08-05") and "memo" in (it["title"] or "").lower(),
-            ),
-            (
-                "2026-09-02",
-                "v2 — First Draft Code (Chapter 24.30: Wetlands)",
-                "First full redline of TCC Chapter 24.30 presented to the Planning Commission with updated wetland rating references and buffer tables.",
-                lambda it: (it["meeting_date"] or "").startswith("2026-09-02") and "chapter 24.30" in (it["title"] or "").lower(),
-            ),
-            (
-                "2026-10-07",
-                "v3 — Revised Draft (Changes Since Sept 2, 2026 & Full Draft)",
-                "Incorporates Planning Commission edits from the Sept 2 work session into incremental changes since Sept 2 (media/35329) and a full consolidated redline (media/35331).",
-                lambda it: (it["meeting_date"] or "").startswith("2026-10-07") and "24.30" in (it["title"] or "").lower(),
-            ),
-        ]
-        v_num = 0
-        for v_date, v_label, what_changed, matcher in v_specs:
-            matched = [it for it in sorted_items if matcher(it)]
-            if matched:
-                v_num += 1
-                chosen = matched[-1]
-                versions.append({
-                    "id": f"ver-{matter_id}-{v_num}",
-                    "matter_id": matter_id,
-                    "item_id": chosen["id"],
-                    "version_number": v_num,
-                    "version_date": v_date,
-                    "version_label": v_label,
-                    "doc_url": chosen["url"],
-                    "what_changed": what_changed,
-                })
-        if versions:
-            return versions
-
-    if stable_id == "TCC Chapter 24.25":
-        v_specs = [
-            (
-                "2026-08-19",
-                "v1 — FWHCA Gap Analysis Memo",
-                "Initial staff review of TCC Chapter 24.25 against WDFW riparian management zone (RMZ) and priority habitat guidance.",
-                lambda it: (it["meeting_date"] or "").startswith("2026-08-19") and "memo" in (it["title"] or "").lower(),
-            ),
-            (
-                "2026-09-16",
-                "v2 — First Draft Code (Chapter 24.25: FWHCAs w/ edits)",
-                "First draft code amendments to TCC Chapter 24.25 revising stream buffer widths, prairie rules, and residential yard allowances.",
-                lambda it: (it["meeting_date"] or "").startswith("2026-09-16") and "24.25" in (it["title"] or "").lower(),
-            ),
-            (
-                "2026-10-07",
-                "v3 — Revised Draft (Changes Since Sept 2, 2026 & Full Draft)",
-                "Second revised redline of TCC Chapter 24.25 showing incremental edits (media/35330) and full consolidated code changes (media/35332).",
-                lambda it: (it["meeting_date"] or "").startswith("2026-10-07") and "24.25" in (it["title"] or "").lower(),
-            ),
-        ]
-        v_num = 0
-        for v_date, v_label, what_changed, matcher in v_specs:
-            matched = [it for it in sorted_items if matcher(it)]
-            if matched:
-                v_num += 1
-                chosen = matched[-1]
-                versions.append({
-                    "id": f"ver-{matter_id}-{v_num}",
-                    "matter_id": matter_id,
-                    "item_id": chosen["id"],
-                    "version_number": v_num,
-                    "version_date": v_date,
-                    "version_label": v_label,
-                    "doc_url": chosen["url"],
-                    "what_changed": what_changed,
-                })
-        if versions:
-            return versions
-
     # Generic version extraction across distinct dates/documents
     seen_urls = set()
     v_num = 0
@@ -1345,9 +1267,12 @@ def _sync_living_brief_for_matter(
                 "summary": ev["outcome_text"],
             })
 
-    if existing_mb:
+    # Text from the old templates is set aside (kept in prior_markdown) and the brief starts blank.
+    old_text = existing_mb["markdown"] if existing_mb else (draft_row["markdown"] if draft_row else "")
+    was_canned = is_canned(old_text)
+    if existing_mb and not was_canned:
         base_md = existing_mb["markdown"]
-    elif draft_row:
+    elif draft_row and not is_canned(draft_row["markdown"]):
         base_md = draft_row["markdown"]
     else:
         from pipeline.analyze import generate_brief_markdown
@@ -1368,7 +1293,13 @@ def _sync_living_brief_for_matter(
     final_md = "\n".join(cleaned_lines)
     md_hash = hashlib.sha256(final_md.encode("utf-8")).hexdigest()[:16]
 
-    is_reviewed = 0 if needs_review == 1 else (1 if (draft_row and draft_row["reviewed"] == 1) or (existing_mb and existing_mb["reviewed"] == 1) else 0)
+    # Only an approval of this text counts. An old approval never carries over to new text.
+    if needs_review == 1 or was_canned:
+        is_reviewed = 0
+    elif existing_mb:
+        is_reviewed = 1 if existing_mb["reviewed"] == 1 else 0
+    else:
+        is_reviewed = 1 if draft_row and draft_row["reviewed"] == 1 else 0
     reviewed_at = (
         (existing_mb["reviewed_at"] if existing_mb and existing_mb["reviewed_at"] else None)
         or (draft_row["reviewed_at"] if draft_row and draft_row["reviewed_at"] else None)
@@ -1381,6 +1312,8 @@ def _sync_living_brief_for_matter(
         if (existing_mb and "prior_markdown" in existing_mb.keys() and existing_mb["prior_markdown"])
         else (existing_mb["markdown"] if (existing_mb and existing_mb["markdown"].strip() != final_md.strip()) else None)
     )
+    if was_canned and not prior_md:
+        prior_md = old_text
 
     cursor.execute(
         """

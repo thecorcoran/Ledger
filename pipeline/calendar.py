@@ -16,6 +16,8 @@ import os
 import re
 import sqlite3
 import yaml
+
+from pipeline.clock import today
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -77,7 +79,7 @@ def format_ics_date_time(date_str: str, time_str: str) -> str:
 
 def extract_calendar_events(
     conn: sqlite3.Connection,
-    today_str: str = "2026-10-13",
+    today_str: str = today(),
     domain: str = "lorettas-ledger.local",
     base_url: str = "https://thecorcoran.github.io/Ledger",
 ) -> List[Dict[str, Any]]:
@@ -135,7 +137,7 @@ def extract_calendar_events(
                 desc = (
                     f"{body_name} - {plain_title}\\n\\n"
                     f"Brief: {brief_url}\\n\\n"
-                    f"Dates change; confirm on the official agenda."
+                    f"Start time is the usual one for this body. Dates change; confirm on the official agenda."
                 )
                 events.append({
                     "uid": uid,
@@ -170,7 +172,7 @@ def extract_calendar_events(
                 c_desc = (
                     f"Written comment deadline for {plain_title}.\\n\\n"
                     f"Review details and submission contacts: {brief_url}\\n\\n"
-                    f"Dates change; confirm on the official agenda."
+                    f"Start time is the usual one for this body. Dates change; confirm on the official agenda."
                 )
                 events.append({
                     "uid": c_uid,
@@ -213,7 +215,7 @@ def generate_ics_content(
     feed_title: str,
     feed_desc: str,
     events: List[Dict[str, Any]],
-    today_str: str = "2026-10-13",
+    today_str: str = today(),
     timezone: str = "America/Los_Angeles",
 ) -> str:
     """Renders RFC 5545 iCalendar content with America/Los_Angeles VTIMEZONE and VALARM."""
@@ -279,7 +281,7 @@ def generate_ics_content(
 def build_and_export_calendars(
     conn: sqlite3.Connection,
     target_dirs: List[Path],
-    today_str: str = "2026-10-13",
+    today_str: str = today(),
 ) -> Dict[str, int]:
     """Generates all configured calendar feeds into docs/calendars and site/_site/calendars."""
     config = load_calendar_config()

@@ -9,6 +9,19 @@ case "$1" in
   run|all)
     python3 -m pipeline
     ;;
+  start)
+    echo "Checking for new agendas. This can take a few minutes..."
+    python3 -m pipeline || echo "Some agendas could not be read. Opening the review page anyway."
+    (sleep 2; xdg-open http://localhost:8000 >/dev/null 2>&1 || true) &
+    python3 -m pipeline.view --serve
+    ;;
+  icon)
+    desk="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
+    mkdir -p "$desk"
+    printf '[Desktop Entry]\nType=Application\nName=Lorettas Ledger\nComment=Gather agendas and open the review page\nExec="%s/ledger" start\nPath=%s\nIcon=accessories-text-editor\nTerminal=true\n' "$DIR" "$DIR" > "$desk/lorettas-ledger.desktop"
+    chmod +x "$desk/lorettas-ledger.desktop"
+    echo "Done. Double-click Lorettas Ledger on your desktop."
+    ;;
   web|serve|dashboard|review)
     python3 -m pipeline.view --serve
     ;;
@@ -16,8 +29,8 @@ case "$1" in
     echo "Exporting approved briefs and static site..."
     python3 -c "from pipeline.db import get_db_connection; from pipeline.export import export_site_content; c=get_db_connection(); stats=export_site_content(c); print(f'Exported {stats.get(\"briefs\", 0)} briefs across {stats.get(\"matters\", 0)} matters.'); c.close()"
     echo "Staging approved briefs and public site updates..."
-    git add docs/ site/_site/ config/ pipeline/ tests/ README.md reading.md
-    git add -u ':!data/**'
+    git add docs/ config/ content/ pipeline/ tests/ README.md about.md reading.md
+    git add -u -- ':!data/**'
     git reset HEAD -- data/ >/dev/null 2>&1 || true
     if git diff --staged --name-only | grep -q '^data/'; then
       echo "ERROR: Attempted to stage files in data/. Aborting push."
@@ -40,8 +53,10 @@ case "$1" in
     ;;
   *)
     echo "Loretta's Ledger"
-    echo "Here are the three commands you need:"
+    echo "  ./ledger icon   - Put a Lorettas Ledger icon on your desktop. Do this once."
+    echo "  ./ledger start  - What the icon does: check agendas, then open the review page"
     echo ""
+    echo "Or one step at a time:"
     echo "  ./ledger run    - Check for new items and build drafts"
     echo "  ./ledger web    - Open the review page on your computer (http://localhost:8000)"
     echo "  ./ledger push   - Publish your approved drafts to the public website"

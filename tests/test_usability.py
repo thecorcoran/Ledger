@@ -12,7 +12,6 @@ import yaml
 
 from pipeline.titles import generate_display_title, flesch_kincaid_grade_level
 from pipeline.analyze import (
-    extract_staff_findings,
     check_duplicate_action,
     generate_brief_markdown,
     load_contacts,
@@ -132,32 +131,6 @@ class TestUsabilityPass(unittest.TestCase):
         st = determine_plain_status(unknown_item, "City Council", has_brief=False, today_str="2026-10-12")
         self.assertNotIn("deliberation", st.lower())
         self.assertIn(st, {"Hearing", "Vote", "Recommendation stage", "Brief ready", "Outcome not yet posted"})
-
-    def test_for_staff_omission_when_no_findings(self):
-        routine_item = {
-            "title": "Approval of Vendor Payment Vouchers",
-            "jurisdiction": "olympia",
-            "meeting_date": "2026-10-06",
-            "url": "https://example.com/vouchers",
-            "body_text": "Routine payment vouchers for city operations",
-            "comment_deadline": "2026-10-06",
-        }
-        # No upstream refs and no document gaps
-        brief = generate_brief_markdown(routine_item, [], "")
-        self.assertNotIn("## For Staff", brief, "For Staff section must be omitted when no findings exist")
-
-    def test_for_staff_present_when_findings_exist(self):
-        tcd_item = {
-            "title": "Public Hearing: Proposed Ordinance to Adjust Thurston Conservation District's Rates",
-            "jurisdiction": "thurston",
-            "meeting_date": "2026-10-20",
-            "url": "https://example.com/rates",
-            "body_text": "Rates hearing",
-            "comment_deadline": "2026-10-20",
-        }
-        brief = generate_brief_markdown(tcd_item, [], "")
-        self.assertIn("## For Staff", brief)
-        self.assertIn("Notice Gap on Dollar Rates", brief)
 
     def test_duplicate_action_rejection(self):
         existing = {
