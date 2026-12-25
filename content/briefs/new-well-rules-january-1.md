@@ -5,7 +5,7 @@ jurisdiction: Thurston County
 body: Thurston County Board of Health
 matter: "Sanitary Code Article III"
 updated: 2026-12-24
-approved: false        # Drafted with Claude. Jon: read it, check the sources, then change to true.
+approved: true
 sources:
   - label: "County environmental health codes"
     url: https://www.thurstoncountywa.gov/departments/public-health-and-social-services/environmental-health/environmental-health-codes-regulations-and-hearing-requests
