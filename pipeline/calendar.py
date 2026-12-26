@@ -280,7 +280,7 @@ def generate_ics_content(
     return "\r\n".join(lines)
 
 
-def add_briefs(cal_dir: Path, written: List[Dict[str, Any]], since: str) -> None:
+def add_briefs(cal_dir: Path, written: List[Dict[str, Any]], since: str, meetings: Optional[List[Dict[str, Any]]] = None) -> None:
     """Puts our own hearings and comment deadlines on the calendars, and takes off meetings from before `since`."""
     start = since.replace("-", "")
     for name, place in (("all.ics", ""), ("thurston.ics", "thurston"), ("olympia.ics", "olympia")):
@@ -290,7 +290,7 @@ def add_briefs(cal_dir: Path, written: List[Dict[str, Any]], since: str) -> None
         with open(path, encoding="utf-8", newline="") as f:
             text = f.read().replace("\r\n", "\n")
         blocks = re.findall(r"BEGIN:VEVENT\n.*?END:VEVENT\n", text, re.S)
-        keep = [b for b in blocks if "UID:ledger-brief-" not in b and re.search(r"DTSTART[^:]*:(\d{8})", b)[1] >= start]
+        keep = [b for b in blocks if "UID:ledger-brief-" not in b and "UID:ledger-meeting-" not in b and re.search(r"DTSTART[^:]*:(\d{8})", b)[1] >= start]
         for b in written:
             if place not in str(b.get("jurisdiction") or "").lower():
                 continue
@@ -309,6 +309,15 @@ def add_briefs(cal_dir: Path, written: List[Dict[str, Any]], since: str) -> None
                 keep.append(
                     f"BEGIN:VEVENT\nUID:ledger-brief-{b['slug']}-{kind}@lorettas-ledger.local\nDTSTAMP:{stamp}\n{when}"
                     f"SUMMARY:{ics_text(label + ': ' + b['title'])}\nDESCRIPTION:{ics_text(b['body'] + '. ' + url)}\n{where}URL:{url}\nSTATUS:CONFIRMED\n{alarm}END:VEVENT\n")
+        for m in meetings or []:
+            if place not in m["place"].lower():
+                continue
+            d, t = str(m["date"]).replace("-", ""), m["time"].replace(":", "")
+            slug = re.sub(r"[^a-z0-9]+", "-", m["body"].lower()).strip("-")
+            keep.append(
+                f"BEGIN:VEVENT\nUID:ledger-meeting-{d}-{slug}@lorettas-ledger.local\nDTSTAMP:{str(m['checked']).replace('-', '')}T120000Z\n"
+                f"DTSTART;TZID=America/Los_Angeles:{d}T{t}00\nSUMMARY:{ics_text(m['body'])}\n"
+                f"DESCRIPTION:{ics_text('Check the city calendar for the agenda. ' + m['url'])}\nLOCATION:{ics_text(m['where'])}\nURL:{m['url']}\nSTATUS:CONFIRMED\nEND:VEVENT\n")
         head = text[:text.index("END:VTIMEZONE\n") + len("END:VTIMEZONE\n")]
         new = (head + "".join(keep) + "END:VCALENDAR\n").replace("County County Commissioners", "County Commissioners").replace("\\n\\nBrief: ", "\\n\\nMore: ")
         with open(path, "w", encoding="utf-8", newline="") as f:

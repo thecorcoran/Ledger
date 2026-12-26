@@ -59,6 +59,11 @@ def load_briefs(folder: Optional[Path] = None) -> List[Dict[str, Any]]:
     return found
 
 
+def load_meetings() -> List[Dict[str, Any]]:
+    """Meetings a person added by hand in config/meetings.yaml."""
+    return (yaml.safe_load((ROOT / "config" / "meetings.yaml").read_text(encoding="utf-8")) or {}).get("meetings") or []
+
+
 def load_outcomes(path: Optional[Path] = None) -> List[Dict[str, Any]]:
     p = path or OUTCOMES
     if not p.exists():

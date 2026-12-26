@@ -2012,6 +2012,12 @@ def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_st
         {"date": str(b["decision_date"]), "body": b["body"], "title": b["title"], "href": f"briefs/{b['slug']}.html"}
         for b in written if b["kind"] == "brief" and str(b.get("decision_date") or "") >= today_str
     ]
+    meetings = content.load_meetings()
+    mine += [
+        {"date": str(m["date"]), "body": m["body"], "href": m["url"],
+         "title": f"{datetime.strptime(m['time'], '%H:%M').strftime('%I:%M %p').lstrip('0')}, {m['where']}"}
+        for m in meetings if str(m["date"]) >= today_str
+    ]
     taken = {(u["date"], u["body"]) for u in mine}
     upcoming = sorted(mine + [u for u in upcoming if (u["date"], u["body"]) not in taken or u["title"] != "meeting agenda"], key=lambda u: u["date"])
     since = str(yaml.safe_load((ROOT_DIR / "config" / "record.yaml").read_text(encoding="utf-8"))["show_since"])
@@ -2048,7 +2054,7 @@ def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_st
         for name, title, body, nav in site:
             (out / name).write_text(get_base_html_page(title, body, active_nav=nav), encoding="utf-8")
         (out / "search-index.json").write_text(search_json, encoding="utf-8")
-        add_briefs(out / "calendars", written, since)
+        add_briefs(out / "calendars", written, since, meetings)
         for b in written:
             (out / "briefs" / f"{b['slug']}.html").write_text(
                 get_base_html_page(b["title"], pages.brief(b, markdown_to_html(b["markdown"])), active_nav="briefs",
@@ -2590,7 +2596,7 @@ def export_site_content(
     # Build and export static RFC 5545 iCalendar (.ics) feeds
     cal_stats = build_and_export_calendars(conn, target_dirs, today_str=today_str)
     for out_base in target_dirs:
-        add_briefs(out_base / "calendars", content.load_briefs(), show_since)
+        add_briefs(out_base / "calendars", content.load_briefs(), show_since, content.load_meetings())
     stats["calendar_events"] = cal_stats.get("events_extracted", 0)
     stats["calendar_feeds"] = cal_stats.get("feeds_generated", 0)
 

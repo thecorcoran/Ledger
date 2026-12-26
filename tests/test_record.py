@@ -42,6 +42,10 @@ class RecordTest(unittest.TestCase):
             first = f.read_bytes()
             add_briefs(Path(d), [brief], "2026-11-01")
             self.assertEqual(first, f.read_bytes())
+            meeting = {"date": "2027-01-11", "time": "18:30", "place": "Thurston County", "body": "Board", "where": "Room 1", "url": "https://example.org", "checked": "2026-12-26"}
+            for _ in range(2):
+                add_briefs(Path(d), [brief], "2026-11-01", [meeting])
+            self.assertEqual(f.read_text().count("20270111T183000"), 1)
         text = first.decode()
         self.assertEqual(text.count("BEGIN:VEVENT"), 2)
         self.assertIn("20270106T190000", text)

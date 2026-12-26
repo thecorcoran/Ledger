@@ -24,4 +24,34 @@ DTSTART:19701101T020000
 RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
+BEGIN:VEVENT
+UID:ledger-meeting-20270106-olympia-downtown-business-board-pbia@lorettas-ledger.local
+DTSTAMP:20261226T120000Z
+DTSTART;TZID=America/Los_Angeles:20270106T113000
+SUMMARY:Olympia downtown business board (PBIA)
+DESCRIPTION:Check the city calendar for the agenda. https://olympia.legistar.com/Calendar.aspx
+LOCATION:Room 207
+URL:https://olympia.legistar.com/Calendar.aspx
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ledger-meeting-20270111-olympia-planning-commission@lorettas-ledger.local
+DTSTAMP:20261226T120000Z
+DTSTART;TZID=America/Los_Angeles:20270111T183000
+SUMMARY:Olympia Planning Commission
+DESCRIPTION:Check the city calendar for the agenda. https://olympia.legistar.com/Calendar.aspx
+LOCATION:Room 112
+URL:https://olympia.legistar.com/Calendar.aspx
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ledger-meeting-20270127-olympia-community-livability-and-public-safety-committee@lorettas-ledger.local
+DTSTAMP:20261226T120000Z
+DTSTART;TZID=America/Los_Angeles:20270127T173000
+SUMMARY:Olympia Community Livability and Public Safety Committee
+DESCRIPTION:Check the city calendar for the agenda. https://olympia.legistar.com/Calendar.aspx
+LOCATION:Council Chambers\, online and by phone
+URL:https://olympia.legistar.com/Calendar.aspx
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR
