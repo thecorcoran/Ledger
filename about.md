@@ -8,6 +8,18 @@ The work of our elected officials and their staff is good, and we need them. The
 
 So the Ledger follows what Olympia and Thurston County are deciding, explains it in plain English, and suggests changes that would help more families own a place and use it well.
 
+## What we believe
+
+Good rules are part of caring for the common good. That work is hard, because many fair interests compete: clean water, safe ground, homes families can afford, farms, small shops and the public purse. So we ask the same five questions of every local decision:
+
+- **Own:** Does this help more families own a home, land or a business?
+- **Use:** Can families make something of the land, on a city lot or forty acres?
+- **Scale:** Does the rule fit the size of the impact?
+- **Close to home:** Is it decided by the people nearest to it, with help from above when they need it?
+- **Care:** Does the rule protect what we share: water, soil, neighbors and those who come after us?
+
+**[Read our principles](principles.html)** to see what each one means and what a stronger rule looks like. The [reading list](reading/) has the books behind them.
+
 ## The name
 
 The Ledger is named for my grandmother, Loretta Corcoran, who ran Loretta's Cafe at 213 North Capitol Way in downtown Olympia.
@@ -17,12 +29,6 @@ The Ledger is named for my grandmother, Loretta Corcoran, who ran Loretta's Cafe
 The café lost its home on Capitol Way to make room for the Olympia Center. My aunt reopened it on Fourth Avenue in 1985, and it closed for good in 1991 ([read its story](https://www.thurstontalk.com/2026/12/02/remembering-lorettas-cafe-a-downton-olympia-landmark/)). The Center has been a great benefit to the community. It also took the place of something that was part of the city. The Ledger tries to keep both in view.
 
 ![A woman in a white uniform serves a row of men in work clothes and hats drinking coffee at a long lunch counter](images/lorettas-cafe-lunch-counter-1959.jpg "The lunch counter at Loretta's Cafe, June 1959. Photo: [Washington State Archives](https://www.sos.wa.gov/archives), Olympia Police Department photographs.")
-
-## What we believe
-
-Good rules are part of caring for the common good. That work is hard, because many fair interests compete: clean water, safe ground, homes families can afford, farms, small shops and the public purse.
-
-We want those interests weighed in the open, by people close to the results, with an honest count of who pays. Our [principles](principles.html) explain how we judge a policy, and the [reading list](reading/) shows where they come from.
 
 ## What we promise
 
