@@ -6,7 +6,7 @@ on:
     types: [created]
   push:
     branches: [main]
-    paths: ["content/briefs/**", "config/outcomes.yaml", "config/record.yaml", "config/plain_titles.yaml", "about.md", "principles.md", "reading.md", "docs/CNAME", ".github/workflows/phone.yml"]
+    paths: ["content/briefs/**", "config/outcomes.yaml", "config/record.yaml", "config/plain_titles.yaml", "config/city_items.yaml", "about.md", "principles.md", "reading.md", "docs/CNAME", ".github/workflows/phone.yml"]
   workflow_dispatch:
 concurrency: phone
 permissions:

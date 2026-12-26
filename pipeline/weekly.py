@@ -5,6 +5,8 @@ import sys
 from datetime import datetime, timedelta
 from typing import Any, Dict, List
 
+import yaml
+
 from pipeline.analyze import is_procedural_or_header
 from pipeline.clock import today
 from pipeline.content import BRIEFS, parse
@@ -49,6 +51,9 @@ def build(conn, today_str: str, failed: List[str]) -> str:
     if failed:
         out += [f"**Could not reach: {', '.join(failed)}.** Check those agendas by hand.", ""]
     out += ["## Meetings, hearings, code changes and budgets in the next three weeks", ""] + (big or ["None posted."])
+    city = (yaml.safe_load((BRIEFS.parent.parent / "config" / "city_items.yaml").read_text(encoding="utf-8")) or {}).get("items") or []
+    out += ["", "## Olympia projects to check by hand", "", "Tap each one. If something changed, edit `config/city_items.yaml`.", ""]
+    out += [f"- [ ] [{c['title']}]({c['url']}): {c.get('next_date') or c.get('next')}" for c in city] or ["None."]
     out += ["", f"{small} smaller items are not shown.", "", "## Drafts waiting for you", ""] + (waiting or ["None."])
     return "\n".join(out) + "\n"
 

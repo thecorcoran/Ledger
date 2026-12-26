@@ -31,9 +31,11 @@ def problems(b: Dict[str, Any]) -> List[str]:
     out = []
     if b["kind"] not in KINDS:
         out.append(f"kind must be one of: {', '.join(KINDS)}")
-    for f in ("title", "body", "updated") + (("ask", "decision_date") if b["kind"] == "brief" else ()):
+    for f in ("title", "body", "updated") + (("ask",) if b["kind"] == "brief" else ()):
         if not b.get(f):
             out.append(f"missing {f}")
+    if b["kind"] == "brief" and not (b.get("decision_date") or b.get("decision_note")):
+        out.append("missing decision_date (or decision_note if no date is posted)")
     if not b.get("sources"):
         out.append("missing sources")
     if NEEDS_SOURCE in b["markdown"]:
