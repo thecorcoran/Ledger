@@ -4,7 +4,9 @@ import tempfile
 from pathlib import Path
 
 from pipeline.calendar import add_briefs
+from pipeline.content import problems
 from pipeline.export import plain_rows, recent_only
+from pipeline.pages import city_row
 
 
 def row(href, last, following="Not yet posted"):
@@ -45,6 +47,18 @@ class RecordTest(unittest.TestCase):
         self.assertIn("20270106T190000", text)
         self.assertIn("Keep it\\, please", text)
         self.assertNotIn("20261006", text)
+
+    def test_hand_added_item_shows_its_date_only_until_it_passes(self):
+        item = {"url": "u", "title": "Shops & more", "official": "o", "detail": "d", "place": "City of Olympia", "body": "b",
+                "status": "s", "last_date": "2026-12-07", "next_date": "2027-02-01", "next": "Not yet posted"}
+        self.assertIn("Feb 1, 2027", city_row(item, "2026-12-25"))
+        self.assertIn("Not yet posted", city_row(item, "2027-02-02"))
+        self.assertIn("Shops &amp; more", city_row(item, "2026-12-25"))
+
+    def test_brief_without_a_hearing_date_must_say_so(self):
+        b = {"slug": "x", "kind": "brief", "title": "t", "body": "b", "updated": "2026-12-25", "ask": "a", "sources": [1], "markdown": "m"}
+        self.assertTrue(problems(b))
+        self.assertEqual(problems({**b, "decision_note": "No date yet."}), [])
 
 
 if __name__ == "__main__":

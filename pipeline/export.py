@@ -1875,7 +1875,7 @@ def record_page(written: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], b
     <h2 class="section-label">What Happened</h2>
     <ul class="ledger-list">{pages.outcome_items(outcomes) or "<li>No outcomes recorded yet.</li>"}</ul>
     <h2 class="section-label">What We Are Tracking</h2>
-    <p>City and county items we follow. Each title opens a short notice or the official record. This list starts in {since_label}.</p>
+    <p>City and county items we follow. Each title opens a short notice or the official record. Agenda items start in {since_label}. We add Olympia projects by hand, and some began earlier.</p>
 
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
         <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;">
@@ -2019,6 +2019,10 @@ def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_st
     rows, tracked = recent_only(snapshot["rows"], snapshot["search"], since, today_str)
     names = yaml.safe_load((ROOT_DIR / "config" / "plain_titles.yaml").read_text(encoding="utf-8")) or {}
     rows, tracked = plain_rows(rows, tracked, names, today_str)
+    by_hand = (yaml.safe_load((ROOT_DIR / "config" / "city_items.yaml").read_text(encoding="utf-8")) or {}).get("items") or []
+    rows = [pages.city_row(it, today_str) for it in by_hand] + rows
+    tracked = [{"id": "", "title": it["title"], "official": it["official"], "jur": it["place"], "body": it["body"], "date": pages.day(it["last_date"]),
+                "stake": "", "href": it["url"], "has_brief": 0, "text": it["detail"]} for it in by_hand] + tracked
     search = tracked + [
         {"id": b["slug"], "title": b["title"], "official": "", "jur": b.get("jurisdiction") or "", "body": b["body"],
          "date": format_short_date(str(b["updated"])), "stake": b.get("ask") or "", "href": f"briefs/{b['slug']}.html",

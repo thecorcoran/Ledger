@@ -116,6 +116,8 @@ def brief(b: Dict[str, Any], body_html: str) -> str:
     if b.get("decision_date"):
         when = E(day(b["decision_date"])) + (f", {E(b['decision_time_text'])}" if b.get("decision_time_text") else "")
         facts.append(f"{E(b.get('decision_label') or 'Decision')}: {when}" + (f", {E(b['decision_place'])}" if b.get("decision_place") else ""))
+    elif b.get("decision_note"):
+        facts.append(f"{E(b.get('decision_label') or 'Decision')}: {E(b['decision_note'])}")
     if b.get("comment_deadline"):
         facts.append(f"Comments due: {E(b.get('comment_deadline_text') or day(b['comment_deadline']))}")
     ask = f'<div class="memo-box"><h2 class="section-label" style="margin-top:0">The Ask</h2><p style="font-size:18px">{E(b["ask"])}</p></div>' if b.get("ask") else ""
@@ -162,6 +164,22 @@ def home(briefs: List[Dict[str, Any]], upcoming: List[Dict[str, Any]], outcomes:
     <p><a href="calendar.html">Full meeting list and calendar feeds &rarr;</a></p>
     <h2 class="section-label">What Happened</h2>{f'<ul class="ledger-list">{done}</ul>' if done else '<p>No outcomes recorded yet.</p>'}
     <p><a href="how-to-take-part.html">New to this? How to take part &rarr;</a></p>"""
+
+
+def city_row(it: Dict[str, Any], today: str) -> str:
+    """One item a person added by hand, in the same shape as the rows built from agendas."""
+    following = day(it["next_date"]) if str(it.get("next_date") or "") >= today else it.get("next") or "Not yet posted"
+    small = 'style="font-size: 12px; color: var(--ink-muted);"'
+    return f"""
+        <tr data-active="1" data-closed="0" data-archive="active" data-testcase="0">
+            <td><a href="{E(it['url'])}"><strong>{E(it['title'])}</strong></a>
+                <div style="font-size: 12px; color: var(--ink-faint); margin-top: 2px;">Official: {E(it['official'])}</div>
+                <div style="font-size: 13px; color: var(--ink-muted); margin-top: 3px;">{E(it['detail'])}</div></td>
+            <td><strong>{E(it['place'])}</strong><div {small}>{E(it['body'])}</div></td>
+            <td><span class="status-badge">{E(it['status'])}</span></td>
+            <td style="white-space: nowrap;">{E(day(it['last_date']))}</td>
+            <td><strong>{E(following)}</strong></td>
+        </tr>"""
 
 
 def asks(briefs: List[Dict[str, Any]]) -> str:
