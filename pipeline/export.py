@@ -350,7 +350,7 @@ def get_base_html_page(
     """Account-book and broadsheet layout template with four sections:
     Home | Briefs | Who's in the Room | Principles | About
     """
-    desc = og_description or "Independent public account of local decisions, upstream influences, and policy trajectories in Olympia and Thurston County."
+    desc = og_description or "What Olympia and Thurston County are deciding, and what it means for families."
     og_url_tag = f'\n    <meta property="og:url" content="{html.escape(og_url)}">' if og_url else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -789,7 +789,7 @@ def get_base_html_page(
     <header class="broadsheet-masthead">
         <div class="masthead-inner">
             <div class="top-row">
-                <span>Independent Public Account &bull; Olympia &amp; Thurston County</span>
+                <span>Olympia &amp; Thurston County</span>
                 <span class="meta-date">Vol. I &bull; Updated {pages.day(today())}</span>
             </div>
             <a href="{root_prefix}index.html" tabindex="-1" aria-hidden="true"><img src="{root_prefix}images/logo-loretta.svg" alt="" width="112" height="112" style="display:block;margin:18px auto 0"></a>
