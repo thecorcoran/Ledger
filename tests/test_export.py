@@ -216,8 +216,8 @@ class TestExport(unittest.TestCase):
             principles_html,
         )
 
-        # practicaldistributism.com appears only twice (Cooney and McCabe)
-        self.assertEqual(reading_html.count("practicaldistributism.com"), 4)  # 2 hrefs + 2 anchor texts
+        # practicaldistributism.com appears only once (Cooney)
+        self.assertEqual(reading_html.count("practicaldistributism.com"), 2)  # href + anchor text
 
 
 if __name__ == "__main__":

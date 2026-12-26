@@ -1,6 +1,6 @@
 # Further Reading
 
-The Ledger asks a few plain questions of local decisions: Does it help families own a place? Can they use it well? Does the rule fit the size of the impact? These are the books and essays behind those questions, plus a few that disagree with us. None of it is required. Start with the first section.
+The Ledger asks a few plain questions of local decisions: Does it help families own a place? Can they use it well? Does the rule fit the size of the impact? These are the books and essays behind those questions. None of it is required. Start with the first section.
 
 ## Start here
 
@@ -44,11 +44,4 @@ The Ledger asks a few plain questions of local decisions: Does it help families 
 
 **[The Death and Life of Great American Cities](https://www.penguinrandomhouse.com/books/86058/the-death-and-life-of-great-american-cities-by-jane-jacobs/)**, Jane Jacobs (1961). On why small businesses, short blocks, and old buildings matter to a neighborhood.
 
-## Where we might be wrong
-
-**["What's Wrong with Distributism,"](https://mises.org/mises-daily/whats-wrong-distributism)** Thomas Woods (2002), on the Mises Institute website. A well-known critique of the whole approach.
-
-**"Credit Union Economics,"** Michael McCabe. A distributist reply to Woods, available at [practicaldistributism.com](https://practicaldistributism.com/2023/02/16/credit-union-economics/). Read the two together.
-
-If you know a book or essay that should be on this list, especially one that disagrees with us, write to [thecorcoran@gmail.com](mailto:thecorcoran@gmail.com).
-
+If you know a book or essay that should be on this list, write to [thecorcoran@gmail.com](mailto:thecorcoran@gmail.com).
