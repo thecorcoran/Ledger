@@ -797,7 +797,7 @@ def get_base_html_page(
                 <a href="{root_prefix}index.html">Loretta's Ledger</a>
             </div>
             <div class="masthead-subtitle">
-                Who decides, who pays, and what we'd change in Olympia and Thurston County
+                Local policy for families who want to own a place and make something of it
             </div>
             <nav class="ledger-nav">
                 <a href="{root_prefix}index.html" class="{'active' if active_nav == 'home' else ''}">This Week</a>

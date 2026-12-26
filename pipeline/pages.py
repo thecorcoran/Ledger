@@ -153,8 +153,8 @@ def home(briefs: List[Dict[str, Any]], upcoming: List[Dict[str, Any]], outcomes:
     also = "".join(f'<li>{E(KINDS[b["kind"]])}: <a href="briefs/{E(b["slug"])}.html">{E(b["title"])}</a></li>' for b in other[:3])
     up = "".join(f'<li><strong>{E(day(u["date"]))}</strong>, {E(u["body"])}: <a href="{E(u["href"])}">{E(u["title"])}</a></li>' for u in upcoming[:5])
     done = outcome_items(outcomes[:5])
-    return f"""<p style="font-size:17px">Loretta's Ledger reads the public record of Olympia and Thurston County, counts the cost to households
-    and small owners, and asks for one specific change at a time.</p>
+    return f"""<p style="font-size:17px">Loretta's Ledger follows what Olympia and Thurston County are deciding, and asks one question:
+    will this help families own a place and make something of it?</p>
     {lead}
     {f'<h2 class="section-label">Also New</h2><ul class="ledger-list">{also}</ul>' if also else ''}
     <h2 class="section-label">Coming Up</h2>{f'<ul class="ledger-list">{up}</ul>' if up else '<p>Nothing posted yet.</p>'}
