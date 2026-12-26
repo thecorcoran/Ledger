@@ -1,6 +1,6 @@
 # Further Reading
 
-The Ledger asks a few plain questions of local decisions: Is it decided close to home? Does it help ordinary families own and keep a place? Who pays? These are the books and essays behind those questions, plus a few that disagree with us. None of it is required. Start with the first section.
+The Ledger asks a few plain questions of local decisions: Does it help families own a place? Can they use it well? Does the rule fit the size of the impact? These are the books and essays behind those questions, plus a few that disagree with us. None of it is required. Start with the first section.
 
 ## Start here
 
@@ -21,6 +21,8 @@ The Ledger asks a few plain questions of local decisions: Is it decided close to
 **An Essay on the Restoration of Property**, Hilaire Belloc (1936). Belloc's proposals for spreading ownership more widely.
 
 **Distributism Basics: Foundational Principles**, David W. Cooney (2020). A modern, plain-language introduction. His articles are free online at [practicaldistributism.com](https://practicaldistributism.com/distributism-basics/).
+
+**The Great Transformation**, Karl Polanyi (1944). Not a distributist book. It argues that free markets did not grow up on their own, but were built and enforced by government.
 
 ## Church teaching on property and subsidiarity
 

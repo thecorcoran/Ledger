@@ -6,7 +6,7 @@ Purpose: A consistent people-first lens for analyzing Olympia and Thurston Count
 
 ## How to Apply: Directed Evaluation
 
-Rather than mechanically rating all eight principles as a rigid template, **name only the 1 to 3 principles the source documents actually engage**, and state what the documents show about each.
+Rather than mechanically rating all five principles as a rigid template, **name only the 1 to 3 principles the source documents actually engage**, and state what the documents show about each.
 
 - Do **not** list or rate the principles that do not apply.
 - If none apply (routine procurement, minor administrative business), mark the item **Routine** and limit the brief to the headline and factual summary.
@@ -17,14 +17,17 @@ Rather than mechanically rating all eight principles as a rigid template, **name
 
 ## The Core Principles
 
-1. **Subsidiarity**: Is this decided at the most local practical level? If driven by an outside agency, state law, lawsuit, or funding strings, identify it.
-2. **Ownership**: Does it make it easier or harder for ordinary families and independent businesses to hold and improve real property?
-3. **Small and local vs. large and distant**: Who bears the burden and who captures the benefit—local independent operators and homeowners, or large, distant, or institutional entities?
-4. **Family and household**: Does it support what families and neighborhoods do for themselves, or does it substitute administrative agency programming and regulatory intrusions?
-5. **Cost and who pays**: Who bears the direct fees, rates, taxes, or compliance overhead? Is the burden transparently accounted for?
-6. **Consent and process**: Were affected residents provided timely notice, clear language, and a genuine hearing before decisions were enacted? (Only cite if there is a real notice or procedural issue).
-7. **Reversibility and accountability**: Can local voters hold named elected officials answerable for this, and can the action be repealed or amended later? (Only cite if there are binding multi-year terms or unique governance conditions).
-8. **Place**: Does it respect the physical shorelines, historic neighborhoods, and longstanding character of our local community (the lesson of Loretta Corcoran's cafe)?
+The public wording is in `principles.md`. Keep the two in step.
+
+1. **Own**: Does this help more families own a home, land or a business?
+2. **Use**: Can families make something of the land, on a city lot or forty acres?
+3. **Scale**: Does the rule fit the size of the impact?
+4. **Close to home**: Is it decided by the people nearest to it, with help from above when they need it? If an outside agency, state law, lawsuit or funding drives it, say which.
+5. **Care**: Does the rule protect what we share: water, soil, neighbors and those who come after us?
+
+Fairness checks, only where the documents raise them: Who pays? Were neighbors heard? Can it be fixed if it doesn't work?
+
+We are not against regulation. Good, strong rules that fit the size of what they govern are part of the common good.
 
 ---
 

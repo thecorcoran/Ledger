@@ -212,7 +212,7 @@ class TestExport(unittest.TestCase):
         # Principles page has the bottom link to reading/
         principles_html = (out_dir / "principles.html").read_text(encoding="utf-8")
         self.assertIn(
-            '<a href="reading/">Further reading: the books and essays behind these questions.</a>',
+            '<a href="reading/">Read the books behind these questions</a>',
             principles_html,
         )
 

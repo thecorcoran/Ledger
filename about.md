@@ -1,8 +1,16 @@
 # Why This Exists
 
-Loretta's Ledger reads the public record of Olympia and Thurston County, counts the cost to households and small owners, and asks for one specific change at a time.
+I started Loretta's Ledger because I want our city and county to actively support long-term family ownership and family-sized policies for land use.
 
-It is named for my grandmother, Loretta Corcoran, who ran Loretta's Cafe at 213 North Capitol Way in downtown Olympia.
+A home has always been more than a place to sleep. It can hold a garden, a workshop, a small business, or an apartment for a grandparent. It is the place we grow. That's as true of a city lot as it is of forty acres. When families do more with what they own, they grow strong, support others, and care for their place.
+
+The work of our elected officials and their staff is good, and we need them. They have the care of the common good. But rules can come to favor those with the money and time to shape them.
+
+So the Ledger follows what Olympia and Thurston County are deciding, explains it in plain English, and suggests changes that would help more families own a place and use it well.
+
+## The name
+
+The Ledger is named for my grandmother, Loretta Corcoran, who ran Loretta's Cafe at 213 North Capitol Way in downtown Olympia.
 
 ![Loretta Corcoran, in a white uniform, at the stove in her café kitchen, with stacks of plates on the counter](images/loretta-corcoran-cafe-kitchen-1959.jpg "Loretta Corcoran in the café kitchen, June 1959. Photo: [Washington State Archives](https://www.sos.wa.gov/archives), Olympia Police Department photographs.")
 
@@ -12,7 +20,7 @@ The café lost its home on Capitol Way to make room for the Olympia Center. My a
 
 ## What we believe
 
-Our city and county have the care of the common good. That is good and necessary work, and good rules are part of it. It is also hard, because many fair interests compete: clean water, safe ground, homes families can afford, farms, small shops and the public purse.
+Good rules are part of caring for the common good. That work is hard, because many fair interests compete: clean water, safe ground, homes families can afford, farms, small shops and the public purse.
 
 We want those interests weighed in the open, by people close to the results, with an honest count of who pays. Our [principles](principles.html) explain how we judge a policy, and the [reading list](reading/) shows where they come from.
 

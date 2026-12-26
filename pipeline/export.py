@@ -797,7 +797,7 @@ def get_base_html_page(
                 <a href="{root_prefix}index.html">Loretta's Ledger</a>
             </div>
             <div class="masthead-subtitle">
-                Who decides, who pays, and what we'd change in Olympia and Thurston County
+                Local policy for what affects families
             </div>
             <nav class="ledger-nav">
                 <a href="{root_prefix}index.html" class="{'active' if active_nav == 'home' else ''}">This Week</a>
@@ -2023,14 +2023,20 @@ def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_st
     ]
     search_json = json.dumps(search).replace("</", "<\\/")
     about = markdown_to_html((ROOT_DIR / "about.md").read_text(encoding="utf-8"))
+    reading = markdown_to_html((ROOT_DIR / "reading.md").read_text(encoding="utf-8"))
     site = [
         ("index.html", "This Week", pages.home(written, upcoming, outcomes, today_str), "home"),
         ("briefs.html", "The Record", record_page(written, outcomes, rows, search_json, since_label), "briefs"),
         ("asks.html", "Our Asks", pages.asks(written), "asks"),
         ("about.html", "About", about, "about"),
+        ("principles.html", "Principles", markdown_to_html((ROOT_DIR / "principles.md").read_text(encoding="utf-8")), "principles"),
+        ("reading.html", "Further Reading", reading, "reading"),
     ]
     for out in out_dirs:
         (out / "briefs").mkdir(parents=True, exist_ok=True)
+        (out / "reading").mkdir(parents=True, exist_ok=True)
+        (out / "reading" / "index.html").write_text(
+            get_base_html_page("Further Reading", reading, active_nav="reading", root_prefix="../"), encoding="utf-8")
         for name, title, body, nav in site:
             (out / name).write_text(get_base_html_page(title, body, active_nav=nav), encoding="utf-8")
         (out / "search-index.json").write_text(search_json, encoding="utf-8")
@@ -2515,64 +2521,7 @@ def export_site_content(
 
     # 5. About, Principles, and Glossary pages
 
-    principles_content = """
-    <p style="font-size: 16px; color: var(--ink-muted); margin-bottom: 20px;">
-        The eight plain-language principles Loretta's Ledger uses to evaluate local ordinances, budgets, and land-use rules.
-    </p>
-    <h1 class="headline-title">Our Principles</h1>
-
-    <div class="memo-box">
-        <h2 style="font-size: 18px; margin: 0 0 10px 0; color: var(--oxblood);">1. Subsidiarity (Who Decides?)</h2>
-        <p><strong>The Question:</strong> Is this decision made at the level closest to the people it affects?</p>
-        <p>Decisions should be made by local elected officials accountable to neighbors in Olympia and Thurston County, not dictated by distant state or federal bureaucracies, outside lobbying templates, or funding strings.</p>
-    </div>
-
-    <div class="memo-box">
-        <h2 style="font-size: 18px; margin: 0 0 10px 0; color: var(--oxblood);">2. Ownership (Can Ordinary People Hold Property?)</h2>
-        <p><strong>The Question:</strong> Does this help working families and independent businesses own and keep real property?</p>
-        <p>A resilient community depends on widely held property. We look at whether rules make it easier to buy, keep, and care for a home, small parcel, or storefront, or whether they lock land behind costly regulations and institutional consolidation.</p>
-    </div>
-
-    <div class="memo-box">
-        <h2 style="font-size: 18px; margin: 0 0 10px 0; color: var(--oxblood);">3. Small &amp; Local vs. Large &amp; Distant</h2>
-        <p><strong>The Question:</strong> Who carries the burden, and who captures the benefit?</p>
-        <p>Local government should not favor large institutional corporations over independent local trades, contractors, and shops. We track who gets the contracts and who bears the compliance costs.</p>
-    </div>
-
-    <div class="memo-box">
-        <h2 style="font-size: 18px; margin: 0 0 10px 0; color: var(--oxblood);">4. Family &amp; Household (Self-Reliance vs. Bureaucracy)</h2>
-        <p><strong>The Question:</strong> Does this support what families and neighborhoods do for themselves?</p>
-        <p>We favor policies that protect independent household livelihoods and mutual aid over programs that substitute administrative management for family and community responsibility.</p>
-    </div>
-
-    <div class="memo-box">
-        <h2 style="font-size: 18px; margin: 0 0 10px 0; color: var(--oxblood);">5. Cost and Who Pays (Honest Accounting)</h2>
-        <p><strong>The Question:</strong> Who pays the bills, and is the real cost made clear?</p>
-        <p>Every public program costs money. We insist on knowing the total dollar amount, how much each household or parcel will pay, and whether costs are transparently shared or quietly loaded onto property tax and utility bills.</p>
-    </div>
-
-    <div class="memo-box">
-        <h2 style="font-size: 18px; margin: 0 0 10px 0; color: var(--oxblood);">6. Consent &amp; Process (Were Neighbors Heard?)</h2>
-        <p><strong>The Question:</strong> Did the people affected have timely notice and a genuine chance to respond?</p>
-        <p>Public hearings should not be formalities. We check whether notice was given early enough, in plain language, with full documents attached, and at meeting times ordinary working people can attend.</p>
-    </div>
-
-    <div class="memo-box">
-        <h2 style="font-size: 18px; margin: 0 0 10px 0; color: var(--oxblood);">7. Reversibility &amp; Accountability (Can Voters Change It?)</h2>
-        <p><strong>The Question:</strong> Can voters hold elected officials answerable, and can this be undone if it doesn't work?</p>
-        <p>Decisions should have named sponsors, recorded roll-call votes, and expiration dates. We look with skepticism on multi-decade contracts, permanent debt, or powers handed off to unelected boards.</p>
-    </div>
-
-    <div class="memo-box">
-        <h2 style="font-size: 18px; margin: 0 0 10px 0; color: var(--oxblood);">8. Place (Respecting Our Community's Fabric)</h2>
-        <p><strong>The Question:</strong> Does this respect the physical character, history, and people already here?</p>
-        <p>Our towns and rural lands have character built across generations. We keep in mind the lesson of Loretta's Cafe: community improvements should not needlessly sweep away the physical and cultural anchors that make our community feel like home.</p>
-    </div>
-
-    <p style="margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--rule);">
-        <a href="reading/">Further reading: the books and essays behind these questions.</a>
-    </p>
-    """
+    principles_content = markdown_to_html((ROOT_DIR / "principles.md").read_text(encoding="utf-8"))
 
     glossary_content = """
     <p style="font-size: 16px; color: var(--ink-muted); margin-bottom: 20px;">
