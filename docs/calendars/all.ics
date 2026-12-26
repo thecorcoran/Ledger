@@ -25,433 +25,13 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:ledger-2027-dedicated-revenues-budget-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261006T173000
-DTEND;TZID=America/Los_Angeles:20261006T200000
-SUMMARY:Public Meeting: Olympia City Council reviews 2027 dedicated tax and housing budgets
-DESCRIPTION:Olympia City Council - Olympia City Council reviews 2027 dedicated tax and housing budgets\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7131-item-102423.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7131-item-102423.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-2027-development-fees-utility-rates-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261006T173000
-DTEND;TZID=America/Los_Angeles:20261006T200000
-SUMMARY:Public Meeting: Olympia City Council weighs 2027 water and sewer rates and fees
-DESCRIPTION:Olympia City Council - Olympia City Council weighs 2027 water and sewer rates and fees\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7131-item-102424.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7131-item-102424.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-2027-inspire-olympia-budget-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261008T170000
-DTEND;TZID=America/Los_Angeles:20261008T190000
-SUMMARY:Public Meeting: Olympia Cultural Access Program Advisory Board weighs Inspire Olympia 2027 Budget
-DESCRIPTION:Olympia Cultural Access Program Advisory Board - Olympia Cultural Access Program Advisory Board weighs Inspire Olympia 2027 Budget\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7293-item-102342.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7293-item-102342.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-2027-ompd-preliminary-budget-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261007T170000
-DTEND;TZID=America/Los_Angeles:20261007T190000
-SUMMARY:Public Meeting: Olympia Metropolitan Park District Advisory Committee weighs 2027 draft Budget Preview
-DESCRIPTION:Olympia Metropolitan Park District Advisory Committee - Olympia Metropolitan Park District Advisory Committee weighs 2027 draft Budget Preview\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7218-item-102313.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7218-item-102313.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-2027-utility-budget-cfp-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261001T170000
-DTEND;TZID=America/Los_Angeles:20261001T190000
-SUMMARY:Public Meeting: Olympia Utility Advisory Committee reviews draft 2027 utility budget and rates
-DESCRIPTION:Olympia Utility Advisory Committee - Olympia Utility Advisory Committee reviews draft 2027 utility budget and rates\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7191-item-102277.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7191-item-102277.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-case-25-0980-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260928T100000
-DTEND;TZID=America/Los_Angeles:20260928T120000
-SUMMARY:Public Hearing: Olympia Hearing Examiner holds hearing on Springwood Garden subdivision
-DESCRIPTION:Olympia Hearing Examiner - Olympia Hearing Examiner holds hearing on Springwood Garden subdivision\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-6984-item-102122.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-6984-item-102122.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-case-25-1692-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260928T100000
-DTEND;TZID=America/Los_Angeles:20260928T120000
-SUMMARY:Public Hearing: Olympia Hearing Examiner holds hearing on West Bay Marina replacement
-DESCRIPTION:Olympia Hearing Examiner - Olympia Hearing Examiner holds hearing on West Bay Marina replacement\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-6984-item-102121.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-6984-item-102121.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-case-26-5942-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T170000
-DTEND;TZID=America/Los_Angeles:20261021T190000
-SUMMARY:Public Meeting: Olympia Site Plan Review Committee reviews Cooper Point Pharmacy drive-through plan
-DESCRIPTION:Olympia Site Plan Review Committee - Olympia Site Plan Review Committee reviews Cooper Point Pharmacy drive-through plan\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-6957-item-102505.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-6957-item-102505.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-2027-budget-update-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261020T173000
-DTEND;TZID=America/Los_Angeles:20261020T200000
-SUMMARY:Public Meeting: Olympia City Council reviews 2027 Budget Update
-DESCRIPTION:Olympia City Council - Olympia City Council reviews 2027 Budget Update\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7133-item-102593.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7133-item-102593.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-2027-operating-budget-update-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260915T173000
-DTEND;TZID=America/Los_Angeles:20260915T200000
-SUMMARY:Public Meeting: Olympia City Council reviews 2027 budget Update
-DESCRIPTION:Olympia City Council - Olympia City Council reviews 2027 budget Update\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7127-item-102054.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7127-item-102054.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-2027-proposed-budget-update-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260921T170000
-DTEND;TZID=America/Los_Angeles:20260921T190000
-SUMMARY:Public Meeting: Olympia Finance Committee reviews 2027 Proposed Budget Update
-DESCRIPTION:Olympia Finance Committee - Olympia Finance Committee reviews 2027 Proposed Budget Update\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7167-item-102217.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7167-item-102217.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-budget-snapshot-property-tax-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261019T170000
-DTEND;TZID=America/Los_Angeles:20261019T190000
-SUMMARY:Public Meeting: Olympia Finance Committee weighs Budget Snapshot: Property Tax
-DESCRIPTION:Olympia Finance Committee - Olympia Finance Committee weighs Budget Snapshot: Property Tax\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7168-item-102558.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7168-item-102558.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-capital-facilities-plan-2027-2032-fi-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260922T180000
-DTEND;TZID=America/Los_Angeles:20260922T200000
-SUMMARY:Public Meeting: Capital Facilities Plan 2027-2032 Financial Plan Comment Letter Discussion
-DESCRIPTION:Olympia Planning Commission - Capital Facilities Plan 2027-2032 Financial Plan Comment Letter Discussion\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7288-item-102255.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7288-item-102255.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-critical-areas-ordinance-periodic-up-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261022T170000
-DTEND;TZID=America/Los_Angeles:20261022T190000
-SUMMARY:Public Meeting: Critical Areas ordinance Periodic Update Recommendation
-DESCRIPTION:Olympia Land Use & Environment Committee - Critical Areas ordinance Periodic Update Recommendation\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7179-item-102570.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7179-item-102570.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-discuss-and-comment-on-the-2027-2032-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260916T170000
-DTEND;TZID=America/Los_Angeles:20260916T190000
-SUMMARY:Public Meeting: Discuss and Comment on the 2027-2032 Preliminary Capital Facilities Plan
-DESCRIPTION:Olympia Bicycle and Pedestrian Advisory Committee - Discuss and Comment on the 2027-2032 Preliminary Capital Facilities Plan\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-6899-item-102015.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-6899-item-102015.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-discuss-the-urban-forest-management-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261019T180000
-DTEND;TZID=America/Los_Angeles:20261019T200000
-SUMMARY:Public Meeting: Planning Commission weighs Discuss the Urban Forest Management Plan
-DESCRIPTION:Olympia Planning Commission - Planning Commission weighs Discuss the Urban Forest Management Plan\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7067-item-102543.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7067-item-102543.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-first-readings-ordinances-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261027T173000
-DTEND;TZID=America/Los_Angeles:20261027T200000
-SUMMARY:Public Meeting: Olympia City Council weighs FIRST READINGS (Ordinances)
-DESCRIPTION:Olympia City Council - Olympia City Council weighs FIRST READINGS (Ordinances)\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102712.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102712.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-opposing-puget-sound-energys-propose-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260915T173000
-DTEND;TZID=America/Los_Angeles:20260915T200000
-SUMMARY:Public Meeting: Olympia City Council opposes Puget Sound Energy 30% rate increase
-DESCRIPTION:Olympia City Council - Olympia City Council opposes Puget Sound Energy 30% rate increase\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7127-item-102099.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7127-item-102099.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-parks-and-recreation-advisory-commit-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261015T170000
-DTEND;TZID=America/Los_Angeles:20261015T190000
-SUMMARY:Public Meeting: Parks and Recreation Advisory Committee (PRAC) Work Plan Update for City Council
-DESCRIPTION:Olympia Parks and Recreation Advisory Committee - Parks and Recreation Advisory Committee (PRAC) Work Plan Update for City Council\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7244-item-102476.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7244-item-102476.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-parks-capital-facilities-plan-cfp-an-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260917T170000
-DTEND;TZID=America/Los_Angeles:20260917T190000
-SUMMARY:Public Meeting: Olympia Parks and Recreation Advisory Committee weighs Parks Capital Facilities Plan...
-DESCRIPTION:Olympia Parks and Recreation Advisory Committee - Olympia Parks and Recreation Advisory Committee weighs Parks Capital Facilities Plan...\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7243-item-102001.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7243-item-102001.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-preliminary-2027-2032-capital-facili-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260921T180000
-DTEND;TZID=America/Los_Angeles:20260921T200000
-SUMMARY:Public Hearing: Planning Commission holds hearing on 2027-2032 capital facilities plan
-DESCRIPTION:Olympia Planning Commission - Planning Commission holds hearing on 2027-2032 capital facilities plan\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7065-item-102109.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7065-item-102109.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-proposed-scope-of-development-code-u-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260918T170000
-DTEND;TZID=America/Los_Angeles:20260918T190000
-SUMMARY:Public Meeting: Olympia Land Use & Environment Committee reviews development code updates for...
-DESCRIPTION:Olympia Land Use & Environment Committee - Olympia Land Use & Environment Committee reviews development code updates for...\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7281-item-102080.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7281-item-102080.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-recreation-program-summer-camp-brief-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261015T170000
-DTEND;TZID=America/Los_Angeles:20261015T190000
-SUMMARY:Public Meeting: Recreation Program - Summer Camp Briefing
-DESCRIPTION:Olympia Parks and Recreation Advisory Committee - Recreation Program - Summer Camp Briefing\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7244-item-102477.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7244-item-102477.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-second-readings-ordinances-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261027T173000
-DTEND;TZID=America/Los_Angeles:20261027T200000
-SUMMARY:Public Meeting: Olympia City Council weighs SECOND READINGS (Ordinances)
-DESCRIPTION:Olympia City Council - Olympia City Council weighs SECOND READINGS (Ordinances)\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102711.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102711.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-social-justice-equity-commission-wor-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261010T170000
-DTEND;TZID=America/Los_Angeles:20261010T190000
-SUMMARY:Public Meeting: Olympia Social Justice & Equity Commission approves Equity Commission work plan update
-DESCRIPTION:Olympia Social Justice & Equity Commission - Olympia Social Justice & Equity Commission approves Equity Commission work plan update\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7283-item-102361.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7283-item-102361.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-the-2027-olympia-metropolitan-park-d-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261027T170000
-DTEND;TZID=America/Los_Angeles:20261027T190000
-SUMMARY:Public Hearing: the 2027 Olympia Metropolitan Park District (OMPD) Ad Valorem Tax
-DESCRIPTION:Olympia Metropolitan Park District Board - the 2027 Olympia Metropolitan Park District (OMPD) Ad Valorem Tax\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7220-item-102737.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7220-item-102737.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-the-2027-preliminary-olympia-metropo-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261027T170000
-DTEND;TZID=America/Los_Angeles:20261027T190000
-SUMMARY:Public Hearing: the 2027 Preliminary Olympia Metropolitan Park District (OMPD) Budget
-DESCRIPTION:Olympia Metropolitan Park District Board - the 2027 Preliminary Olympia Metropolitan Park District (OMPD) Budget\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7220-item-102735.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7220-item-102735.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-the-2027-preliminary-operating-budge-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261027T173000
-DTEND;TZID=America/Los_Angeles:20261027T200000
-SUMMARY:Public Hearing: Olympia City Council holds hearing on the 2027 draft budget
-DESCRIPTION:Olympia City Council - Olympia City Council holds hearing on the 2027 draft budget\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102718.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102718.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-the-preliminary-capital-facilities-p-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261027T173000
-DTEND;TZID=America/Los_Angeles:20261027T200000
-SUMMARY:Public Hearing: Olympia City Council: the Preliminary Capital Facilities Plan, 2027-2032 Financial Plan
-DESCRIPTION:Olympia City Council - Olympia City Council: the Preliminary Capital Facilities Plan, 2027-2032 Financial Plan\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102716.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102716.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-olympia-the-transportation-improvement-progr-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261027T173000
-DTEND;TZID=America/Los_Angeles:20261027T200000
-SUMMARY:Public Hearing: Olympia City Council holds hearing on the Transportation Improvement Program
-DESCRIPTION:Olympia City Council - Olympia City Council holds hearing on the Transportation Improvement Program\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102717.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102717.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-omc-chapter-18-04-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260918T170000
-DTEND;TZID=America/Los_Angeles:20260918T190000
-SUMMARY:Public Meeting: Olympia Land Use & Environment Committee weighs rule changes for home-based businesses
-DESCRIPTION:Olympia Land Use & Environment Committee - Olympia Land Use & Environment Committee weighs rule changes for home-based businesses\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7281-item-102082.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7281-item-102082.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-omc-chapter-18-38-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261019T180000
-DTEND;TZID=America/Los_Angeles:20261019T200000
-SUMMARY:Public Hearing: Planning Commission weighs changes to minimum parking rules
-DESCRIPTION:Olympia Planning Commission - Planning Commission weighs changes to minimum parking rules\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7067-item-102544.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7067-item-102544.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-omc-chapter-18-76-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261027T173000
-DTEND;TZID=America/Los_Angeles:20261027T200000
-SUMMARY:Public Meeting: Olympia City Council approves an ordinance Amending Olympia Municipal Code Chapter...
-DESCRIPTION:Olympia City Council - Olympia City Council approves an ordinance Amending Olympia Municipal Code Chapter...\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102714.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102714.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-omc-title-18-cao-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261005T180000
-DTEND;TZID=America/Los_Angeles:20261005T200000
-SUMMARY:Public Hearing: Planning Commission holds hearing on critical area land rules
-DESCRIPTION:Olympia Planning Commission - Planning Commission holds hearing on critical area land rules\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7066-item-102326.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7066-item-102326.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-ord-7475-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261027T173000
-DTEND;TZID=America/Los_Angeles:20261027T200000
-SUMMARY:Public Meeting: an ordinance Amending Ordinance 7475 (Third Quarter Budget Amendment)
-DESCRIPTION:Olympia City Council - an ordinance Amending Ordinance 7475 (Third Quarter Budget Amendment)\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102713.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7135-item-102713.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-res-timberland-library-levy-support-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261006T173000
-DTEND;TZID=America/Los_Angeles:20261006T200000
-SUMMARY:Public Meeting: Olympia City Council backs Timberland library levy lid lift
-DESCRIPTION:Olympia City Council - Olympia City Council backs Timberland library levy lid lift\n\nBrief: https://lorettasledger.org/briefs/brief-olympia-event-7131-item-102436.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-olympia-event-7131-item-102436.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-2026-county-road-standards-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260915T140000
-DTEND;TZID=America/Los_Angeles:20260915T153000
-SUMMARY:Public Hearing: County holds hearing on 2026 county road standards
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on 2026 county road standards\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-09-15-b207016ba4.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-09-15-b207016ba4.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-2027-2032-county-tip-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261006T140000
-DTEND;TZID=America/Los_Angeles:20261006T153000
-SUMMARY:Public Hearing: County holds hearing on six-year road and transit plan
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on six-year road and transit plan\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-a0a7e4f88d.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-a0a7e4f88d.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:ledger-baldwin-open-space-application-hearing@lorettas-ledger.local
 DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261124T140000
 DTEND;TZID=America/Los_Angeles:20261124T153000
 SUMMARY:Public Hearing: County reviews Baldwin open space tax application
-DESCRIPTION:Thurston County County Commissioners - County reviews Baldwin open space tax application\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-fe8366bed2.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County reviews Baldwin open space tax application\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-fe8366bed2.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-fe8366bed2.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-county-road-speed-limit-ordinance-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261006T140000
-DTEND;TZID=America/Los_Angeles:20261006T153000
-SUMMARY:Public Hearing: County holds hearing on county road speed limits
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on county road speed limits\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-1d812203e0.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-1d812203e0.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-detention-facilities-moratorium-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260805T140000
-DTEND;TZID=America/Los_Angeles:20260805T153000
-SUMMARY:Public Hearing: County holds hearing on pause for detention facilities
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on pause for detention facilities\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-08-05-18f44d5240.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-08-05-18f44d5240.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-grand-mound-193rd-rezone-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260916T183000
-DTEND;TZID=America/Los_Angeles:20260916T203000
-SUMMARY:Public Meeting: Planning Commission reviews Grand Mound 193rd land use and zone change
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews Grand Mound 193rd land use and zone change\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-09-16-media-34942.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-09-16-media-34942.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-sanitary-code-article-iii-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261013T153000
-DTEND;TZID=America/Los_Angeles:20261013T170000
-SUMMARY:Public Hearing: Health Board weighs updates to county drinking water code
-DESCRIPTION:Thurston County Board of Health - Health Board weighs updates to county drinking water code\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-13-9809f687c7.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-13-9809f687c7.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -460,28 +40,8 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261218T140000
 DTEND;TZID=America/Los_Angeles:20261218T153000
 SUMMARY:Public Meeting: County reviews South Thurston Economic Development Initiative
-DESCRIPTION:Thurston County County Commissioners - County reviews South Thurston Economic Development Initiative\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-18-52cfd82e7c.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County reviews South Thurston Economic Development Initiative\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-18-52cfd82e7c.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-18-52cfd82e7c.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-2-03-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261006T140000
-DTEND;TZID=America/Los_Angeles:20261006T153000
-SUMMARY:Public Hearing: County holds hearing on Title 2 conduct rules for county buildings
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on Title 2 conduct rules for county buildings\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-f644d79284.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-f644d79284.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-01-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.01: General Provisions (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.01: General Provisions (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35497.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35497.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -490,7 +50,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.03: Definitions
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.03: Definitions\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35740.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.03: Definitions\n\nMore: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35740.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35740.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -500,48 +60,8 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.05: Administrative Procedures
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.05: Administrative Procedures\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35742.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.05: Administrative Procedures\n\nMore: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35742.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35742.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-20-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260715T183000
-DTEND;TZID=America/Los_Angeles:20260715T203000
-SUMMARY:Public Meeting: Planning Commission reviews rules for flood areas
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews rules for flood areas\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-07-15-media-33952.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-07-15-media-33952.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-25-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261007T183000
-DTEND;TZID=America/Los_Angeles:20261007T203000
-SUMMARY:Public Hearing: Planning Commission: CAO Public Hearing Draft - Clean Copy, 11/18/2026
-DESCRIPTION:Thurston County Planning Commission - Planning Commission: CAO Public Hearing Draft - Clean Copy, 11/18/2026\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-07-media-35332.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-07-media-35332.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-30-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261007T183000
-DTEND;TZID=America/Los_Angeles:20261007T203000
-SUMMARY:Public Meeting: Planning Commission reviews draft rules for wetlands and wildlife habitat
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews draft rules for wetlands and wildlife habitat\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-07-media-35332.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-07-media-35332.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-35-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission reviews critical area rules Chapter 24.35: Special Reports (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews critical area rules Chapter 24.35: Special Reports (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35499.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35499.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -550,48 +70,8 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission: CAO Chapter 24.50: Existing Nonconforming Uses, Structures and Lots
-DESCRIPTION:Thurston County Planning Commission - Planning Commission: CAO Chapter 24.50: Existing Nonconforming Uses, Structures and Lots\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35738.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Planning Commission - Planning Commission: CAO Chapter 24.50: Existing Nonconforming Uses, Structures and Lots\n\nMore: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35738.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35738.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-55-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission: CAO Chapter 24.55: Subdivision in Critical Areas (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission: CAO Chapter 24.55: Subdivision in Critical Areas (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35501.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35501.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-70-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission: CAO Chapter 24.70: Surety Agreements and Bonds (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission: CAO Chapter 24.70: Surety Agreements and Bonds (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35502.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35502.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-91-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.91: changes (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.91: changes (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35503.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35503.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcd-rate-adjustment-ordinance-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261020T140000
-DTEND;TZID=America/Los_Angeles:20261020T153000
-SUMMARY:Public Hearing: County weighs new rates to fund Thurston Conservation District
-DESCRIPTION:Thurston County County Commissioners - County weighs new rates to fund Thurston Conservation District\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-20-6123bedc0c.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-20-6123bedc0c.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -600,7 +80,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261207T140000
 DTEND;TZID=America/Los_Angeles:20261207T153000
 SUMMARY:Public Hearing: County holds hearing on 2026-2027 Midterm: Revenue and Budget
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on 2026-2027 Midterm: Revenue and Budget\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-07-cbf0589422.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County holds hearing on 2026-2027 Midterm: Revenue and Budget\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-07-cbf0589422.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-07-cbf0589422.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -610,7 +90,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261215T140000
 DTEND;TZID=America/Los_Angeles:20261215T153000
 SUMMARY:Public Meeting: County weighs Board of County Commissioners Business Meeting
-DESCRIPTION:Thurston County County Commissioners - County weighs Board of County Commissioners Business Meeting\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-15-c2075d58fe.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County weighs Board of County Commissioners Business Meeting\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-15-c2075d58fe.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-15-c2075d58fe.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -620,28 +100,8 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261111T140000
 DTEND;TZID=America/Los_Angeles:20261111T153000
 SUMMARY:Public Meeting: County weighs County Closed in Observance of Veteran's Day
-DESCRIPTION:Thurston County County Commissioners - County weighs County Closed in Observance of Veteran's Day\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-11-6f29fae3a5.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County weighs County Closed in Observance of Veteran's Day\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-11-6f29fae3a5.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-11-6f29fae3a5.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-thurston-county-commissioner-working-lands-fa-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261005T140000
-DTEND;TZID=America/Los_Angeles:20261005T153000
-SUMMARY:Public Meeting: County Commissioners join Working Lands Farm Tour
-DESCRIPTION:Thurston County County Commissioners - County Commissioners join Working Lands Farm Tour\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-05-3db1478e76.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-05-3db1478e76.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-thurston-finance-committee-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261026T170000
-DTEND;TZID=America/Los_Angeles:20261026T190000
-SUMMARY:Public Meeting: Finance Committee weighs Finance Committee
-DESCRIPTION:Thurston County Finance Committee - Finance Committee weighs Finance Committee\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-26-a791eec249.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-26-a791eec249.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -650,7 +110,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261124T140000
 DTEND;TZID=America/Los_Angeles:20261124T153000
 SUMMARY:Public Hearing: County holds hearing on Housing and Urban DevelopmentProgram Year 2025 Consolidated...
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on Housing and Urban DevelopmentProgram Year 2025 Consolidated...\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-9cb3cc79bc.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County holds hearing on Housing and Urban DevelopmentProgram Year 2025 Consolidated...\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-9cb3cc79bc.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-9cb3cc79bc.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -660,7 +120,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission reviews Joint Codes
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews Joint Codes\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35744.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews Joint Codes\n\nMore: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35744.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35744.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -670,28 +130,8 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission weighs Memorandum - Joint Codes
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs Memorandum - Joint Codes\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35831.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs Memorandum - Joint Codes\n\nMore: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35831.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35831.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-thurston-mud-bay-smap-briefing-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission reviews Mud Bay SMAP Briefing
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews Mud Bay SMAP Briefing\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35496.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35496.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-thurston-mud-bay-smap-proposed-actions-draft-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission weighs Mud Bay SMAP Proposed Actions (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs Mud Bay SMAP Proposed Actions (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35495.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35495.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -700,7 +140,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261124T140000
 DTEND;TZID=America/Los_Angeles:20261124T153000
 SUMMARY:Public Hearing: County holds hearing on PY25 Annual Action Plan Substantial Amendment
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on PY25 Annual Action Plan Substantial Amendment\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-595a025b45.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County holds hearing on PY25 Annual Action Plan Substantial Amendment\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-595a025b45.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-595a025b45.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -710,7 +150,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261201T140000
 DTEND;TZID=America/Los_Angeles:20261201T153000
 SUMMARY:Public Meeting: County weighs Special Meeting Notice: Reception for Retiring Elected Officials
-DESCRIPTION:Thurston County County Commissioners - County weighs Special Meeting Notice: Reception for Retiring Elected Officials\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-01-4fdd1f3bec.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County weighs Special Meeting Notice: Reception for Retiring Elected Officials\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-01-4fdd1f3bec.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-01-4fdd1f3bec.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -720,18 +160,32 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261116T140000
 DTEND;TZID=America/Los_Angeles:20261116T153000
 SUMMARY:Public Meeting: County weighs Special Meeting: Thurston County Legislative Luncheon
-DESCRIPTION:Thurston County County Commissioners - County weighs Special Meeting: Thurston County Legislative Luncheon\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-16-cf089e61c4.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County weighs Special Meeting: Thurston County Legislative Luncheon\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-16-cf089e61c4.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-16-cf089e61c4.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:ledger-yelm-rainier-tenino-trail-transfer-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261020T140000
-DTEND;TZID=America/Los_Angeles:20261020T153000
-SUMMARY:Public Hearing: County holds hearing on transferring part of Yelm-Rainier Tenino Trail
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on transferring part of Yelm-Rainier Tenino Trail\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-20-bac13684ae.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-20-bac13684ae.html
+UID:ledger-brief-keep-the-county-site-visit-decision@lorettas-ledger.local
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/Los_Angeles:20270106T190000
+SUMMARY:Hearing: Keep the county site visit for small projects
+DESCRIPTION:Thurston County Planning Commission. https://lorettasledger.org/briefs/keep-the-county-site-visit.html
+LOCATION:Thurston County Atrium\, 3000 Pacific Ave SE\, Olympia
+URL:https://lorettasledger.org/briefs/keep-the-county-site-visit.html
 STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ledger-brief-keep-the-county-site-visit-comment@lorettas-ledger.local
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/Los_Angeles:20270106T120000
+SUMMARY:Comments due: Keep the county site visit for small projects
+DESCRIPTION:Thurston County Planning Commission. https://lorettasledger.org/briefs/keep-the-county-site-visit.html
+URL:https://lorettasledger.org/briefs/keep-the-county-site-visit.html
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Comments due tomorrow
+TRIGGER:-P1D
+END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -1,6 +1,10 @@
 import unittest
 
-from pipeline.export import recent_only
+import tempfile
+from pathlib import Path
+
+from pipeline.calendar import add_briefs
+from pipeline.export import plain_rows, recent_only
 
 
 def row(href, last, following="Not yet posted"):
@@ -15,6 +19,32 @@ class RecordTest(unittest.TestCase):
         kept, found = recent_only(rows, search, "2026-11-01", "2026-12-24")
         self.assertEqual([e["href"] for e in found], ["new", "live", "undated"])
         self.assertEqual(len(kept), 3)
+
+    def test_plain_title_and_next_meeting_replace_the_agenda_wording(self):
+        rows = ['<tr><td><a href="x"><strong>Old</strong></a><div>Official: CAO &amp; More &bull; code</div></td><td><strong>Not yet posted</strong></td></tr>']
+        names = {"CAO & More": {"title": "Plain", "next": "2027-01-06"}}
+        out, search = plain_rows(rows, [{"href": "x", "title": "Old"}], names, "2026-12-25")
+        self.assertIn("<strong>Plain</strong>", out[0])
+        self.assertIn("Jan 6, 2027", out[0])
+        self.assertEqual(search[0]["title"], "Plain")
+        self.assertIn("Not yet posted", plain_rows(rows, [], names, "2027-01-07")[0][0])
+
+    def test_calendar_gets_our_hearing_once_and_drops_old_meetings(self):
+        old = "BEGIN:VEVENT\r\nUID:a\r\nDTSTART;TZID=America/Los_Angeles:20261006T140000\r\nEND:VEVENT\r\n"
+        brief = {"slug": "b", "title": "Keep it, please", "body": "Board", "jurisdiction": "Thurston County", "updated": "2026-12-24",
+                 "decision_date": "2027-01-06", "decision_time": "19:00", "comment_deadline": "2027-01-06"}
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "thurston.ics"
+            f.write_bytes(("BEGIN:VCALENDAR\r\nEND:VTIMEZONE\r\n" + old + "END:VCALENDAR\r\n").encode())
+            add_briefs(Path(d), [brief], "2026-11-01")
+            first = f.read_bytes()
+            add_briefs(Path(d), [brief], "2026-11-01")
+            self.assertEqual(first, f.read_bytes())
+        text = first.decode()
+        self.assertEqual(text.count("BEGIN:VEVENT"), 2)
+        self.assertIn("20270106T190000", text)
+        self.assertIn("Keep it\\, please", text)
+        self.assertNotIn("20261006", text)
 
 
 if __name__ == "__main__":

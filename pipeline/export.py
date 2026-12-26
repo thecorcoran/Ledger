@@ -29,7 +29,7 @@ import yaml
 
 from pipeline import content, pages
 from pipeline.address import site_url
-from pipeline.calendar import build_and_export_calendars
+from pipeline.calendar import add_briefs, build_and_export_calendars
 from pipeline.clock import today
 from pipeline.db import DEFAULT_DB_PATH, get_db_connection
 from pipeline.quality import blocks_publication, is_canned
@@ -350,7 +350,7 @@ def get_base_html_page(
     """Account-book and broadsheet layout template with four sections:
     Home | Briefs | Who's in the Room | Principles | About
     """
-    desc = og_description or "Independent public account of local decisions, upstream influences, and policy trajectories in Olympia and Thurston County."
+    desc = og_description or "What Olympia and Thurston County are deciding, and what it means for families."
     og_url_tag = f'\n    <meta property="og:url" content="{html.escape(og_url)}">' if og_url else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -789,7 +789,7 @@ def get_base_html_page(
     <header class="broadsheet-masthead">
         <div class="masthead-inner">
             <div class="top-row">
-                <span>Independent Public Account &bull; Olympia &amp; Thurston County</span>
+                <span>Olympia &amp; Thurston County</span>
                 <span class="meta-date">Vol. I &bull; Updated {pages.day(today())}</span>
             </div>
             <a href="{root_prefix}index.html" tabindex="-1" aria-hidden="true"><img src="{root_prefix}images/logo-loretta.svg" alt="" width="112" height="112" style="display:block;margin:18px auto 0"></a>
@@ -812,7 +812,7 @@ def get_base_html_page(
     </div>
     <footer class="broadsheet-footer">
         <img src="{root_prefix}images/thurston-county.svg" alt="Outline of Thurston County, with a dot at Olympia" width="150" height="99" style="display:block;margin:0 auto 16px">
-        Loretta's Ledger &bull; Documented Public Record for Thurston County and City of Olympia &bull; Facts cited. Opinion labeled. &bull; <a href="{root_prefix}how-to-take-part.html">How to Take Part</a> &bull; <a href="{root_prefix}principles.html">Principles</a> &bull; <a href="{root_prefix}actors.html">Who's in the Room</a> &bull; <a href="{root_prefix}calendar.html">Calendar</a> &bull; <a href="{root_prefix}glossary.html">Glossary</a> &bull; <a href="{root_prefix}reading/">Further Reading</a>
+        Loretta's Ledger &bull; Olympia &amp; Thurston County &bull; Facts cited. Opinion labeled. &bull; <a href="{root_prefix}how-to-take-part.html">How to Take Part</a> &bull; <a href="{root_prefix}principles.html">Principles</a> &bull; <a href="{root_prefix}actors.html">Who's in the Room</a> &bull; <a href="{root_prefix}calendar.html">Calendar</a> &bull; <a href="{root_prefix}glossary.html">Glossary</a> &bull; <a href="{root_prefix}reading/">Further Reading</a>
     </footer>
     <script>
     function getBriefShareUrl(btn) {{
@@ -972,11 +972,11 @@ def build_item_timeline_html(conn, item: Dict[str, Any], dedupe_key: str, matter
                     <td><strong>{html.escape(lifecycle_st)}</strong></td>
                 </tr>
                 <tr>
-                    <th>Last Action</th>
+                    <th>Last Meeting</th>
                     <td><strong>{html.escape(last_dt)}</strong> ({html.escape(last_body)}): {html.escape(last_sum)} &bull; <a href="{html.escape(last_url)}" target="_blank" rel="noopener">Source record &rarr;</a></td>
                 </tr>
                 <tr>
-                    <th>Next Action</th>
+                    <th>Next Meeting</th>
                     <td>{html.escape(next_txt)}</td>
                 </tr>
             </tbody>
@@ -1557,26 +1557,21 @@ def build_calendar_picker_widget_html(today_str: str = DEFAULT_TODAY_STR, root_p
     """Builds interactive calendar feed subscription widget (.ics) with webcal:// links and Google Calendar copy."""
     return f"""
     <div class="calendar-picker-widget" style="background: #ffffff; border: 1px solid var(--rule); border-left: 4px solid var(--oxblood); padding: 20px 22px; margin: 24px 0;">
-        <div class="ledger-meta" style="margin-bottom: 6px;">Calendar Feeds (.ics)</div>
-        <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: 700; color: var(--ink);">Subscribe to Hearing &amp; Meeting Calendars</h3>
+                <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: 700; color: var(--ink);">Subscribe</h3>
         
-        <p style="margin: 0 0 16px 0; font-size: 14px; color: var(--ink-muted); line-height: 1.5;">
-            These calendar feeds update automatically whenever a new edition of Loretta's Ledger is published. Event dates and comment deadlines come strictly from official agenda packets and hearing notices; if a deadline is not documented, please confirm on the official agenda.
-        </p>
 
         <div style="margin-bottom: 16px;">
-            <label for="cal-feed-select" style="font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px;">Select Jurisdiction or Feed:</label>
+            <label for="cal-feed-select" style="font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px;">Choose a calendar:</label>
             <select id="cal-feed-select" onchange="updateCalendarFeedWidget()" style="font-family: var(--font-serif); font-size: 14px; padding: 6px 10px; border: 1px solid var(--rule-dark); background: var(--bg); max-width: 100%;">
-                <option value="all">Everything (All Matters, Hearings, Deadlines)</option>
-                <option value="thurston">Thurston County (Board of Health, BOCC, Planning Commission)</option>
-                <option value="olympia">City of Olympia (City Council, Planning Commission, Committees)</option>
-                <option value="test-cases">Test Cases Only</option>
+                <option value="all">Everything</option>
+                <option value="thurston">Thurston County</option>
+                <option value="olympia">City of Olympia</option>
             </select>
         </div>
 
         <div id="cal-feed-details" style="background: #faf7f0; border: 1px solid var(--rule); padding: 16px 18px; margin-bottom: 12px;">
-            <div id="cal-feed-title" style="font-weight: 700; font-size: 15px; margin-bottom: 4px; color: var(--ink);">Loretta's Ledger — Everything</div>
-            <div id="cal-feed-desc" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;">All public hearings, votes, and documented comment deadlines across Thurston County and the City of Olympia.</div>
+            <div id="cal-feed-title" style="font-weight: 700; font-size: 15px; margin-bottom: 4px; color: var(--ink);">Everything</div>
+            <div id="cal-feed-desc" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;">Hearings, meetings and comment deadlines for Olympia and Thurston County.</div>
             
             <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                 <a id="cal-webcal-link" href="{site_url().replace("https:", "webcal:")}/calendars/all.ics" class="btn-brief" style="font-size: 12px; padding: 6px 12px;">Subscribe in Calendar</a>
@@ -1589,24 +1584,19 @@ def build_calendar_picker_widget_html(today_str: str = DEFAULT_TODAY_STR, root_p
     <script>
     var CAL_FEEDS = {{
         "all": {{
-            "title": "Loretta's Ledger — Everything",
-            "desc": "All public hearings, votes, and documented comment deadlines across Thurston County and the City of Olympia.",
+            "title": "Everything",
+            "desc": "Hearings, meetings and comment deadlines for Olympia and Thurston County.",
             "slug": "all"
         }},
         "thurston": {{
-            "title": "Loretta's Ledger — Thurston County",
+            "title": "Thurston County",
             "desc": "Public hearings and deadlines for Thurston County Board of Health, Board of County Commissioners, and Planning Commission.",
             "slug": "thurston"
         }},
         "olympia": {{
-            "title": "Loretta's Ledger — City of Olympia",
+            "title": "City of Olympia",
             "desc": "Public hearings and deadlines for Olympia City Council, Planning Commission, and advisory committees.",
             "slug": "olympia"
-        }},
-        "test-cases": {{
-            "title": "Loretta's Ledger — Test Cases",
-            "desc": "Tracked policy matters designated as test cases for reader verification and public interest.",
-            "slug": "test-cases"
         }}
     }};
 
@@ -1637,24 +1627,20 @@ def build_calendar_page_html(today_str: str = DEFAULT_TODAY_STR) -> str:
     picker_html = build_calendar_picker_widget_html(today_str=today_str, root_prefix="")
     return f"""
     <div class="ledger-meta" style="margin-bottom: 12px;">
-        <a href="index.html">&larr; Home</a> &bull; Community Calendar &bull; Updated {html.escape(format_short_date(today_str))}
+        <a href="index.html">&larr; Home</a> &bull; Updated {html.escape(format_short_date(today_str))}
     </div>
 
-    <h1 class="headline-title">Meeting &amp; Hearing Calendar Feeds</h1>
-    
-    <p style="font-size: 17px; line-height: 1.5; color: var(--ink); margin-bottom: 20px;">
-        Track local public hearings, formal votes, and comment deadlines in your personal calendar. Loretta's Ledger publishes static, standards-compliant iCalendar (<code style="font-size: 15px;">.ics</code>) feeds according to RFC 5545 with <code style="font-size: 15px;">America/Los_Angeles</code> time zones.
-    </p>
+    <h1 class="headline-title">Calendar</h1>
+    <p>Put local hearings and comment deadlines on your own calendar. New dates show up there when we add them.</p>
 
     {picker_html}
 
-    <h2 class="section-label">Feed Standards &amp; Inclusions</h2>
-    <div style="font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
-        <p><strong>What is included:</strong> Feeds include only briefed matters, scheduled public hearings, and documented written comment deadlines. Routine procedural agenda lines are filtered out so your calendar remains uncluttered.</p>
-        <p><strong>Deadline Reminders:</strong> Comment deadline entries feature an automatic 1-day advance notification reminder (<code style="font-size: 13px;">VALARM</code>).</p>
-        <p><strong>Stable Event IDs:</strong> Each policy matter has a permanent UID. If a meeting time changes or a matter is postponed, your calendar app updates the existing event rather than creating a duplicate.</p>
-        <p><strong>Strict Verification:</strong> All dates and deadlines are taken strictly from published agenda packets and hearing notices. If a deadline is not documented, we do not guess; please confirm on the official agenda.</p>
-    </div>
+    <h2 class="section-label">Good to Know</h2>
+    <ul class="ledger-list">
+        <li><strong>What's on it:</strong> hearings, meetings on items we follow, and written comment deadlines.</li>
+        <li><strong>Reminders:</strong> comment deadlines remind you the day before.</li>
+        <li><strong>Changes:</strong> dates come from official notices, and they can change. Check the official agenda before you go.</li>
+    </ul>
 
     <h2 class="section-label">How to Subscribe</h2>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px;">
@@ -1851,6 +1837,23 @@ def recent_only(rows: List[str], search: List[Dict[str, Any]], since: str, today
     return keep, [e for e in search if e["href"] not in hidden]
 
 
+def plain_rows(rows: List[str], search: List[Dict[str, Any]], names: Dict[str, Any], today_str: str) -> Tuple[List[str], List[Dict[str, Any]]]:
+    """Uses the plain titles and next meetings a person wrote in config/plain_titles.yaml."""
+    out, renamed = [], {}
+    for row in rows:
+        m = re.search(r"Official: (.*?)(?: &bull;|</div>)", row)
+        entry = names.get(html.unescape(m[1]).strip()) if m else None
+        if entry:
+            title = html.escape(entry["title"])
+            row = re.sub(r"(?s)(<a href=\"[^\"]*\">)<strong>.*?</strong>", lambda k: k[1] + f"<strong>{title}</strong>", row, count=1)
+            renamed[html.unescape(re.search(r'href="([^"]*)"', row)[1])] = entry["title"]
+            following = str(entry.get("next") or "")
+            if following >= today_str:
+                row = row.replace("<strong>Not yet posted</strong>", f"<strong>{format_short_date(following)}</strong>")
+        out.append(row)
+    return out, [{**e, "title": renamed.get(e["href"], e["title"])} for e in search]
+
+
 def record_page(written: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], briefs_table_rows: List[str], search_index_json: str, since_label: str) -> str:
     """The Record: our briefs, what we track, and what happened."""
     written_list = "".join(
@@ -1866,16 +1869,15 @@ def record_page(written: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], b
         for v, name, _ in shown
     ) if len(shown) > 1 else ""
     return f"""
+    <h1 class="headline-title">The Record</h1>
     <h2 class="section-label" style="margin-top: 0;">Our Briefs</h2>
     <ul class="ledger-list">{written_list or "<li>None yet.</li>"}</ul>
     <h2 class="section-label">What Happened</h2>
     <ul class="ledger-list">{pages.outcome_items(outcomes) or "<li>No outcomes recorded yet.</li>"}</ul>
-    <p style="font-size: 16px; color: var(--ink-muted); margin-bottom: 20px;">
-        Items we follow at the city and county. Items without a brief link to a short notice or to the official record. This list starts in {since_label}.
-    </p>
+    <h2 class="section-label">What We Are Tracking</h2>
+    <p>City and county items we follow. Each title opens a short notice or the official record. This list starts in {since_label}.</p>
 
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
-        <h1 class="headline-title" style="margin: 0; border: none; padding: 0;">What We Are Tracking</h1>
         <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;">
             {filters}
             <input type="search" id="brief-search" placeholder="Search brief text, topics, codes..." oninput="filterBriefs()" style="font-family: var(--font-serif); font-size: 13px; padding: 6px 10px; border: 1px solid var(--rule-dark); background: var(--surface); width: 280px;">
@@ -1894,11 +1896,11 @@ def record_page(written: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], b
     <table class="ledger-table" id="briefs-table">
         <thead>
             <tr>
-                <th>Matter</th>
-                <th style="width: 170px;">Jurisdiction</th>
+                <th>Item</th>
+                <th style="width: 170px;">Who Decides</th>
                 <th style="width: 240px;">Status</th>
-                <th style="width: 120px;">Last Action</th>
-                <th style="width: 130px;">Next Action</th>
+                <th style="width: 120px;">Last Meeting</th>
+                <th style="width: 130px;">Next Meeting</th>
             </tr>
         </thead>
         <tbody>
@@ -2015,6 +2017,8 @@ def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_st
     since = str(yaml.safe_load((ROOT_DIR / "config" / "record.yaml").read_text(encoding="utf-8"))["show_since"])
     since_label = datetime.strptime(since, "%Y-%m-%d").strftime("%B %Y")
     rows, tracked = recent_only(snapshot["rows"], snapshot["search"], since, today_str)
+    names = yaml.safe_load((ROOT_DIR / "config" / "plain_titles.yaml").read_text(encoding="utf-8")) or {}
+    rows, tracked = plain_rows(rows, tracked, names, today_str)
     search = tracked + [
         {"id": b["slug"], "title": b["title"], "official": "", "jur": b.get("jurisdiction") or "", "body": b["body"],
          "date": format_short_date(str(b["updated"])), "stake": b.get("ask") or "", "href": f"briefs/{b['slug']}.html",
@@ -2040,6 +2044,7 @@ def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_st
         for name, title, body, nav in site:
             (out / name).write_text(get_base_html_page(title, body, active_nav=nav), encoding="utf-8")
         (out / "search-index.json").write_text(search_json, encoding="utf-8")
+        add_briefs(out / "calendars", written, since)
         for b in written:
             (out / "briefs" / f"{b['slug']}.html").write_text(
                 get_base_html_page(b["title"], pages.brief(b, markdown_to_html(b["markdown"])), active_nav="briefs",
@@ -2068,6 +2073,7 @@ def export_site_content(
     link_matters(conn, today_str=today_str)
 
     target_dirs = out_dirs if out_dirs is not None else [DOCS_DIR]
+    show_since = str(yaml.safe_load((ROOT_DIR / "config" / "record.yaml").read_text(encoding="utf-8"))["show_since"])
     for d in target_dirs:
         for legacy_sub in ("matters", "archive", "test-cases", "influences", "action-pages"):
             legacy_path = d / legacy_sub
@@ -2448,6 +2454,8 @@ def export_site_content(
             if r_key in seen_actor_keys:
                 continue
             seen_actor_keys.add(r_key)
+            if str(r["meeting_date"]) < show_since:
+                continue
             rel_brief_url = f"briefs/brief-{r['item_id']}.html"
             target_disp = disp_t
             target_date = r["meeting_date"]
@@ -2457,41 +2465,12 @@ def export_site_content(
                 <td>{html.escape(format_short_date(target_date))}</td>
                 <td>{html.escape(body_nm)}</td>
                 <td><a href="../{html.escape(rel_brief_url)}"><strong>{html.escape(target_disp)}</strong></a></td>
-                <td>{html.escape(r['mechanism'].replace('_', ' '))}</td>
-                <td><a href="{html.escape(r['evidence_url'] or r['item_url'])}" target="_blank" rel="noopener">Official Source Record &rarr;</a></td>
+                <td>{html.escape(pages.ROLES.get(r['mechanism'], 'Named in the documents'))}</td>
+                <td><a href="{html.escape(r['evidence_url'] or r['item_url'])}" target="_blank" rel="noopener">Official record &rarr;</a></td>
             </tr>
             """)
 
-        actor_page_content = f"""
-        <div class="ledger-meta">
-            <a href="../actors.html">&larr; Back to Who's in the Room</a> &bull; {html.escape(act['upstream_type'].replace('_', ' ').title())}
-        </div>
-        <h1 class="headline-title" style="margin-top: 8px;">{html.escape(act['name'])}</h1>
-
-        <div class="memo-box">
-            <p><strong>Documented Classification:</strong> {html.escape(act['upstream_type'].replace('_', ' ').title())}</p>
-            <p><strong>Factual Record:</strong> {html.escape(act['notes'] or 'Documented participant in municipal agenda items.')}</p>
-            {f'<p><a href="{act["home_url"]}" target="_blank" rel="noopener">Official Public Site &rarr;</a></p>' if act["home_url"] else ''}
-        </div>
-
-        <h2 class="section-label">Documented Local Briefs Touched ({len(actor_touch_rows)})</h2>
-        <p style="font-size: 13px; color: var(--ink-muted);">This table records formal statutory, advisory, financial, or regulatory references in official agenda files.</p>
-
-        <table class="ledger-table">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Body</th>
-                    <th>Brief</th>
-                    <th>Documented Role</th>
-                    <th>Source Verification</th>
-                </tr>
-            </thead>
-            <tbody>
-                {''.join(actor_touch_rows)}
-            </tbody>
-        </table>
-        """
+        actor_page_content = pages.actor(act, actor_touch_rows)
 
         act_file_slug = f"{act['id']}.html"
         act_page_html = get_base_html_page(act["name"], actor_page_content, active_nav="actors", root_prefix="../")
@@ -2499,35 +2478,18 @@ def export_site_content(
             with open(out_base / "actors" / act_file_slug, "w", encoding="utf-8") as f:
                 f.write(act_page_html)
 
-        actor_cards.append(f"""
-        <div class="ledger-entry">
-            <div class="ledger-meta">{html.escape(act['upstream_type'].replace('_', ' ').title())} &bull; Touched {len(actor_touch_rows)} Briefs</div>
-            <h3 style="margin: 0 0 6px 0;"><a href="actors/{act_file_slug}">{html.escape(act['name'])}</a></h3>
-            <p style="font-size: 14px; margin-bottom: 6px;">{html.escape(act['notes'] or '')}</p>
-            <div style="font-size: 13px;"><a href="actors/{act_file_slug}">View Documented Record &rarr;</a></div>
-        </div>
-        """)
+        actor_cards.append(pages.actor_card(act, len(actor_touch_rows)))
         stats["actors"] += 1
 
-    actors_content = f"""
-    <p style="font-size: 16px; color: var(--ink-muted); margin-bottom: 20px;">
-        An index of state and federal agencies, consultants, funders, and regional bodies documented inside Olympia and Thurston County meeting packets.
-    </p>
-    <h1 class="headline-title">Who's in the Room</h1>
-    <div style="margin-top: 20px;">
-        {''.join(actor_cards) if actor_cards else '<p>No upstream actors linked to approved briefs yet.</p>'}
-    </div>
-    """
+    actors_content = pages.actors(actor_cards)
 
     # 5. About, Principles, and Glossary pages
 
     principles_content = markdown_to_html((ROOT_DIR / "principles.md").read_text(encoding="utf-8"))
 
     glossary_content = """
-    <p style="font-size: 16px; color: var(--ink-muted); margin-bottom: 20px;">
-        Plain-language definitions for legal, policy, and planning terms commonly used across Olympia and Thurston County public dockets.
-    </p>
-    <h1 class="headline-title">Glossary of Local Government Terms</h1>
+    <h1 class="headline-title">Glossary</h1>
+    <p>Plain meanings for words you'll see in city and county documents.</p>
 
     <div class="ledger-entry">
         <div class="ledger-meta">Local Legislation</div>
@@ -2606,7 +2568,7 @@ def export_site_content(
         ("actors.html", "Who's in the Room", actors_content, "actors"),
         ("principles.html", "Principles", principles_content, "principles"),
         ("how-to-take-part.html", "How to Take Part in Local Decisions", how_to_content, ""),
-        ("calendar.html", "Meeting & Hearing Calendar Feeds", calendar_content, ""),
+        ("calendar.html", "Calendar", calendar_content, ""),
         ("glossary.html", "Glossary", glossary_content, ""),
         ("reading.html", "Further Reading", reading_content, ""),
     ]
@@ -2623,6 +2585,8 @@ def export_site_content(
 
     # Build and export static RFC 5545 iCalendar (.ics) feeds
     cal_stats = build_and_export_calendars(conn, target_dirs, today_str=today_str)
+    for out_base in target_dirs:
+        add_briefs(out_base / "calendars", content.load_briefs(), show_since)
     stats["calendar_events"] = cal_stats.get("events_extracted", 0)
     stats["calendar_feeds"] = cal_stats.get("feeds_generated", 0)
 

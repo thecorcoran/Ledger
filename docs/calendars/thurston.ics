@@ -25,73 +25,13 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:ledger-2026-county-road-standards-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260915T140000
-DTEND;TZID=America/Los_Angeles:20260915T153000
-SUMMARY:Public Hearing: County holds hearing on 2026 county road standards
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on 2026 county road standards\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-09-15-b207016ba4.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-09-15-b207016ba4.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-2027-2032-county-tip-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261006T140000
-DTEND;TZID=America/Los_Angeles:20261006T153000
-SUMMARY:Public Hearing: County holds hearing on six-year road and transit plan
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on six-year road and transit plan\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-a0a7e4f88d.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-a0a7e4f88d.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:ledger-baldwin-open-space-application-hearing@lorettas-ledger.local
 DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261124T140000
 DTEND;TZID=America/Los_Angeles:20261124T153000
 SUMMARY:Public Hearing: County reviews Baldwin open space tax application
-DESCRIPTION:Thurston County County Commissioners - County reviews Baldwin open space tax application\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-fe8366bed2.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County reviews Baldwin open space tax application\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-fe8366bed2.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-fe8366bed2.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-county-road-speed-limit-ordinance-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261006T140000
-DTEND;TZID=America/Los_Angeles:20261006T153000
-SUMMARY:Public Hearing: County holds hearing on county road speed limits
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on county road speed limits\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-1d812203e0.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-1d812203e0.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-detention-facilities-moratorium-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260805T140000
-DTEND;TZID=America/Los_Angeles:20260805T153000
-SUMMARY:Public Hearing: County holds hearing on pause for detention facilities
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on pause for detention facilities\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-08-05-18f44d5240.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-08-05-18f44d5240.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-grand-mound-193rd-rezone-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260916T183000
-DTEND;TZID=America/Los_Angeles:20260916T203000
-SUMMARY:Public Meeting: Planning Commission reviews Grand Mound 193rd land use and zone change
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews Grand Mound 193rd land use and zone change\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-09-16-media-34942.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-09-16-media-34942.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-sanitary-code-article-iii-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261013T153000
-DTEND;TZID=America/Los_Angeles:20261013T170000
-SUMMARY:Public Hearing: Health Board weighs updates to county drinking water code
-DESCRIPTION:Thurston County Board of Health - Health Board weighs updates to county drinking water code\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-13-9809f687c7.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-13-9809f687c7.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -100,28 +40,8 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261218T140000
 DTEND;TZID=America/Los_Angeles:20261218T153000
 SUMMARY:Public Meeting: County reviews South Thurston Economic Development Initiative
-DESCRIPTION:Thurston County County Commissioners - County reviews South Thurston Economic Development Initiative\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-18-52cfd82e7c.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County reviews South Thurston Economic Development Initiative\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-18-52cfd82e7c.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-18-52cfd82e7c.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-2-03-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261006T140000
-DTEND;TZID=America/Los_Angeles:20261006T153000
-SUMMARY:Public Hearing: County holds hearing on Title 2 conduct rules for county buildings
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on Title 2 conduct rules for county buildings\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-f644d79284.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-06-f644d79284.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-01-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.01: General Provisions (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.01: General Provisions (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35497.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35497.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -130,7 +50,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.03: Definitions
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.03: Definitions\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35740.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.03: Definitions\n\nMore: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35740.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35740.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -140,48 +60,8 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.05: Administrative Procedures
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.05: Administrative Procedures\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35742.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.05: Administrative Procedures\n\nMore: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35742.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35742.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-20-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20260715T183000
-DTEND;TZID=America/Los_Angeles:20260715T203000
-SUMMARY:Public Meeting: Planning Commission reviews rules for flood areas
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews rules for flood areas\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-07-15-media-33952.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-07-15-media-33952.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-25-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261007T183000
-DTEND;TZID=America/Los_Angeles:20261007T203000
-SUMMARY:Public Hearing: Planning Commission: CAO Public Hearing Draft - Clean Copy, 11/18/2026
-DESCRIPTION:Thurston County Planning Commission - Planning Commission: CAO Public Hearing Draft - Clean Copy, 11/18/2026\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-07-media-35332.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-07-media-35332.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-30-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261007T183000
-DTEND;TZID=America/Los_Angeles:20261007T203000
-SUMMARY:Public Meeting: Planning Commission reviews draft rules for wetlands and wildlife habitat
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews draft rules for wetlands and wildlife habitat\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-07-media-35332.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-07-media-35332.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-35-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission reviews critical area rules Chapter 24.35: Special Reports (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews critical area rules Chapter 24.35: Special Reports (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35499.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35499.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -190,48 +70,8 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission: CAO Chapter 24.50: Existing Nonconforming Uses, Structures and Lots
-DESCRIPTION:Thurston County Planning Commission - Planning Commission: CAO Chapter 24.50: Existing Nonconforming Uses, Structures and Lots\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35738.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Planning Commission - Planning Commission: CAO Chapter 24.50: Existing Nonconforming Uses, Structures and Lots\n\nMore: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35738.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35738.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-55-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission: CAO Chapter 24.55: Subdivision in Critical Areas (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission: CAO Chapter 24.55: Subdivision in Critical Areas (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35501.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35501.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-70-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission: CAO Chapter 24.70: Surety Agreements and Bonds (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission: CAO Chapter 24.70: Surety Agreements and Bonds (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35502.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35502.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcc-chapter-24-91-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission weighs critical area rules Chapter 24.91: changes (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs critical area rules Chapter 24.91: changes (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35503.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35503.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-tcd-rate-adjustment-ordinance-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261020T140000
-DTEND;TZID=America/Los_Angeles:20261020T153000
-SUMMARY:Public Hearing: County weighs new rates to fund Thurston Conservation District
-DESCRIPTION:Thurston County County Commissioners - County weighs new rates to fund Thurston Conservation District\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-20-6123bedc0c.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-20-6123bedc0c.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -240,7 +80,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261207T140000
 DTEND;TZID=America/Los_Angeles:20261207T153000
 SUMMARY:Public Hearing: County holds hearing on 2026-2027 Midterm: Revenue and Budget
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on 2026-2027 Midterm: Revenue and Budget\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-07-cbf0589422.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County holds hearing on 2026-2027 Midterm: Revenue and Budget\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-07-cbf0589422.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-07-cbf0589422.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -250,7 +90,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261215T140000
 DTEND;TZID=America/Los_Angeles:20261215T153000
 SUMMARY:Public Meeting: County weighs Board of County Commissioners Business Meeting
-DESCRIPTION:Thurston County County Commissioners - County weighs Board of County Commissioners Business Meeting\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-15-c2075d58fe.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County weighs Board of County Commissioners Business Meeting\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-15-c2075d58fe.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-15-c2075d58fe.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -260,28 +100,8 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261111T140000
 DTEND;TZID=America/Los_Angeles:20261111T153000
 SUMMARY:Public Meeting: County weighs County Closed in Observance of Veteran's Day
-DESCRIPTION:Thurston County County Commissioners - County weighs County Closed in Observance of Veteran's Day\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-11-6f29fae3a5.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County weighs County Closed in Observance of Veteran's Day\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-11-6f29fae3a5.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-11-6f29fae3a5.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-thurston-county-commissioner-working-lands-fa-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261005T140000
-DTEND;TZID=America/Los_Angeles:20261005T153000
-SUMMARY:Public Meeting: County Commissioners join Working Lands Farm Tour
-DESCRIPTION:Thurston County County Commissioners - County Commissioners join Working Lands Farm Tour\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-05-3db1478e76.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-05-3db1478e76.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-thurston-finance-committee-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261026T170000
-DTEND;TZID=America/Los_Angeles:20261026T190000
-SUMMARY:Public Meeting: Finance Committee weighs Finance Committee
-DESCRIPTION:Thurston County Finance Committee - Finance Committee weighs Finance Committee\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-26-a791eec249.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-26-a791eec249.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -290,7 +110,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261124T140000
 DTEND;TZID=America/Los_Angeles:20261124T153000
 SUMMARY:Public Hearing: County holds hearing on Housing and Urban DevelopmentProgram Year 2025 Consolidated...
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on Housing and Urban DevelopmentProgram Year 2025 Consolidated...\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-9cb3cc79bc.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County holds hearing on Housing and Urban DevelopmentProgram Year 2025 Consolidated...\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-9cb3cc79bc.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-9cb3cc79bc.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -300,7 +120,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission reviews Joint Codes
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews Joint Codes\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35744.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews Joint Codes\n\nMore: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35744.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35744.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -310,28 +130,8 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261104T183000
 DTEND;TZID=America/Los_Angeles:20261104T203000
 SUMMARY:Public Meeting: Planning Commission weighs Memorandum - Joint Codes
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs Memorandum - Joint Codes\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35831.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs Memorandum - Joint Codes\n\nMore: https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35831.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-11-04-media-35831.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-thurston-mud-bay-smap-briefing-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission reviews Mud Bay SMAP Briefing
-DESCRIPTION:Thurston County Planning Commission - Planning Commission reviews Mud Bay SMAP Briefing\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35496.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35496.html
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:ledger-thurston-mud-bay-smap-proposed-actions-draft-meeting@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261021T183000
-DTEND;TZID=America/Los_Angeles:20261021T203000
-SUMMARY:Public Meeting: Planning Commission weighs Mud Bay SMAP Proposed Actions (DRAFT)
-DESCRIPTION:Thurston County Planning Commission - Planning Commission weighs Mud Bay SMAP Proposed Actions (DRAFT)\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35495.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-pc-2026-10-21-media-35495.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -340,7 +140,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261124T140000
 DTEND;TZID=America/Los_Angeles:20261124T153000
 SUMMARY:Public Hearing: County holds hearing on PY25 Annual Action Plan Substantial Amendment
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on PY25 Annual Action Plan Substantial Amendment\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-595a025b45.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County holds hearing on PY25 Annual Action Plan Substantial Amendment\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-595a025b45.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-24-595a025b45.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -350,7 +150,7 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261201T140000
 DTEND;TZID=America/Los_Angeles:20261201T153000
 SUMMARY:Public Meeting: County weighs Special Meeting Notice: Reception for Retiring Elected Officials
-DESCRIPTION:Thurston County County Commissioners - County weighs Special Meeting Notice: Reception for Retiring Elected Officials\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-01-4fdd1f3bec.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County weighs Special Meeting Notice: Reception for Retiring Elected Officials\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-01-4fdd1f3bec.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-12-01-4fdd1f3bec.html
 STATUS:CONFIRMED
 END:VEVENT
@@ -360,18 +160,32 @@ DTSTAMP:20261224T135241Z
 DTSTART;TZID=America/Los_Angeles:20261116T140000
 DTEND;TZID=America/Los_Angeles:20261116T153000
 SUMMARY:Public Meeting: County weighs Special Meeting: Thurston County Legislative Luncheon
-DESCRIPTION:Thurston County County Commissioners - County weighs Special Meeting: Thurston County Legislative Luncheon\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-16-cf089e61c4.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
+DESCRIPTION:Thurston County Commissioners - County weighs Special Meeting: Thurston County Legislative Luncheon\n\nMore: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-16-cf089e61c4.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
 URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-11-16-cf089e61c4.html
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:ledger-yelm-rainier-tenino-trail-transfer-hearing@lorettas-ledger.local
-DTSTAMP:20261224T135241Z
-DTSTART;TZID=America/Los_Angeles:20261020T140000
-DTEND;TZID=America/Los_Angeles:20261020T153000
-SUMMARY:Public Hearing: County holds hearing on transferring part of Yelm-Rainier Tenino Trail
-DESCRIPTION:Thurston County County Commissioners - County holds hearing on transferring part of Yelm-Rainier Tenino Trail\n\nBrief: https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-20-bac13684ae.html\n\nStart time is the usual one for this body. Dates change; confirm on the official agenda.
-URL:https://lorettasledger.org/briefs/brief-thurston-bocc-2026-10-20-bac13684ae.html
+UID:ledger-brief-keep-the-county-site-visit-decision@lorettas-ledger.local
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/Los_Angeles:20270106T190000
+SUMMARY:Hearing: Keep the county site visit for small projects
+DESCRIPTION:Thurston County Planning Commission. https://lorettasledger.org/briefs/keep-the-county-site-visit.html
+LOCATION:Thurston County Atrium\, 3000 Pacific Ave SE\, Olympia
+URL:https://lorettasledger.org/briefs/keep-the-county-site-visit.html
 STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ledger-brief-keep-the-county-site-visit-comment@lorettas-ledger.local
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/Los_Angeles:20270106T120000
+SUMMARY:Comments due: Keep the county site visit for small projects
+DESCRIPTION:Thurston County Planning Commission. https://lorettasledger.org/briefs/keep-the-county-site-visit.html
+URL:https://lorettasledger.org/briefs/keep-the-county-site-visit.html
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Comments due tomorrow
+TRIGGER:-P1D
+END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -3,12 +3,16 @@ title: "Keep the county site visit for small projects"
 kind: brief
 jurisdiction: Thurston County
 body: Thurston County Planning Commission
-campaign: The small owner and the critical areas code
+campaign: Families and the critical areas rules
 matter: ["TCC Chapter 24.30", "TCC Chapter 24.25"]
 ask: "We ask the Planning Commission to keep the county's duty to visit the site before it makes a homeowner hire a consultant."
 decision_label: Hearing
 decision_date: 2027-01-06
+decision_time: "19:00"
+decision_time_text: "7 PM"
+decision_place: "Thurston County Atrium, 3000 Pacific Ave SE, Olympia"
 comment_deadline: 2027-01-06
+comment_time: "12:00"
 comment_deadline_text: "Noon on January 6, 2027"
 comment_url: https://www.surveymonkey.com/r/RZKD973
 status: open
