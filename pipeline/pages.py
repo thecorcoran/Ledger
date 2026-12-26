@@ -114,7 +114,8 @@ def brief(b: Dict[str, Any], body_html: str) -> str:
     """A hand-written brief, notice or comment letter."""
     facts = [f"<strong>{E(b['body'])}</strong>"]
     if b.get("decision_date"):
-        facts.append(f"{E(b.get('decision_label') or 'Decision')}: {E(day(b['decision_date']))}")
+        when = E(day(b["decision_date"])) + (f", {E(b['decision_time_text'])}" if b.get("decision_time_text") else "")
+        facts.append(f"{E(b.get('decision_label') or 'Decision')}: {when}" + (f", {E(b['decision_place'])}" if b.get("decision_place") else ""))
     if b.get("comment_deadline"):
         facts.append(f"Comments due: {E(b.get('comment_deadline_text') or day(b['comment_deadline']))}")
     ask = f'<div class="memo-box"><h2 class="section-label" style="margin-top:0">The Ask</h2><p style="font-size:18px">{E(b["ask"])}</p></div>' if b.get("ask") else ""
@@ -153,8 +154,8 @@ def home(briefs: List[Dict[str, Any]], upcoming: List[Dict[str, Any]], outcomes:
     also = "".join(f'<li>{E(KINDS[b["kind"]])}: <a href="briefs/{E(b["slug"])}.html">{E(b["title"])}</a></li>' for b in other[:3])
     up = "".join(f'<li><strong>{E(day(u["date"]))}</strong>, {E(u["body"])}: <a href="{E(u["href"])}">{E(u["title"])}</a></li>' for u in upcoming[:5])
     done = outcome_items(outcomes[:5])
-    return f"""<p style="font-size:17px">Loretta's Ledger follows what Olympia and Thurston County are deciding, and asks one question:
-    will this help families own a place and make something of it?</p>
+    return f"""<p style="font-size:17px">Loretta's Ledger follows what Olympia and Thurston County are deciding, and asks whether
+    each decision will help families own a place and make something of it. See <a href="principles.html">the five questions we ask</a>.</p>
     {lead}
     {f'<h2 class="section-label">Also New</h2><ul class="ledger-list">{also}</ul>' if also else ''}
     <h2 class="section-label">Coming Up</h2>{f'<ul class="ledger-list">{up}</ul>' if up else '<p>Nothing posted yet.</p>'}
@@ -183,3 +184,32 @@ def asks(briefs: List[Dict[str, Any]]) -> str:
 def redirect(to: str) -> str:
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Moved</title><meta http-equiv="refresh" content="0; url={E(to)}">'
             f'<link rel="canonical" href="{E(to)}"></head><body><p>This page has moved. <a href="{E(to)}">Go to the new page</a>.</p></body></html>')
+
+
+ROLES = {"mandate": "State law or rule requires it", "funding": "Funding", "guidance": "Guidance"}
+
+
+def _kind(act: Any) -> str:
+    return E(act["upstream_type"].replace("_", " ").capitalize())
+
+
+def actor(act: Any, rows: List[str]) -> str:
+    """One agency or law, with the items that name it."""
+    site = f'<p><a href="{E(act["home_url"])}" target="_blank" rel="noopener">Official site &rarr;</a></p>' if act["home_url"] else ""
+    table = f"""<h2 class="section-label">Items That Name It</h2>
+    <table class="ledger-table"><thead><tr><th>Date</th><th>Who Decides</th><th>Item</th><th>Role</th><th>Source</th></tr></thead><tbody>{''.join(rows)}</tbody></table>""" if rows else ""
+    return f"""<div class="ledger-meta"><a href="../actors.html">&larr; Who's in the Room</a> &bull; {_kind(act)}</div>
+    <h1 class="headline-title">{E(act['name'])}</h1>
+    <p>{E(act['notes'] or '')}</p>{site}{table}"""
+
+
+def actor_card(act: Any, count: int) -> str:
+    items = f" &bull; {count} item{'' if count == 1 else 's'}" if count else ""
+    return f"""<div class="ledger-entry"><div class="ledger-meta">{_kind(act)}{items}</div>
+    <h3 style="margin: 0 0 6px 0;"><a href="actors/{E(act['id'])}.html">{E(act['name'])}</a></h3><p>{E(act['notes'] or '')}</p></div>"""
+
+
+def actors(cards: List[str]) -> str:
+    return f"""<h1 class="headline-title">Who's in the Room</h1>
+    <p>State agencies and laws that shape what Olympia and Thurston County can decide. This page does not yet show who took part in each item.</p>
+    {''.join(cards) or '<p>None listed yet.</p>'}"""

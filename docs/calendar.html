@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meeting &amp; Hearing Calendar Feeds — Loretta's Ledger</title>
+    <title>Calendar — Loretta's Ledger</title>
     <meta property="og:site_name" content="Loretta's Ledger">
-    <meta property="og:title" content="Meeting &amp; Hearing Calendar Feeds — Loretta's Ledger">
+    <meta property="og:title" content="Calendar — Loretta's Ledger">
     <meta property="og:description" content="What Olympia and Thurston County are deciding, and what it means for families.">
     <meta property="og:type" content="website">
     <meta name="description" content="What Olympia and Thurston County are deciding, and what it means for families.">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Meeting &amp; Hearing Calendar Feeds — Loretta's Ledger">
+    <meta name="twitter:title" content="Calendar — Loretta's Ledger">
     <meta name="twitter:description" content="What Olympia and Thurston County are deciding, and what it means for families.">
     <link rel="icon" href="images/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="images/icon-180.png">
@@ -436,7 +436,7 @@
         <div class="masthead-inner">
             <div class="top-row">
                 <span>Olympia &amp; Thurston County</span>
-                <span class="meta-date">Vol. I &bull; Updated Dec 24, 2026</span>
+                <span class="meta-date">Vol. I &bull; Updated Dec 25, 2026</span>
             </div>
             <a href="index.html" tabindex="-1" aria-hidden="true"><img src="images/logo-loretta.svg" alt="" width="112" height="112" style="display:block;margin:18px auto 0"></a>
             <div class="masthead-title">
@@ -456,37 +456,29 @@
     <div class="container">
         
     <div class="ledger-meta" style="margin-bottom: 12px;">
-        <a href="index.html">&larr; Home</a> &bull; Community Calendar &bull; Updated Dec 24, 2026
+        <a href="index.html">&larr; Home</a> &bull; Updated Dec 25, 2026
     </div>
 
-    <h1 class="headline-title">Meeting &amp; Hearing Calendar Feeds</h1>
-    
-    <p style="font-size: 17px; line-height: 1.5; color: var(--ink); margin-bottom: 20px;">
-        Track local public hearings, formal votes, and comment deadlines in your personal calendar. Loretta's Ledger publishes static, standards-compliant iCalendar (<code style="font-size: 15px;">.ics</code>) feeds according to RFC 5545 with <code style="font-size: 15px;">America/Los_Angeles</code> time zones.
-    </p>
+    <h1 class="headline-title">Calendar</h1>
+    <p>Put local hearings and comment deadlines on your own calendar. New dates show up there when we add them.</p>
 
     
     <div class="calendar-picker-widget" style="background: #ffffff; border: 1px solid var(--rule); border-left: 4px solid var(--oxblood); padding: 20px 22px; margin: 24px 0;">
-        <div class="ledger-meta" style="margin-bottom: 6px;">Calendar Feeds (.ics)</div>
-        <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: 700; color: var(--ink);">Subscribe to Hearing &amp; Meeting Calendars</h3>
+                <h3 style="margin: 0 0 10px 0; font-size: 18px; font-weight: 700; color: var(--ink);">Subscribe</h3>
         
-        <p style="margin: 0 0 16px 0; font-size: 14px; color: var(--ink-muted); line-height: 1.5;">
-            These calendar feeds update automatically whenever a new edition of Loretta's Ledger is published. Event dates and comment deadlines come strictly from official agenda packets and hearing notices; if a deadline is not documented, please confirm on the official agenda.
-        </p>
 
         <div style="margin-bottom: 16px;">
-            <label for="cal-feed-select" style="font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px;">Select Jurisdiction or Feed:</label>
+            <label for="cal-feed-select" style="font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px;">Choose a calendar:</label>
             <select id="cal-feed-select" onchange="updateCalendarFeedWidget()" style="font-family: var(--font-serif); font-size: 14px; padding: 6px 10px; border: 1px solid var(--rule-dark); background: var(--bg); max-width: 100%;">
-                <option value="all">Everything (All Matters, Hearings, Deadlines)</option>
-                <option value="thurston">Thurston County (Board of Health, BOCC, Planning Commission)</option>
-                <option value="olympia">City of Olympia (City Council, Planning Commission, Committees)</option>
-                <option value="test-cases">Test Cases Only</option>
+                <option value="all">Everything</option>
+                <option value="thurston">Thurston County</option>
+                <option value="olympia">City of Olympia</option>
             </select>
         </div>
 
         <div id="cal-feed-details" style="background: #faf7f0; border: 1px solid var(--rule); padding: 16px 18px; margin-bottom: 12px;">
-            <div id="cal-feed-title" style="font-weight: 700; font-size: 15px; margin-bottom: 4px; color: var(--ink);">Loretta's Ledger — Everything</div>
-            <div id="cal-feed-desc" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;">All public hearings, votes, and documented comment deadlines across Thurston County and the City of Olympia.</div>
+            <div id="cal-feed-title" style="font-weight: 700; font-size: 15px; margin-bottom: 4px; color: var(--ink);">Everything</div>
+            <div id="cal-feed-desc" style="font-size: 13px; color: var(--ink-muted); margin-bottom: 14px;">Hearings, meetings and comment deadlines for Olympia and Thurston County.</div>
             
             <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                 <a id="cal-webcal-link" href="webcal://lorettasledger.org/calendars/all.ics" class="btn-brief" style="font-size: 12px; padding: 6px 12px;">Subscribe in Calendar</a>
@@ -499,24 +491,19 @@
     <script>
     var CAL_FEEDS = {
         "all": {
-            "title": "Loretta's Ledger — Everything",
-            "desc": "All public hearings, votes, and documented comment deadlines across Thurston County and the City of Olympia.",
+            "title": "Everything",
+            "desc": "Hearings, meetings and comment deadlines for Olympia and Thurston County.",
             "slug": "all"
         },
         "thurston": {
-            "title": "Loretta's Ledger — Thurston County",
+            "title": "Thurston County",
             "desc": "Public hearings and deadlines for Thurston County Board of Health, Board of County Commissioners, and Planning Commission.",
             "slug": "thurston"
         },
         "olympia": {
-            "title": "Loretta's Ledger — City of Olympia",
+            "title": "City of Olympia",
             "desc": "Public hearings and deadlines for Olympia City Council, Planning Commission, and advisory committees.",
             "slug": "olympia"
-        },
-        "test-cases": {
-            "title": "Loretta's Ledger — Test Cases",
-            "desc": "Tracked policy matters designated as test cases for reader verification and public interest.",
-            "slug": "test-cases"
         }
     };
 
@@ -541,13 +528,12 @@
     </script>
     
 
-    <h2 class="section-label">Feed Standards &amp; Inclusions</h2>
-    <div style="font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
-        <p><strong>What is included:</strong> Feeds include only briefed matters, scheduled public hearings, and documented written comment deadlines. Routine procedural agenda lines are filtered out so your calendar remains uncluttered.</p>
-        <p><strong>Deadline Reminders:</strong> Comment deadline entries feature an automatic 1-day advance notification reminder (<code style="font-size: 13px;">VALARM</code>).</p>
-        <p><strong>Stable Event IDs:</strong> Each policy matter has a permanent UID. If a meeting time changes or a matter is postponed, your calendar app updates the existing event rather than creating a duplicate.</p>
-        <p><strong>Strict Verification:</strong> All dates and deadlines are taken strictly from published agenda packets and hearing notices. If a deadline is not documented, we do not guess; please confirm on the official agenda.</p>
-    </div>
+    <h2 class="section-label">Good to Know</h2>
+    <ul class="ledger-list">
+        <li><strong>What's on it:</strong> hearings, meetings on items we follow, and written comment deadlines.</li>
+        <li><strong>Reminders:</strong> comment deadlines remind you the day before.</li>
+        <li><strong>Changes:</strong> dates come from official notices, and they can change. Check the official agenda before you go.</li>
+    </ul>
 
     <h2 class="section-label">How to Subscribe</h2>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px;">
@@ -585,7 +571,7 @@
     </div>
     <footer class="broadsheet-footer">
         <img src="images/thurston-county.svg" alt="Outline of Thurston County, with a dot at Olympia" width="150" height="99" style="display:block;margin:0 auto 16px">
-        Loretta's Ledger &bull; Documented Public Record for Thurston County and City of Olympia &bull; Facts cited. Opinion labeled. &bull; <a href="how-to-take-part.html">How to Take Part</a> &bull; <a href="principles.html">Principles</a> &bull; <a href="actors.html">Who's in the Room</a> &bull; <a href="calendar.html">Calendar</a> &bull; <a href="glossary.html">Glossary</a> &bull; <a href="reading/">Further Reading</a>
+        Loretta's Ledger &bull; Olympia &amp; Thurston County &bull; Facts cited. Opinion labeled. &bull; <a href="how-to-take-part.html">How to Take Part</a> &bull; <a href="principles.html">Principles</a> &bull; <a href="actors.html">Who's in the Room</a> &bull; <a href="calendar.html">Calendar</a> &bull; <a href="glossary.html">Glossary</a> &bull; <a href="reading/">Further Reading</a>
     </footer>
     <script>
     function getBriefShareUrl(btn) {

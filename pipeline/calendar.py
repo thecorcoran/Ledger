@@ -280,6 +280,45 @@ def generate_ics_content(
     return "\r\n".join(lines)
 
 
+def add_briefs(cal_dir: Path, written: List[Dict[str, Any]], since: str) -> None:
+    """Puts our own hearings and comment deadlines on the calendars, and takes off meetings from before `since`."""
+    start = since.replace("-", "")
+    for name, place in (("all.ics", ""), ("thurston.ics", "thurston"), ("olympia.ics", "olympia")):
+        path = cal_dir / name
+        if not path.exists():
+            continue
+        with open(path, encoding="utf-8", newline="") as f:
+            text = f.read().replace("\r\n", "\n")
+        blocks = re.findall(r"BEGIN:VEVENT\n.*?END:VEVENT\n", text, re.S)
+        keep = [b for b in blocks if "UID:ledger-brief-" not in b and re.search(r"DTSTART[^:]*:(\d{8})", b)[1] >= start]
+        for b in written:
+            if place not in str(b.get("jurisdiction") or "").lower():
+                continue
+            url = f"{site_url()}/briefs/{b['slug']}.html"
+            stamp = str(b["updated"]).replace("-", "") + "T120000Z"
+            for kind, label, day, clock in (
+                ("decision", b.get("decision_label") or "Decision", b.get("decision_date"), b.get("decision_time")),
+                ("comment", "Comments due", b.get("comment_deadline"), b.get("comment_time")),
+            ):
+                if not day:
+                    continue
+                d, t = str(day).replace("-", ""), str(clock or "").replace(":", "")
+                when = f"DTSTART;TZID=America/Los_Angeles:{d}T{t}00\n" if t else f"DTSTART;VALUE=DATE:{d}\n"
+                where = f"LOCATION:{ics_text(b['decision_place'])}\n" if kind == "decision" and b.get("decision_place") else ""
+                alarm = "BEGIN:VALARM\nACTION:DISPLAY\nDESCRIPTION:Comments due tomorrow\nTRIGGER:-P1D\nEND:VALARM\n" if kind == "comment" else ""
+                keep.append(
+                    f"BEGIN:VEVENT\nUID:ledger-brief-{b['slug']}-{kind}@lorettas-ledger.local\nDTSTAMP:{stamp}\n{when}"
+                    f"SUMMARY:{ics_text(label + ': ' + b['title'])}\nDESCRIPTION:{ics_text(b['body'] + '. ' + url)}\n{where}URL:{url}\nSTATUS:CONFIRMED\n{alarm}END:VEVENT\n")
+        head = text[:text.index("END:VTIMEZONE\n") + len("END:VTIMEZONE\n")]
+        new = (head + "".join(keep) + "END:VCALENDAR\n").replace("County County Commissioners", "County Commissioners").replace("\\n\\nBrief: ", "\\n\\nMore: ")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(new.replace("\n", "\r\n"))
+
+
+def ics_text(value: str) -> str:
+    return re.sub(r"([\\\\;,])", r"\\\1", str(value)).replace("\n", " ")
+
+
 def build_and_export_calendars(
     conn: sqlite3.Connection,
     target_dirs: List[Path],

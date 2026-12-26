@@ -1,0 +1,24 @@
+# Plain titles for The Record, and the next meeting when the agenda list doesn't have it.
+# The key is the item's official title exactly as the page shows it (up to the first bullet).
+"2026-2027 Midterm: Revenue and Budget":
+  title: "County hearing: midterm changes to the 2026-2027 budget"
+"CAO Wetlands and FWHCAs":
+  title: "Critical areas rules: the full hearing draft"
+  next: "2027-01-06"
+"PY25 Annual Action Plan Substantial Amendment":
+  title: "County hearing: changing the 2025 plan for federal housing money"
+"Housing and Urban DevelopmentProgram Year 2025 Consolidated Annual Performance andEvaluation Report":
+  title: "County hearing: yearly report on federal housing money"
+"2026 Gardner Revocable Living Trust, McKown, and Baldwin Open Space Tax Program Applications":
+  title: "County reviews three applications for the open space tax program"
+"Grand Mound 193rd Land Use Amendment & Rezone":
+  title: "Grand Mound: a land use and zoning change at 193rd"
+"CAO Chapter 24.50: Existing Nonconforming Uses, Structures and Lots":
+  title: "Critical areas rules: existing homes and lots that don't fit the new rules"
+  next: "2027-01-06"
+"CAO Chapter 24.03: Definitions":
+  title: "Critical areas rules: definitions"
+  next: "2027-01-06"
+"CAO Chapter 24.05: Administrative Procedures":
+  title: "Critical areas rules: how the county reviews a project"
+  next: "2027-01-06"
