@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let neighbors open a very small shop — Loretta's Ledger</title>
+    <meta property="og:site_name" content="Loretta's Ledger">
+    <meta property="og:title" content="Let neighbors open a very small shop — Loretta's Ledger">
+    <meta property="og:description" content="We ask the Olympia Planning Commission to let the smallest owner-run shops open without a special permit, as long as they meet clear rules.">
+    <meta property="og:type" content="article">
+    <meta name="description" content="We ask the Olympia Planning Commission to let the smallest owner-run shops open without a special permit, as long as they meet clear rules.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Let neighbors open a very small shop — Loretta's Ledger">
+    <meta name="twitter:description" content="We ask the Olympia Planning Commission to let the smallest owner-run shops open without a special permit, as long as they meet clear rules.">
+    <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../images/icon-180.png">
+    <style>
+        :root {
+            --bg: #fcfaf5;
+            --surface: #ffffff;
+            --ink: #1c1a17;
+            --ink-muted: #575249;
+            --ink-faint: #807a70;
+            --rule: #ded8cb;
+            --rule-dark: #2c2824;
+            --oxblood: #7b2a26;
+            --oxblood-tint: #f5ebea;
+            --font-serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", Palatino, Georgia, serif;
+            --font-mono: "SF Mono", "Consolas", "Liberation Mono", Courier, monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-serif);
+            background-color: var(--bg);
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            line-height: 1.55;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header.broadsheet-masthead {
+            background: var(--bg);
+            border-bottom: 2px solid var(--rule-dark);
+            padding: 24px 20px 14px 20px;
+        }
+
+        .masthead-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--rule);
+            padding-bottom: 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+        }
+
+        .top-row span.meta-date {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .masthead-title {
+            text-align: center;
+            margin: 18px 0 6px 0;
+        }
+
+        .masthead-title a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+        }
+
+        .masthead-subtitle {
+            text-align: center;
+            font-size: 14px;
+            font-style: italic;
+            color: var(--ink-muted);
+            margin: 0 0 16px 0;
+        }
+
+        nav.ledger-nav {
+            border-top: 1px solid var(--rule-dark);
+            border-bottom: 1px solid var(--rule-dark);
+            padding: 8px 0;
+            text-align: center;
+        }
+
+        nav.ledger-nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 0 16px;
+            padding: 4px 2px;
+            font-weight: 600;
+        }
+
+        nav.ledger-nav a:hover, nav.ledger-nav a.active {
+            color: var(--oxblood);
+            border-bottom: 2px solid var(--oxblood);
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 32px 20px 70px 20px;
+        }
+
+        h1.headline-title {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 0 0 16px 0;
+            color: var(--ink);
+            border-bottom: 2px solid var(--rule-dark);
+            padding-bottom: 10px;
+        }
+
+        h2.section-label {
+            font-size: 17px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--oxblood);
+            border-bottom: 1px solid var(--rule);
+            padding-bottom: 4px;
+            margin: 32px 0 14px 0;
+        }
+
+        h3.subsection-label {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 20px 0 8px 0;
+            color: var(--ink);
+        }
+
+        p {
+            margin: 0 0 14px 0;
+        }
+
+        a {
+            color: var(--oxblood);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .btn-brief {
+            display: inline-block;
+            background: var(--oxblood);
+            color: #ffffff !important;
+            text-decoration: none !important;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border: 1px solid var(--oxblood);
+            transition: background 0.15s ease;
+        }
+
+        .btn-brief:hover {
+            background: #521a17;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--oxblood) !important;
+            text-decoration: none !important;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border: 1px solid var(--oxblood);
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--oxblood-tint);
+        }
+
+        button.btn-brief, button.btn-secondary {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .share-box {
+            background: #ffffff;
+            border: 1px solid var(--rule);
+            border-left: 4px solid var(--oxblood);
+        }
+
+        .share-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .share-post-preview summary {
+            outline: none;
+            user-select: none;
+        }
+
+        .share-post-preview summary:hover {
+            color: var(--oxblood);
+        }
+
+        .share-bottom-box {
+            background: #fdfbf7;
+            border: 1px solid var(--rule);
+            border-left: 4px solid var(--oxblood);
+            padding: 16px 20px;
+            margin-top: 28px;
+            margin-bottom: 24px;
+        }
+
+        .attention-card {
+            background: var(--surface);
+            border: 1px solid var(--rule);
+            border-left: 4px solid var(--oxblood);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .attention-card-main {
+            flex: 1;
+        }
+
+        .attention-card-action {
+            flex-shrink: 0;
+            padding-top: 4px;
+        }
+
+        details.calendar-group {
+            border-bottom: 1px solid var(--rule);
+            padding: 10px 0;
+        }
+
+        details.calendar-group summary {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--ink);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        details.calendar-group summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.calendar-group summary::after {
+            content: "+ Show items";
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--oxblood);
+            font-weight: 600;
+        }
+
+        details.calendar-group[open] summary::after {
+            content: "− Hide items";
+        }
+
+        /* Ledger table styles */
+        table.ledger-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin: 20px 0 32px 0;
+            border-top: 2px solid var(--rule-dark);
+            border-bottom: 2px solid var(--rule-dark);
+        }
+
+        table.ledger-table th {
+            text-align: left;
+            padding: 9px 12px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            background: #f4eee2;
+            border-bottom: 1px solid var(--rule-dark);
+            color: var(--ink);
+        }
+
+        table.ledger-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--rule);
+            vertical-align: top;
+            font-variant-numeric: tabular-nums;
+        }
+
+        table.ledger-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Ruled boxes and entries */
+        .ledger-entry {
+            border-bottom: 1px solid var(--rule);
+            padding: 16px 0;
+        }
+
+        .ledger-entry:first-child {
+            padding-top: 0;
+        }
+
+        .ledger-meta {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-faint);
+            margin-bottom: 5px;
+        }
+
+        .tag-oxblood {
+            color: var(--oxblood);
+            font-weight: 700;
+        }
+
+        .tag-testcase {
+            background: var(--oxblood-tint);
+            color: var(--oxblood);
+            border: 1px solid var(--oxblood);
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-right: 6px;
+            display: inline-block;
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border: 1px solid var(--rule-dark);
+            background: #f4eee2;
+            color: var(--ink);
+        }
+
+        .status-badge.ready {
+            background: var(--oxblood-tint);
+            border-color: var(--oxblood);
+            color: var(--oxblood);
+        }
+
+        .timeline-block {
+            border-left: 2px solid var(--oxblood);
+            padding-left: 18px;
+            margin: 16px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 14px;
+        }
+
+        .memo-box {
+            background: #fff;
+            border: 1px solid var(--rule);
+            border-left: 4px solid var(--oxblood);
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+
+        ul.ledger-list {
+            margin: 8px 0 16px 20px;
+            padding: 0;
+        }
+
+        ul.ledger-list li {
+            margin-bottom: 6px;
+        }
+
+        .spacer { height: 10px; }
+
+        footer.broadsheet-footer {
+            border-top: 2px solid var(--rule-dark);
+            padding: 26px 20px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--ink-muted);
+            background: var(--bg);
+        }
+
+        @media (max-width: 768px) {
+            .top-row { flex-direction: column; gap: 4px; }
+            nav.ledger-nav a { display: inline-block; margin: 4px 8px; font-size: 13px; }
+            .masthead-title a { font-size: 28px; }
+            .attention-card { flex-direction: column; gap: 12px; }
+            table.ledger-table { display: block; overflow-x: auto; }
+            #briefs-table thead, #briefs-table td:nth-child(4) { display: none; }
+            #briefs-table, #briefs-table tbody { display: block; }
+            #briefs-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+            #briefs-table td { display: block; border: 0; padding: 2px 0; }
+            #briefs-table td:nth-child(5)::before { content: "Next meeting: "; }
+        }
+
+        @media print {
+            body { background: #fff; color: #000; font-size: 11pt; }
+            header.broadsheet-masthead, footer.broadsheet-footer, nav.ledger-nav { display: none; }
+            .share-box, .share-bottom-box { display: none !important; }
+            .container { max-width: 100%; padding: 0; }
+            a { text-decoration: none; color: #000; }
+            .memo-box { border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+    <header class="broadsheet-masthead">
+        <div class="masthead-inner">
+            <div class="top-row">
+                <span>Olympia &amp; Thurston County</span>
+                <span class="meta-date">Vol. I &bull; Updated Dec 25, 2026</span>
+            </div>
+            <a href="../index.html" tabindex="-1" aria-hidden="true"><img src="../images/logo-loretta.svg" alt="" width="112" height="112" style="display:block;margin:18px auto 0"></a>
+            <div class="masthead-title">
+                <a href="../index.html">Loretta's Ledger</a>
+            </div>
+            <div class="masthead-subtitle">
+                Local policy for what affects families
+            </div>
+            <nav class="ledger-nav">
+                <a href="../index.html" class="">This Week</a>
+                <a href="../briefs.html" class="active">The Record</a>
+                <a href="../asks.html" class="">Our Asks</a>
+                <a href="../about.html" class="">About</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <div class="ledger-meta"><a href="../briefs.html">&larr; The Record</a> &bull; Brief &bull; Updated Dec 25, 2026</div>
+    <h1 class="headline-title">Let neighbors open a very small shop</h1>
+    <p><strong>Olympia Planning Commission</strong> &bull; Hearing: Expected in early 2027. No date is posted yet.</p><div class="memo-box"><h2 class="section-label" style="margin-top:0">The Ask</h2><p style="font-size:18px">We ask the Olympia Planning Commission to let the smallest owner-run shops open without a special permit, as long as they meet clear rules.</p></div><p>Olympia is writing rules to let small shops open in residential neighborhoods: bakeries, cafes, small stores, repair shops, studios and workshops. This is good work, and the city should finish it. We ask for one change, so that the smallest shops can afford to open.</p>
+<div class="spacer"></div>
+<h2 class="section-label">What is changing</h2>
+<div class="spacer"></div>
+<table class="ledger-table">
+<thead><tr>
+<th></th>
+<th>Today</th>
+<th>Draft</th>
+</tr></thead><tbody>
+<tr>
+<td>Shops in most residential zones</td>
+<td>Not allowed, apart from businesses run inside a home</td>
+<td>Allowed with an administrative conditional use permit</td>
+</tr>
+<tr>
+<td>Size</td>
+<td></td>
+<td>Up to 3,000 square feet, or 1,500 for restaurants, stores and personal services</td>
+</tr>
+<tr>
+<td>Hours</td>
+<td></td>
+<td>7 a.m. to 10 p.m.</td>
+</tr>
+<tr>
+<td>Not allowed</td>
+<td></td>
+<td>Drive-throughs and bars</td>
+</tr>
+</tbody></table>
+<div class="spacer"></div>
+<h2 class="section-label">Who pays</h2>
+<div class="spacer"></div>
+<p>Every shop would need the same special permit, whether it is a 300 square foot bakery counter or a 3,000 square foot studio. The city&#x27;s 2026 fee for that permit is $1,050.99. If a project also needs a land use review, the smallest one is another $3,152.98, even with no new building. A larger business can absorb that. A family trying out a first shop may not.</p>
+<div class="spacer"></div>
+<h2 class="section-label">State rule or local choice</h2>
+<div class="spacer"></div>
+<p>This is the city&#x27;s own choice. The city&#x27;s page says state bills on neighborhood shops were proposed but did not pass. Olympia&#x27;s Comprehensive Plan calls for these permits only &quot;until design standards are developed.&quot; The draft already sets limits on size, hours, noise, lighting and parking, so the city is most of the way there.</p>
+<div class="spacer"></div>
+<h2 class="section-label">Weighing the common good</h2>
+<div class="spacer"></div>
+<ul class="ledger-list">
+<li><strong>Neighbors.</strong> People who live nearby deserve quiet, safe streets and a way to object. A special permit lets the city look at each case.</li>
+<li><strong>Homes.</strong> Olympia needs housing. A shop should not push a family out of a house.</li>
+<li><strong>Families starting out.</strong> A small shop is one of the few businesses a household can own and run itself.</li>
+<li><strong>The neighborhood.</strong> In the city&#x27;s survey, people wanted places they can walk to, and independent shops over chains.</li>
+</ul>
+<div class="spacer"></div>
+<p>We think clear rules can protect all four. When the owner lives on the property, the home stays a home, and the person making the noise is also the neighbor. Larger shops, and shops whose owners live elsewhere, should still need the permit.</p>
+<div class="spacer"></div>
+<h2 class="section-label">Suggested wording</h2>
+<div class="spacer"></div>
+<blockquote class="ledger-quote">A neighborhood scale commercial use of 1,000 square feet or less, operated by a person who lives on the property, is a permitted use if it meets the standards in this section.</blockquote>
+<div class="spacer"></div>
+<p>We also ask the city to:</p>
+<div class="spacer"></div>
+<ul class="ledger-list">
+<li><strong>Finish the design standards</strong> the Comprehensive Plan calls for.</li>
+<li><strong>Publish the full cost and time</strong> to open a shop under the draft, including every review.</li>
+<li><strong>Report back after two years</strong> on how many shops opened, how many were run by local owners, and what complaints came in.</li>
+</ul>
+<div class="spacer"></div>
+<h2 class="section-label">What the draft gets right</h2>
+<div class="spacer"></div>
+<p>It opens neighborhoods to small business again. It keeps out drive-throughs. It limits parking to five spaces, so yards don&#x27;t turn into parking lots. It also came from asking people first: 181 people answered the city&#x27;s survey.</p><p><a class="btn-brief" href="mailto:dginther@ci.olympia.wa.us?subject=Neighborhood%20Scale%20Commercial%20Amendments" target="_blank" rel="noopener">Send your comment &rarr;</a></p>
+    <h2 class="section-label">Sources</h2><ul class="ledger-list"><li><a href="https://engage.olympiawa.gov/34124/widgets/121261/documents/86832" target="_blank" rel="noopener">First draft of the rules, October 8, 2026</a>: pages 1 to 4 and 7</li><li><a href="https://engage.olympiawa.gov/34124/widgets/121261/documents/86833" target="_blank" rel="noopener">The same draft with staff notes</a></li><li><a href="https://engage.olympiawa.gov/34124/widgets/121261/documents/86265" target="_blank" rel="noopener">City survey results, September 2026</a>: pages 1 to 5</li><li><a href="https://engage.olympiawa.gov/34124/widgets/121261/documents/85411" target="_blank" rel="noopener">Comprehensive Plan policies on neighborhood shops</a>: policy PL24.6</li><li><a href="https://www.codepublishing.com/WA/Olympia/html/Olympia04/Olympia0440.html" target="_blank" rel="noopener">City fees for land use permits, 2026</a></li><li><a href="https://engage.olympiawa.gov/small-scale-commercial-uses-in-residential-neighborhoods" target="_blank" rel="noopener">City project page and schedule</a></li></ul>
+    
+    <p style="color:var(--ink-muted)">Found a mistake? <a href="mailto:thecorcoran@gmail.com?subject=Correction">Tell us</a> and we will fix it here.</p>
+    </div>
+    <footer class="broadsheet-footer">
+        <img src="../images/thurston-county.svg" alt="Outline of Thurston County, with a dot at Olympia" width="150" height="99" style="display:block;margin:0 auto 16px">
+        Loretta's Ledger &bull; Olympia &amp; Thurston County &bull; Facts cited. Opinion labeled. &bull; <a href="../how-to-take-part.html">How to Take Part</a> &bull; <a href="../principles.html">Principles</a> &bull; <a href="../actors.html">Who's in the Room</a> &bull; <a href="../calendar.html">Calendar</a> &bull; <a href="../glossary.html">Glossary</a> &bull; <a href="../reading/">Further Reading</a>
+    </footer>
+    <script>
+    function getBriefShareUrl(btn) {
+        if (btn && btn.getAttribute("data-url")) {
+            var u = btn.getAttribute("data-url");
+            if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+                if (window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+                    return window.location.href.split("#")[0].split("?")[0];
+                }
+            }
+            return u;
+        }
+        return window.location.href.split("#")[0].split("?")[0];
+    }
+
+    function copyBriefLink(btn) {
+        var url = getBriefShareUrl(btn);
+        navigator.clipboard.writeText(url).then(function() {
+            var old = btn.innerHTML;
+            btn.innerHTML = "✓ Copied Link!";
+            setTimeout(function() { btn.innerHTML = old; }, 2200);
+        }).catch(function() {
+            prompt("Copy brief link:", url);
+        });
+    }
+
+    function copyBriefPost(btn) {
+        var pre = document.getElementById("share-post-content");
+        var txt = pre ? pre.innerText : "";
+        if (!txt && btn && btn.getAttribute("data-url")) {
+            txt = getBriefShareUrl(btn);
+        }
+        navigator.clipboard.writeText(txt).then(function() {
+            var old = btn.innerHTML;
+            btn.innerHTML = "✓ Copied Post!";
+            setTimeout(function() { btn.innerHTML = old; }, 2200);
+        }).catch(function() {
+            prompt("Copy post text:", txt);
+        });
+    }
+
+    function nativeShareBrief(btn) {
+        if (navigator.share) {
+            var url = getBriefShareUrl(btn);
+            var title = document.title ? document.title.replace(" — Loretta's Ledger", "") : "Policy Brief";
+            navigator.share({
+                title: title,
+                text: title + " — Loretta's Ledger",
+                url: url
+            }).catch(function(e) {});
+        }
+    }
+
+    function copyContactAddress(btn, addr) {
+        navigator.clipboard.writeText(addr).then(function() {
+            var old = btn.innerHTML;
+            btn.innerHTML = "✓ Copied Address!";
+            setTimeout(function() { btn.innerHTML = old; }, 2200);
+        }).catch(function() {
+            prompt("Copy address:", addr);
+        });
+    }
+
+    function copyDraftText(btn) {
+        var draft = btn.getAttribute("data-draft") || "";
+        navigator.clipboard.writeText(draft).then(function() {
+            var old = btn.innerHTML;
+            btn.innerHTML = "✓ Copied Draft!";
+            setTimeout(function() { btn.innerHTML = old; }, 2200);
+        }).catch(function() {
+            prompt("Copy draft text:", draft);
+        });
+    }
+
+    function copyCalendarLink(btn) {
+        var url = btn.getAttribute("data-url") || "";
+        navigator.clipboard.writeText(url).then(function() {
+            var old = btn.innerHTML;
+            btn.innerHTML = "✓ Copied Calendar Link!";
+            setTimeout(function() { btn.innerHTML = old; }, 2200);
+        }).catch(function() {
+            prompt("Copy calendar link:", url);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        if (navigator.share) {
+            var nativeBtns = document.querySelectorAll(".btn-share-native");
+            nativeBtns.forEach(function(b) { b.style.display = "inline-block"; });
+        }
+    });
+    </script>
+</body>
+</html>

@@ -10,7 +10,7 @@ decision_note: "Expected in early 2027. No date is posted yet."
 comment_url: "mailto:dginther@ci.olympia.wa.us?subject=Neighborhood%20Scale%20Commercial%20Amendments"
 status: open
 updated: 2026-12-25
-approved: false
+approved: true
 sources:
   - label: "First draft of the rules, October 8, 2026"
     url: https://engage.olympiawa.gov/34124/widgets/121261/documents/86832
