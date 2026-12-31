@@ -28,7 +28,7 @@ The Ledger is named for my grandmother, Loretta Corcoran, who ran Loretta's Cafe
 
 The café lost its home on Capitol Way to make room for the Olympia Center. My aunt reopened it on Fourth Avenue in 1985, and it closed for good in 1991 ([read its story](https://www.thurstontalk.com/2026/12/02/remembering-lorettas-cafe-a-downton-olympia-landmark/)). The Center has been a great benefit to the community. It also took the place of something that was part of the city. The Ledger tries to keep both in view.
 
-![A woman in a white uniform serves a row of men in work clothes and hats drinking coffee at a long lunch counter](images/lorettas-cafe-lunch-counter-1959.jpg "The lunch counter at Loretta's Cafe, June 1959. Olympia Police Department History Files, [Washington State Archives](https://www.sos.wa.gov/archives).")
+![A smiling woman in a white uniform pours coffee behind the counter while a man in a denim jacket and hat eats, with a lunch pail and newspaper in front of him](images/lorettas-cafe-pouring-coffee.jpg "Pouring coffee at Loretta's Cafe. Olympia Police Department History Files, [Washington State Archives](https://www.sos.wa.gov/archives).")
 
 ## What we promise
 
