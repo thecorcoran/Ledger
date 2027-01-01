@@ -15,7 +15,7 @@ comment_url: https://www.surveymonkey.com/r/QZGMBH9
 status: open
 result: ""
 updated: 2027-01-01
-approved: false
+approved: true
 sources:
   - label: "County draft ordinance, November 4, 2026"
     url: https://www.thurstoncountywa.gov/media/35832
