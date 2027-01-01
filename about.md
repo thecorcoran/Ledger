@@ -39,7 +39,7 @@ The café lost its home on Capitol Way to make room for the Olympia Center. My a
 
 ## How it's made
 
-Software collects public agendas and documents. Some briefs are drafted with help from an AI, Claude. A person checks each one against its sources and approves it before it is published. The [code is open](https://github.com/thecorcoran/Ledger).
+Software collects public agendas and documents. Some pages are drafted with help from an AI, Claude. A person checks each one against its sources and approves it before it is published. The [code is open](https://github.com/thecorcoran/Ledger).
 
 The Ledger is written by Jon, who lives in Thurston County in the house his mother grew up in. He is not a lawyer, a planner or a reporter, and he does not own a business. He has no financial ties to the matters the Ledger covers.
 
