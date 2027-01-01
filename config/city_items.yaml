@@ -1,4 +1,5 @@
-# Items a person adds by hand, mostly Olympia's, because the city's agenda service often blocks us.
+# Items a person adds by hand: Olympia's, because the city's agenda service often blocks us, and county projects
+# whose hearing is not on an agenda yet.
 # last_date: the last meeting we can confirm. next_date: only if a date is posted. next: plain words if not.
 # Take an item out when it is finished, and record the result in config/outcomes.yaml.
 items:
@@ -56,3 +57,12 @@ items:
   last_date: "2026-07-21"
   next: "Not yet posted"
   url: "https://engage.olympiawa.gov/sidewalk-repair-policy"
+- title: "Zoning just outside Olympia, Lacey and Tumwater, and rural backyard homes"
+  official: "North Cities' UGA Joint Code Updates"
+  detail: "Brings county zoning near the cities in line with state housing law. It also limits the size of backyard homes made from existing buildings on rural land."
+  place: "Thurston County"
+  body: "Thurston County Planning Commission"
+  status: "Hearing scheduled"
+  last_date: "2026-11-04"
+  next_date: "2027-01-20"
+  url: "https://www.thurstoncountywa.gov/departments/community-planning-and-economic-development/community-planning/list-plans-programs-codes/uga-joint-code-updates"

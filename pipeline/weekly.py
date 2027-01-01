@@ -52,7 +52,10 @@ def build(conn, today_str: str, failed: List[str]) -> str:
         out += [f"**Could not reach: {', '.join(failed)}.** Check those agendas by hand.", ""]
     out += ["## Meetings, hearings, code changes and budgets in the next three weeks", ""] + (big or ["None posted."])
     city = (yaml.safe_load((BRIEFS.parent.parent / "config" / "city_items.yaml").read_text(encoding="utf-8")) or {}).get("items") or []
-    out += ["", "## Olympia projects to check by hand", "", "Tap each one. If something changed, edit `config/city_items.yaml`.", "",
+    county = "https://www.thurstoncountywa.gov/departments/community-planning-and-economic-development/community-planning"
+    out += ["", "## Projects to check by hand", "", "Tap each one. If something changed, edit `config/city_items.yaml`.", "",
+            f"- [ ] [County Planning Commission]({county}/planning-commission): open the newest agenda and read the list of coming meetings at the end",
+            f"- [ ] [County two-year work plan]({county}/plans-programs-and-code-projects/comprehensive-plan-and-development-code-dockets): open any project with a date in the next few months",
             "- [ ] [The city's meeting calendar](https://olympia.legistar.com/Calendar.aspx): add new meetings to `config/meetings.yaml`"]
     out += [f"- [ ] [{c['title']}]({c['url']}): {c.get('next_date') or c.get('next')}" for c in city] or ["None."]
     out += ["", f"{small} smaller items are not shown.", "", "## Drafts waiting for you", ""] + (waiting or ["None."])
