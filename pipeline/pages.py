@@ -1,4 +1,4 @@
-"""Public pages for notices, hand-written briefs, the home page and Our Asks."""
+"""Public pages for notices, hand-written briefs, the home page and Our Proposals."""
 
 import html
 import re
@@ -102,11 +102,11 @@ def notice(it: Dict[str, Any], events: List[Dict[str, Any]], matter: Dict[str, A
         vote = f" Result: {E(e['vote_tally'])}." if e.get("vote_tally") else ""
         hist.append(f"<li>{E(day(e.get('action_date')))}: {link(e.get('record_url') or '#', title)}.{vote}</li>")
     history = f'<h2 class="section-label">On the Agenda</h2><ul class="ledger-list">{"".join(hist)}</ul>' if hist else ""
-    return f"""<div class="ledger-meta"><a href="../briefs.html">&larr; The Record</a> &bull; Notice</div>
+    return f"""<div class="ledger-meta"><a href="../briefs.html">&larr; Local Decisions</a> &bull; Notice</div>
     <h1 class="headline-title">{E(it['display_title'])}</h1>
     {slot("brief", matter)}{fix}{slot("outcome", matter)}
     <ul class="ledger-list">{''.join(rows)}</ul>
-    <p style="color:var(--ink-muted)">This is a notice, not a brief. It lists facts from the agenda and gives no opinion.</p>
+    <p style="color:var(--ink-muted)">This is a notice, not a proposal. It lists facts from the agenda and gives no opinion.</p>
     {history}{contact_box(contact)}"""
 
 
@@ -120,11 +120,12 @@ def brief(b: Dict[str, Any], body_html: str) -> str:
         facts.append(f"{E(b.get('decision_label') or 'Decision')}: {E(b['decision_note'])}")
     if b.get("comment_deadline"):
         facts.append(f"Comments due: {E(b.get('comment_deadline_text') or day(b['comment_deadline']))}")
-    ask = f'<div class="memo-box"><h2 class="section-label" style="margin-top:0">The Ask</h2><p style="font-size:18px">{E(b["ask"])}</p></div>' if b.get("ask") else ""
+    ask = f'<div class="memo-box"><h2 class="section-label" style="margin-top:0">What We Propose</h2><p style="font-size:18px">{E(b["ask"])}</p></div>' if b.get("ask") else ""
     act = f'<p><a class="btn-brief" href="{E(b["comment_url"])}" target="_blank" rel="noopener">Send your comment &rarr;</a></p>' if b.get("comment_url") else ""
     src = "".join(f"<li>{link(s['url'], s['label'])}{': ' + E(s['note']) if s.get('note') else ''}</li>" for s in b["sources"])
     fix = "".join(f"<li>{E(day(c['date']))}: {E(c['text'])}</li>" for c in b.get("corrections") or [])
-    return f"""<div class="ledger-meta"><a href="../briefs.html">&larr; The Record</a> &bull; {E(KINDS[b['kind']])} &bull; Updated {E(day(b['updated']))}</div>
+    back = ("briefs", "Local Decisions") if b["kind"] == "notice" else ("asks", "Our Proposals")
+    return f"""<div class="ledger-meta"><a href="../{back[0]}.html">&larr; {back[1]}</a> &bull; {E(KINDS[b['kind']])} &bull; Updated {E(day(b['updated']))}</div>
     <h1 class="headline-title">{E(b['title'])}</h1>
     <p>{' &bull; '.join(facts)}</p>{ask}{body_html}{act}
     <h2 class="section-label">Sources</h2><ul class="ledger-list">{src}</ul>
@@ -144,20 +145,22 @@ def home(briefs: List[Dict[str, Any]], upcoming: List[Dict[str, Any]], outcomes:
     if live:
         b = live[0]
         when = b.get("comment_deadline_text") or day(due(b))
-        lead = f"""<div class="attention-card" style="display:block"><div class="ledger-meta">This week's brief &bull; {E(b['body'])}</div>
+        lead = f"""<div class="attention-card" style="display:block"><div class="ledger-meta">{'Open for comment' if b.get('comment_deadline') else 'Our proposal'} &bull; {E(b['body'])}</div>
         <h1 class="headline-title" style="margin:6px 0"><a href="briefs/{E(b['slug'])}.html" style="color:var(--ink);text-decoration:none">{E(b['title'])}</a></h1>
         <p style="font-size:18px">{E(b['ask'])}</p>
         <p><strong>Act by:</strong> {E(when)}</p>
-        <p><a class="btn-brief" href="briefs/{E(b['slug'])}.html">Read the brief &rarr;</a></p></div>"""
+        <p><a class="btn-brief" href="briefs/{E(b['slug'])}.html">Read our proposal &rarr;</a></p></div>"""
     else:
-        lead = "<p>No brief is waiting on a deadline right now. See what is coming up below.</p>"
+        lead = "<p>No proposal is waiting on a deadline right now. See what is coming up below.</p>"
     other = [b for b in briefs if not live or b is not live[0]]
     other.sort(key=lambda b: str(b["updated"]), reverse=True)
     also = "".join(f'<li>{E(KINDS[b["kind"]])}: <a href="briefs/{E(b["slug"])}.html">{E(b["title"])}</a></li>' for b in other[:3])
     up = "".join(f'<li><strong>{E(day(u["date"]))}</strong>, {E(u["body"])}: <a href="{E(u["href"])}">{E(u["title"])}</a></li>' for u in upcoming[:5])
     done = outcome_items(outcomes[:5])
-    return f"""<p style="font-size:17px">Loretta's Ledger follows what Olympia and Thurston County are deciding, and asks whether
-    each decision will help families own a place and make something of it. See <a href="principles.html">the five questions we ask</a>.</p>
+    return f"""<p style="font-size:24px;line-height:1.35;font-weight:700;margin:0 0 12px">Every month, the City of Olympia and Thurston County make
+    decisions that shape how families own homes, use land, and do business. That work is important.</p>
+    <p style="font-size:18px">Loretta's Ledger tracks <a href="briefs.html">those decisions</a>, explains them in plain English, and sometimes
+    <a href="asks.html">proposes ways</a> to help more families own a place and make something of it.</p>
     {lead}
     {f'<h2 class="section-label">Also New</h2><ul class="ledger-list">{also}</ul>' if also else ''}
     <h2 class="section-label">Coming Up</h2>{f'<ul class="ledger-list">{up}</ul>' if up else '<p>Nothing posted yet.</p>'}
@@ -183,20 +186,16 @@ def city_row(it: Dict[str, Any], today: str) -> str:
 
 
 def asks(briefs: List[Dict[str, Any]]) -> str:
-    """Every ask we have made, and what came of it."""
-    groups: Dict[str, List[Dict[str, Any]]] = {}
-    for b in briefs:
-        if b.get("ask"):
-            groups.setdefault(b.get("campaign") or "Other asks", []).append(b)
+    """Every proposal we have made, and what came of it."""
     out = []
-    for name, rows in groups.items():
-        trs = "".join(
-            f'<tr><td><a href="briefs/{E(b["slug"])}.html">{E(b["ask"])}</a></td><td>{E(b["body"])}</td><td>{E(day(b["updated"]))}</td>'
-            f'<td>{E(STATUS.get(str(b.get("status") or "open"), str(b.get("status"))))}{": " + E(b["result"]) if b.get("result") else ""}</td></tr>'
-            for b in rows)
-        out.append(f'<h2 class="section-label">{E(name)}</h2><table class="ledger-table"><thead><tr><th>What we asked</th><th>Who decides</th><th>Asked</th><th>Result</th></tr></thead><tbody>{trs}</tbody></table>')
-    return ('<h1 class="headline-title">Our Asks</h1><p>Each thing we have asked a public body to do, and the answer. We list the refusals too.</p>'
-            + ("".join(out) or "<p>No asks yet.</p>"))
+    for b in sorted((b for b in briefs if b.get("ask")), key=lambda b: str(b["updated"]), reverse=True):
+        status = STATUS.get(str(b.get("status") or "open"), str(b.get("status")))
+        result = E(status) + (f': {E(b["result"])}' if b.get("result") else "")
+        out.append(f"""<div class="ledger-entry"><div class="ledger-meta">{E(b['body'])} &bull; {E(day(b['updated']))}</div>
+    <h2 style="margin: 0 0 6px 0;"><a href="briefs/{E(b['slug'])}.html">{E(b['title'])}</a></h2>
+    <p>{E(b['ask'])}</p><p><strong>Result:</strong> {result}</p></div>""")
+    return ('<h1 class="headline-title">Our Proposals</h1><p>Ways we think Olympia and Thurston County could help more families own a place and make something of it, '
+            'and the answer to each one. We list the refusals too.</p>' + ("".join(out) or "<p>None yet.</p>"))
 
 
 def redirect(to: str) -> str:

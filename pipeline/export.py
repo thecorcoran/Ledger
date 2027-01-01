@@ -1,7 +1,7 @@
 """Static site exporter and broadsheet / account-book ledger designer for Loretta's Ledger.
 
 Information architecture:
-- Nav: This Week | The Record | Our Asks | About
+- Nav: Home | Local Decisions | Our Proposals | About
 - Home (index.html):
   (a) One sentence on what the Ledger is.
   (b) "Worth your attention": up to 6 Tier 1 upcoming items, each with plain headline, date and days remaining, body, one-line stake (only when supported by documents), and a "Read the brief" button.
@@ -351,20 +351,21 @@ def get_base_html_page(
     Home | Briefs | Who's in the Room | Principles | About
     """
     desc = og_description or "What Olympia and Thurston County are deciding, and what it means for families."
+    full_title = "Loretta's Ledger: Local policy for what affects families" if title == "Home" else f"{title} — Loretta's Ledger"
     og_url_tag = f'\n    <meta property="og:url" content="{html.escape(og_url)}">' if og_url else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{html.escape(title)} — Loretta's Ledger</title>
+    <title>{html.escape(full_title, quote=False)}</title>
     <meta property="og:site_name" content="Loretta's Ledger">
-    <meta property="og:title" content="{html.escape(title)} — Loretta's Ledger">
+    <meta property="og:title" content="{html.escape(full_title)}">
     <meta property="og:description" content="{html.escape(desc)}">
-    <meta property="og:type" content="{'article' if active_nav in ('briefs', 'matters') else 'website'}">{og_url_tag}
+    <meta property="og:type" content="{'article' if root_prefix and active_nav in ('briefs', 'matters', 'asks') else 'website'}">{og_url_tag}
     <meta name="description" content="{html.escape(desc)}">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{html.escape(title)} — Loretta's Ledger">
+    <meta name="twitter:title" content="{html.escape(full_title)}">
     <meta name="twitter:description" content="{html.escape(desc)}">
     <link rel="icon" href="{root_prefix}images/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{root_prefix}images/icon-180.png">
@@ -800,9 +801,9 @@ def get_base_html_page(
                 Local policy for what affects families
             </div>
             <nav class="ledger-nav">
-                <a href="{root_prefix}index.html" class="{'active' if active_nav == 'home' else ''}">This Week</a>
-                <a href="{root_prefix}briefs.html" class="{'active' if active_nav in ('briefs', 'matters') else ''}">The Record</a>
-                <a href="{root_prefix}asks.html" class="{'active' if active_nav == 'asks' else ''}">Our Asks</a>
+                <a href="{root_prefix}index.html" class="{'active' if active_nav == 'home' else ''}">Home</a>
+                <a href="{root_prefix}briefs.html" class="{'active' if active_nav in ('briefs', 'matters') else ''}">Local Decisions</a>
+                <a href="{root_prefix}asks.html" class="{'active' if active_nav == 'asks' else ''}">Our Proposals</a>
                 <a href="{root_prefix}about.html" class="{'active' if active_nav in ('about', 'principles') else ''}">About</a>
             </nav>
         </div>
@@ -1737,7 +1738,7 @@ def build_how_to_take_part_html(contacts_data: Dict[str, Any], today_str: str = 
     <!-- Section 1 -->
     <h2 class="section-label">1. Commenting on an item that is already scheduled</h2>
     <div style="font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
-        <p>Every brief on this site lists who decides, the meeting date, and the comment deadline when the documents give one. Most bodies take comment in one or more of these ways:</p>
+        <p>Every proposal on this site lists who decides, the meeting date, and the comment deadline when the documents give one. Most bodies take comment in one or more of these ways:</p>
         <ul class="ledger-list">
             <li><strong>In writing</strong>, by email or an online form, usually due before the meeting. Some cutoffs are as short as two hours before it starts.</li>
             <li><strong>In person</strong> at the meeting.</li>
@@ -1855,11 +1856,12 @@ def plain_rows(rows: List[str], search: List[Dict[str, Any]], names: Dict[str, A
 
 
 def record_page(written: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], briefs_table_rows: List[str], search_index_json: str, since_label: str) -> str:
-    """The Record: our briefs, what we track, and what happened."""
+    """Local Decisions: what happened, notices, and what we track."""
     written_list = "".join(
-        f'<li><strong>{html.escape(content.KINDS[b["kind"]])}:</strong> <a href="briefs/{b["slug"]}.html">{html.escape(b["title"])}</a> ({html.escape(b["body"])})</li>'
-        for b in sorted(written, key=lambda b: str(b["updated"]), reverse=True)
+        f'<li><a href="briefs/{b["slug"]}.html">{html.escape(b["title"])}</a> ({html.escape(b["body"])})</li>'
+        for b in sorted(written, key=lambda b: str(b["updated"]), reverse=True) if b["kind"] == "notice"
     )
+    notices = f'<h2 class="section-label">Good to Know</h2><ul class="ledger-list">{written_list}</ul>' if written_list else ""
     # A filter is shown only when it would find something.
     choices = [("active", "Active", True), ("closed", "Closed", any('data-closed="1"' in r for r in briefs_table_rows)),
                ("testcase", "Test cases", any('data-testcase="1"' in r for r in briefs_table_rows))]
@@ -1869,18 +1871,18 @@ def record_page(written: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], b
         for v, name, _ in shown
     ) if len(shown) > 1 else ""
     return f"""
-    <h1 class="headline-title">The Record</h1>
-    <h2 class="section-label" style="margin-top: 0;">Our Briefs</h2>
-    <ul class="ledger-list">{written_list or "<li>None yet.</li>"}</ul>
+    <h1 class="headline-title">Local Decisions</h1>
+    <p>What the City of Olympia and Thurston County have decided, and what they are working on now. For our ideas, see <a href="asks.html">Our Proposals</a>.</p>
     <h2 class="section-label">What Happened</h2>
     <ul class="ledger-list">{pages.outcome_items(outcomes) or "<li>No outcomes recorded yet.</li>"}</ul>
+    {notices}
     <h2 class="section-label">What We Are Tracking</h2>
     <p>City and county items we follow. Each title opens a short notice or the official record. Agenda items start in {since_label}. We add Olympia projects by hand, and some began earlier.</p>
 
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
         <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;">
             {filters}
-            <input type="search" id="brief-search" placeholder="Search brief text, topics, codes..." oninput="filterBriefs()" style="font-family: var(--font-serif); font-size: 13px; padding: 6px 10px; border: 1px solid var(--rule-dark); background: var(--surface); width: 280px;">
+            <input type="search" id="brief-search" placeholder="Search topics, decisions, codes..." oninput="filterBriefs()" style="font-family: var(--font-serif); font-size: 13px; padding: 6px 10px; border: 1px solid var(--rule-dark); background: var(--surface); width: 280px;">
         </div>
     </div>
 
@@ -2001,7 +2003,7 @@ def record_page(written: List[Dict[str, Any]], outcomes: List[Dict[str, Any]], b
 
 
 def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_str: Optional[str] = None) -> None:
-    """Builds every page that comes from files a person edits: briefs, asks, outcomes, About, This Week and The Record.
+    """Builds every page that comes from files a person edits: briefs, asks, outcomes, About, Home and Local Decisions.
 
     Needs no database, so GitHub can run it when a brief is approved from a phone.
     """
@@ -2039,9 +2041,9 @@ def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_st
     about = markdown_to_html((ROOT_DIR / "about.md").read_text(encoding="utf-8"))
     reading = markdown_to_html((ROOT_DIR / "reading.md").read_text(encoding="utf-8"))
     site = [
-        ("index.html", "This Week", pages.home(written, upcoming, outcomes, today_str), "home"),
-        ("briefs.html", "The Record", record_page(written, outcomes, rows, search_json, since_label), "briefs"),
-        ("asks.html", "Our Asks", pages.asks(written), "asks"),
+        ("index.html", "Home", pages.home(written, upcoming, outcomes, today_str), "home"),
+        ("briefs.html", "Local Decisions", record_page(written, outcomes, rows, search_json, since_label), "briefs"),
+        ("asks.html", "Our Proposals", pages.asks(written), "asks"),
         ("about.html", "About", about, "about"),
         ("principles.html", "Principles", markdown_to_html((ROOT_DIR / "principles.md").read_text(encoding="utf-8")), "principles"),
         ("reading.html", "Further Reading", reading, "reading"),
@@ -2057,7 +2059,7 @@ def write_written_pages(out_dirs: List[Path], snapshot: Dict[str, Any], today_st
         add_briefs(out / "calendars", written, since, meetings)
         for b in written:
             (out / "briefs" / f"{b['slug']}.html").write_text(
-                get_base_html_page(b["title"], pages.brief(b, markdown_to_html(b["markdown"])), active_nav="briefs",
+                get_base_html_page(b["title"], pages.brief(b, markdown_to_html(b["markdown"])), active_nav="briefs" if b["kind"] == "notice" else "asks",
                                    root_prefix="../", og_description=b.get("ask") or b["title"]), encoding="utf-8")
         # A brief that is no longer approved must not stay public.
         known = {p.stem for p in content.BRIEFS.glob("*.md")} - {b["slug"] for b in written}

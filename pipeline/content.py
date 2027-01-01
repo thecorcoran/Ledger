@@ -11,7 +11,7 @@ from pipeline.quality import NEEDS_SOURCE
 ROOT = Path(__file__).resolve().parent.parent
 BRIEFS = ROOT / "content" / "briefs"
 OUTCOMES = ROOT / "config" / "outcomes.yaml"
-KINDS = {"brief": "Brief", "notice": "Notice", "letter": "Comment letter"}
+KINDS = {"brief": "Proposal", "notice": "Notice", "letter": "Comment letter"}
 
 
 def parse(text: str, slug: str) -> Dict[str, Any]:
